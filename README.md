@@ -1,4 +1,4 @@
-# Freelance Rate, Creator Fee, Tax, Seller & Delivery Calculators
+# Salary Take-Home, Freelance Rate, Creator Fee, Tax, Seller & Delivery Calculators
 
 [![Live demo — GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-1e7a58?style=for-the-badge)](https://pixelnotestudio.github.io/seller-delivery-calculators/)
 [![itch.io — Calculator #1](https://img.shields.io/badge/itch.io-Seller%20%26%20Freelancer%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator)
@@ -6,10 +6,11 @@
 [![itch.io — Calculator #3](https://img.shields.io/badge/itch.io-VAT%20%26%20Income%20Tax%20Estimator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator)
 [![itch.io — Calculator #4](https://img.shields.io/badge/itch.io-Creator%20Fee%20%26%20Profit%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/creator-fee-profit-calculator)
 [![itch.io — Calculator #5](https://img.shields.io/badge/itch.io-Freelance%20Rate%20%26%20Quote%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/freelance-rate-calculator)
+[![itch.io — Calculator #6](https://img.shields.io/badge/itch.io-Salary%20Take--Home%20%26%20Severance%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/salary-take-home-calculator)
 [![Gumroad — Excel & Notion $7–$9](https://img.shields.io/badge/Gumroad-Excel%20%26%20Notion%20%247--%249-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
 [![Ko-fi Shop — $4.99–$9](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%244.99--%249-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
 
-Five free, single-file HTML calculators: freelance hourly rate, project quote and 3-milestone split — creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus Korean VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
+Six free, single-file HTML calculators: Korean salary take-home pay with the 4 major insurances, income tax and severance — freelance hourly rate, project quote and 3-milestone split — creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus Korean VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
 
 ## ▶ Live calculators
 
@@ -20,8 +21,9 @@ Five free, single-file HTML calculators: freelance hourly rate, project quote an
 | 3 | **2027 VAT & Freelancer Income Tax Estimator** — general VAT (sales VAT − purchase VAT, refund), simplified VAT (industry value-added rate 15–40%, 0.5% purchase credit, exemption / conversion checks), and 3.3% freelancer comprehensive income tax (simplified expense rate presets, basic deduction, 6–45% brackets, standard credit, local income tax, estimated refund) | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/tax-calculator/) | [itch.io](https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator) | [`tax-calculator/index.html`](tax-calculator/index.html) |
 | 4 | **2027 Creator Fee & Profit Calculator** (English) — Gumroad (10% + $0.50 direct, 30% Discover), Etsy (6.5% + $0.20 listing + Etsy Payments by country), Payhip (Free 5% / Plus 2% / Pro 0%), Ko-fi (Shop 5% / tips 0%), Stripe 2.9% + $0.30 and PayPal 3.49% + $0.49; net profit per sale, full fee breakdown, price for a target profit, all-platform comparison | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/creator-fee-calculator/) | [itch.io](https://pixelnotestudio.itch.io/creator-fee-profit-calculator) | [`creator-fee-calculator/index.html`](creator-fee-calculator/index.html) |
 | 5 | **2027 Freelance Hourly Rate & Project Quote Calculator** (English) — target annual take-home, tax rate, monthly fixed costs (software, health, office), billable hours per week, weeks off, project scope buffer %; minimum hourly rate, recommended rate, fixed-price project quote and 3-milestone split (30% / 40% / 30%), rate comparison at 15–40 billable hours/week | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/freelance-rate-calculator/) | [itch.io](https://pixelnotestudio.itch.io/freelance-rate-calculator) | [`freelance-rate-calculator/index.html`](freelance-rate-calculator/index.html) |
+| 6 | **2027 연봉·월급 실수령액 & 4대보험·퇴직금 계산기** (Korean) — annual or monthly salary, monthly tax-free allowance (₩200,000 meal allowance), dependents 1–11, severance separate/included; National Pension 10% (5% employee, cap ₩6.59M), Health 7.19%, Long-term care 13.90% of health premium, Employment 2.0% (1.0% employee; 0.9% current toggle); work income deduction, basic deduction, earned income tax credit (55% / 30% + caps), standard credit ₩130,000, local income tax 10%; monthly take-home, deduction breakdown, estimated severance, ₩30M–₩100M comparison table | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/salary-calculator/) | [itch.io](https://pixelnotestudio.itch.io/salary-take-home-calculator) | [`salary-calculator/index.html`](salary-calculator/index.html) |
 
-> Calculators 1–3 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT and 3.3% withholding). Calculators 4–5 are in English for global creator platforms and freelancers. The code is plain HTML/CSS/JS and easy to translate.
+> Calculators 1–3 and 6 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT, 3.3% withholding and 2027 salary withholding). Calculators 4–5 are in English for global creator platforms and freelancers. The code is plain HTML/CSS/JS and easy to translate.
 
 ## What the calculators do
 
@@ -79,6 +81,18 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - Math: `pre-tax income = take-home ÷ (1 − tax%)`; `gross revenue = pre-tax income + monthly fixed costs × 12`; `billable hours/year = hours/week × (52 − weeks off)`; `minimum rate = gross revenue ÷ billable hours/year`; `recommended rate = minimum × (1 + scope buffer%)`; `project quote = recommended rate × estimated hours` (rounded to $1); `milestones = 30% / 40% / 30%`
 - Default example: $60,000 take-home, 25% tax, $750/mo fixed costs, 25 h/wk, 4 weeks off, 15% buffer → $89,000 gross ÷ 1,200 h = $74.17 minimum → $85.29 recommended → $3,412 quote for 40 h → $1,023.60 / $1,364.80 / $1,023.60
 
+### 6. 2027 연봉·월급 실수령액 & 4대보험·퇴직금 계산기 (Korean)
+
+- Inputs: 연봉 / 월급 toggle, monthly tax-free allowance (default ₩200,000 meal allowance), dependents 1–11 (including self), severance 별도 / 포함 toggle (annual = monthly × 12 or × 13), years of service, employment insurance 0.9% (current decree) checkbox
+- Outputs: monthly take-home and take-home rate, 4 major insurances (National Pension, Health, Long-term care, Employment), monthly income tax + local income tax, annual take-home, estimated severance, deduction breakdown bar, monthly and annual tax calculation rows, and a salary comparison table from ₩30M to ₩100M
+- 2027 rates: National Pension 10% total (5.0% employee, base cap ₩6,590,000 / floor ₩410,000, Jul 2026–Jun 2027), Health 7.19% (3.595% employee), Long-term care 13.90% of health premium, Employment 2.0% (1.0% employee, 2026 government plan; 0.9% current toggle)
+- Math: `monthly = annual ÷ 12 (or ÷ 13 if severance included)`; `taxable = monthly − tax-free`; `pension = min(taxable, ₩6.59M) × 5%`; `health = taxable × 3.595%`; `long-term care = health × 13.90%`; `employment = taxable × 1.0%`;
+  `work deduction = 70% / 40%+₩3.5M / 15%+₩7.5M / 5%+₩12M / 2%+₩14.75M tiers`; `tax base = gross − work deduction − basic deduction (₩1.5M × dependents) − employee pension`;
+  `output tax = base × 6–45% bracket − progressive deduction`; `earned income credit = 55% / (₩715,000 + 30% of excess)` capped at ₩740,000 / ₩660,000 / ₩500,000 / ₩200,000 by gross salary; `− standard credit ₩130,000`; `local income tax 10%`;
+  `severance = monthly wage × years of service` (1 day's average wage = monthly ÷ 30, pre-tax)
+- Default example: ₩50,000,000 annual, ₩200,000 tax-free, 1 dependent, severance separate, 3 years → monthly ₩4,166,667; 4 insurances ₩400,411 (pension ₩198,330 · health ₩142,601 · long-term care ₩19,820 · employment ₩39,660); monthly tax ₩246,446; **monthly take-home ₩3,519,810 (84.5%)**; severance ₩12,500,000
+- ₩30,000,000 → ₩2,236,862/mo (89.5%) · ₩40,000,000 → ₩2,888,138 (86.6%) · ₩60,000,000 → ₩4,145,264 (82.9%) · ₩80,000,000 → ₩5,310,660 (79.7%) · ₩100,000,000 → ₩6,469,868 (77.6%)
+
 ## Full versions (paid — Excel & Notion, $7–$9)
 
 The free web calculators are the funnel; the repeat-use workbooks and Notion templates live on Gumroad and Ko-fi:
@@ -106,6 +120,7 @@ delivery-fee-calculator/index.html
 tax-calculator/index.html
 creator-fee-calculator/index.html
 freelance-rate-calculator/index.html
+salary-calculator/index.html
 ```
 
 Or embed one in an iframe:
@@ -128,6 +143,8 @@ creator-fee-calculator/
   index.html                      calculator #4 — creator fees & net profit (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal)
 freelance-rate-calculator/
   index.html                      calculator #5 — freelance hourly rate, project quote & 3-milestone split
+salary-calculator/
+  index.html                      calculator #6 — 2027 Korean salary take-home, 4 insurances, income tax & severance
 LICENSE                           MIT
 ```
 
