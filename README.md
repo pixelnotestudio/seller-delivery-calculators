@@ -1,13 +1,14 @@
-# Tax, Seller & Delivery Calculators
+# Creator Fee, Tax, Seller & Delivery Calculators
 
 [![Live demo — GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-1e7a58?style=for-the-badge)](https://pixelnotestudio.github.io/seller-delivery-calculators/)
 [![itch.io — Calculator #1](https://img.shields.io/badge/itch.io-Seller%20%26%20Freelancer%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator)
 [![itch.io — Calculator #2](https://img.shields.io/badge/itch.io-Delivery%20App%20Fee%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/delivery-app-fee-calculator)
 [![itch.io — Calculator #3](https://img.shields.io/badge/itch.io-VAT%20%26%20Income%20Tax%20Estimator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator)
+[![itch.io — Calculator #4](https://img.shields.io/badge/itch.io-Creator%20Fee%20%26%20Profit%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/creator-fee-profit-calculator)
 [![Gumroad — Excel & Notion $7–$9](https://img.shields.io/badge/Gumroad-Excel%20%26%20Notion%20%247--%249-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
 [![Ko-fi Shop — $4.99–$9](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%244.99--%249-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
 
-Three free, single-file HTML calculators for Korean small-business owners, sellers and freelancers — VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
+Four free, single-file HTML calculators: creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus Korean VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
 
 ## ▶ Live calculators
 
@@ -16,8 +17,9 @@ Three free, single-file HTML calculators for Korean small-business owners, selle
 | 1 | **Seller Margin & Freelancer Take-Home Calculator** — Naver Smart Store / Coupang platform fees, VAT-included price, net margin, break-even ROAS, target-margin price, plus Korean freelancer 3.3% withholding and 10% VAT invoicing | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/seller-margin-calculator/) | [itch.io](https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator) | [`seller-margin-calculator/index.html`](seller-margin-calculator/index.html) |
 | 2 | **Delivery App Fee & Owner Take-Home Calculator** — Baemin / Coupang Eats / Yogiyo commission plans, card payment fees, owner-paid delivery fee, VAT, break-even order amount, per-order payout and monthly order targets | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/delivery-fee-calculator/) | [itch.io](https://pixelnotestudio.itch.io/delivery-app-fee-calculator) | [`delivery-fee-calculator/index.html`](delivery-fee-calculator/index.html) |
 | 3 | **2027 VAT & Freelancer Income Tax Estimator** — general VAT (sales VAT − purchase VAT, refund), simplified VAT (industry value-added rate 15–40%, 0.5% purchase credit, exemption / conversion checks), and 3.3% freelancer comprehensive income tax (simplified expense rate presets, basic deduction, 6–45% brackets, standard credit, local income tax, estimated refund) | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/tax-calculator/) | [itch.io](https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator) | [`tax-calculator/index.html`](tax-calculator/index.html) |
+| 4 | **2027 Creator Fee & Profit Calculator** (English) — Gumroad (10% + $0.50 direct, 30% Discover), Etsy (6.5% + $0.20 listing + Etsy Payments by country), Payhip (Free 5% / Plus 2% / Pro 0%), Ko-fi (Shop 5% / tips 0%), Stripe 2.9% + $0.30 and PayPal 3.49% + $0.49; net profit per sale, full fee breakdown, price for a target profit, all-platform comparison | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/creator-fee-calculator/) | [itch.io](https://pixelnotestudio.itch.io/creator-fee-profit-calculator) | [`creator-fee-calculator/index.html`](creator-fee-calculator/index.html) |
 
-> The UI is in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT and 3.3% withholding). The code is plain HTML/CSS/JS and easy to translate.
+> Calculators 1–3 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT and 3.3% withholding). Calculator 4 is in English for global creator platforms. The code is plain HTML/CSS/JS and easy to translate.
 
 ## What the calculators do
 
@@ -58,6 +60,16 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - Math: `business income = gross − (gross × simplified expense rate)` → `− basic deduction (₩1.5M per person) = tax base` → `× 6–45% bracket − progressive deduction = output tax` → `− standard credit = national tax` → `+ local income tax 10% = total tax` → `− 3.3% withholding paid (3% income tax + 0.3% local)` → estimated refund or extra payment
 - Warnings when gross income reaches ₩36M (simplified rate eligibility depends on prior-year income) or ₩75M (bookkeeping / standard expense rate required)
 
+### 4. 2027 Creator Fee & Profit Calculator (English)
+
+- Platforms: Gumroad direct (10% + $0.50 + Stripe/PayPal), Gumroad Discover (30% flat, processing included), Etsy (6.5% transaction + $0.20 listing + Etsy Payments processing by bank country: US 3% + $0.25, South Korea 6.5% + $0.30, UK, EU, Canada, Australia, other), Payhip Free 5% / Plus 2% ($29/mo) / Pro 0% ($99/mo), Ko-fi Shop 5% / one-time tips 0%, own-site Stripe and PayPal — all rates editable
+- Inputs: sale price, product cost, other per-sale cost, monthly orders (to spread monthly plan fees), target net profit per sale, Stripe / PayPal processor switch, international +1.5% toggle, Etsy bank country
+- Outputs: net profit per sale and margin, total fees and effective fee rate, net payout, price needed for the target profit (reverse-solved), fee breakdown bar and rows, monthly profit, comparison of 10 platform options at your price, and the published 2026–2027 rate table
+- Math: `fees = price × (platform% + processing%) + platform fixed + listing + processing fixed + monthly fee ÷ monthly orders`;
+  `net profit = price − fees − product cost − other cost`;
+  `price for target = ceil((target + product cost + other cost + fixed fees) ÷ (1 − (platform% + processing%) ÷ 100))`
+- Sources: Gumroad pricing & help centre, Etsy Help, Payhip pricing, Ko-fi Help, Stripe pricing, PayPal merchant fees (read December 2026, US rates)
+
 ## Full versions (paid — Excel & Notion, $7–$9)
 
 The free web calculators are the funnel; the repeat-use workbooks and Notion templates live on Gumroad and Ko-fi:
@@ -83,6 +95,7 @@ No build step. Download or clone the repo and open either file:
 seller-margin-calculator/index.html
 delivery-fee-calculator/index.html
 tax-calculator/index.html
+creator-fee-calculator/index.html
 ```
 
 Or embed one in an iframe:
@@ -101,6 +114,8 @@ delivery-fee-calculator/
   index.html                      calculator #2 — delivery-app fees + owner take-home
 tax-calculator/
   index.html                      calculator #3 — VAT (general/simplified) + 3.3% freelancer income tax & refund
+creator-fee-calculator/
+  index.html                      calculator #4 — creator fees & net profit (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal)
 LICENSE                           MIT
 ```
 

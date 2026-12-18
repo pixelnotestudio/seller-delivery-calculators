@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Gumroad · Etsy · Payhip · Ko-fi Creator Fee &amp; Profit Calculator | PixelNoteStudio</title>
+<meta name="description" content="Free creator fee calculator for 2027: compare Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal fees, see your real net profit per sale, and reverse-calculate the price you need to hit a target profit.">
+<style>
+  :root{
+    --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
+    --mint:#94c4ae; --mint-bg:#e4efea; --mint-line:#c7dfd4;
+    --gold:#debe82;
+    --text:#1f2328; --muted:#5f6b68; --line:#dde8e4;
+    --green:#1e7a58; --red:#c2413b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;overflow-wrap:anywhere;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px 44px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:26px 0 22px}
+  .hero .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--mint);font-weight:700}
+  .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
+  .hero h1{font-size:26px;line-height:1.24;margin:12px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:14px;color:#cfe2d9}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
+
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:18px 2px 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,34,.03)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit}
+  .pill.active{border-color:var(--ink);background:var(--ink);color:#fff}
+  .pill small{font-weight:500;opacity:.75;margin-left:3px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field .inp{position:relative}
+  .field input[type=number],.field input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:16px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .field input[type=number]{padding-right:34px}
+  .field input[type=number]:focus,.field input[type=text]:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+  .field .hint{font-size:11px;color:#8a9692;line-height:1.35}
+  .field select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit}
+  .field select:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+
+  .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;background:#f7faf8;flex-wrap:wrap}
+  .segbtn{border:0;background:transparent;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);padding:8px 12px;cursor:pointer}
+  .segbtn.active{background:var(--ink);color:#fff}
+
+  .checkline{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:10px}
+  .checkline input{width:16px;height:16px;accent-color:var(--ink)}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#f7faf8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:active{background:var(--mint-bg)}
+
+  .result{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+  .result::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .result .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .result .rbig{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .result .rbig.pos{color:#9fe3c2}
+  .result .rbig.neg{color:#ffb4ae}
+  .result .rsub{font-size:13px;color:#cfe2d9}
+  .result .rbadge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb;vertical-align:middle}
+  .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
+  .warn.show{display:block}
+  .warn.info{background:#fbf6ea;border-color:#efe2c4;color:#7a5a1f}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3;min-height:15px}
+  .metric .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+  .metric .v small{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px}
+  .metric.gold{background:#fbf6ea;border-color:#efe2c4}
+  .metric.gold .v{color:#7a5a1f}
+
+  .breakdown{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .bd-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .bd-head h3{margin:0;font-size:13.5px;color:var(--ink)}
+  .bd-head span{font-size:11.5px;color:var(--muted)}
+  .bar{height:16px;border-radius:8px;overflow:hidden;display:flex;background:#eef2f0;margin-bottom:12px}
+  .bar div{height:100%}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  @media(min-width:560px){.legend{grid-template-columns:repeat(2,1fr)}}
+  .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .lg i{width:9px;height:9px;border-radius:3px;flex:none}
+  .lg b{margin-left:auto;color:var(--text);font-weight:700}
+
+  .rows{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f0;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .rk{color:var(--muted);min-width:0}
+  .row .rk small{display:block;font-size:11px;color:#93a09c}
+  .row .rv{font-weight:800;color:var(--text);white-space:nowrap}
+  .row .rv.g{color:var(--green)}
+  .row .rv.r{color:var(--red)}
+  .row.total .rk{color:var(--text);font-weight:700}
+  .row.total .rv{font-size:17px;color:var(--ink)}
+  .row.total .rv.g{color:var(--green)}
+  .row.total .rv.r{color:var(--red)}
+
+  .note{font-size:11.5px;color:#8a9692;line-height:1.55;margin:10px 2px 0}
+  details.ref{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+  details.ref summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:13px}
+  details.ref table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+  details.ref th,details.ref td{border-bottom:1px solid #eef2f0;padding:7px 4px;text-align:left;vertical-align:top}
+  details.ref th{color:var(--ink);font-weight:700;background:#f7faf8}
+  details.ref p{margin:8px 0 0;font-size:11px;color:#8a9692}
+
+  /* comparison */
+  .cmp{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+  .cmp-head,.cmp-row{display:grid;grid-template-columns:1.55fr .72fr .82fr .62fr .9fr;gap:8px;align-items:center;padding:10px 14px}
+  .cmp-head{background:#f0efe7;font-size:11px;letter-spacing:.03em;color:var(--muted);font-weight:700;text-transform:uppercase}
+  .cmp-head span:not(:first-child),.cmp-row .cmp-metric b{text-align:right}
+  .cmp-row{border-top:1px solid #eef2f0;cursor:pointer}
+  .cmp-row:hover{background:#fafcfb}
+  .cmp-row.sel{background:var(--mint-bg)}
+  .cmp-row .cmp-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;min-width:0}
+  .cmp-row .cmp-name small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+  .cmp-badge{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:1px 7px;border-radius:999px;background:#fbf3df;border:1px solid #efdfbd;color:#7a5a1f}
+  .cmp-badge.best{background:#e4efea;border-color:var(--mint-line);color:#1c5d49}
+  .cmp-metric{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .cmp-metric span{display:none}
+  .cmp-metric b{display:block}
+  .cmp-metric b.pos{color:var(--green)}
+  .cmp-metric b.neg{color:var(--red)}
+  .cmp-stack{grid-column:1 / -1;font-size:11px;color:#8a9692;margin-top:-4px}
+  .cmp-row .cmp-stack{display:block}
+  @media(max-width:640px){
+    .cmp-head{display:none}
+    .cmp-row{grid-template-columns:1fr 1fr;gap:6px 8px;padding:13px 14px}
+    .cmp-row .cmp-name{grid-column:1 / -1}
+    .cmp-metric{display:flex;justify-content:space-between;align-items:baseline;gap:6px;background:#fafbf9;border-radius:8px;padding:5px 8px;font-size:12.5px}
+    .cmp-row.sel .cmp-metric{background:rgba(255,255,255,.6)}
+    .cmp-metric span{display:inline;font-size:11px;font-weight:600;color:var(--muted)}
+    .cmp-metric b{text-align:right}
+    .cmp-stack{grid-column:1 / -1}
+  }
+
+  /* CTA */
+  .cta-title{text-align:center;margin:26px 0 4px}
+  .cta-title .kicker{font-size:12px;letter-spacing:.12em;color:#8a7a52;font-weight:700}
+  .cta-title h2{font-size:20px;margin:4px 0 6px;color:var(--ink)}
+  .cta-title p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .offer{display:flex;flex-direction:column;gap:12px}
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
+  .offer-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,40,34,.08)}
+  .offer-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2c6d59;background:var(--mint-bg);border:1px solid var(--mint-line);padding:3px 9px;border-radius:999px}
+  .offer-card.gold .tag{color:#7a5a1f;background:#fbf3df;border-color:#efdfbd}
+  .offer-card h3{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+  .offer-card p{font-size:13px;color:var(--muted);margin:0}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .offer-card .go{align-self:flex-start;margin-top:4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
+  .offer-card .go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:7.5px 13px}
+  .offer-card.gold .go{background:#8a6c2e}
+  .offer-card.gold .go.alt{background:#fff;color:#7a5a1f;border-color:#8a6c2e}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#93a09c;line-height:1.7}
+  footer b{color:#5f6b68}
+  footer a{color:#5f6b68}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE CREATOR FEE CALCULATOR</div>
+    <h1>2027 Creator Fee &amp; Profit Calculator<br>Gumroad · Etsy · Payhip · Ko-fi</h1>
+    <p>See what you actually keep per sale after platform, listing and payment fees — and what to charge to hit your target profit. Stripe and PayPal included.</p>
+    <div class="badges"><span>Free · no sign-up</span><span>Nothing leaves your browser</span><span>Mobile friendly</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= STEP 1 : YOUR NUMBERS ================= -->
+  <div class="section-label">STEP 1 · YOUR PRODUCT AND GOAL</div>
+  <div class="card">
+    <h2><span class="num">1</span>Your numbers</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="price">Sale price (USD)</label>
+        <div class="inp"><input type="number" id="price" inputmode="decimal" min="0" step="1" value="19"><span class="unit">$</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-price="5" onclick="setPrice(5)">$5</button>
+          <button type="button" class="chip" data-price="9" onclick="setPrice(9)">$9</button>
+          <button type="button" class="chip" data-price="19" onclick="setPrice(19)">$19</button>
+          <button type="button" class="chip" data-price="29" onclick="setPrice(29)">$29</button>
+          <button type="button" class="chip" data-price="49" onclick="setPrice(49)">$49</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="target">Target net profit per sale (USD)</label>
+        <div class="inp"><input type="number" id="target" inputmode="decimal" min="0" step="1" value="10"><span class="unit">$</span></div>
+        <div class="hint">The calculator reverse-solves the price that leaves this much after all fees and costs.</div>
+      </div>
+      <div class="field">
+        <label for="prodCost">Product cost per sale (USD)</label>
+        <div class="inp"><input type="number" id="prodCost" inputmode="decimal" min="0" step="0.5" value="0"><span class="unit">$</span></div>
+        <div class="hint">$0 for digital downloads. Materials or POD cost for physical items.</div>
+      </div>
+      <div class="field">
+        <label for="otherCost">Other cost per sale (USD)</label>
+        <div class="inp"><input type="number" id="otherCost" inputmode="decimal" min="0" step="0.5" value="0"><span class="unit">$</span></div>
+        <div class="hint">Shipping you pay, packaging, per-order ad spend.</div>
+      </div>
+      <div class="field">
+        <label for="units">Monthly orders (to spread plan fees)</label>
+        <div class="inp"><input type="number" id="units" inputmode="numeric" min="0" step="1" value="30"><span class="unit">/mo</span></div>
+        <div class="hint">Used for monthly plans like Payhip Plus ($29) and Pro ($99), and the monthly profit projection.</div>
+      </div>
+      <div class="field">
+        <label>Card processor for Gumroad, Payhip, Ko-fi &amp; your site</label>
+        <div class="seg" role="group" aria-label="Payment processor">
+          <button type="button" class="segbtn active" id="procStripe" onclick="setProcessor('stripe')">Stripe 2.9% + $0.30</button>
+          <button type="button" class="segbtn" id="procPaypal" onclick="setProcessor('paypal')">PayPal 3.49% + $0.49</button>
+        </div>
+        <div class="hint" id="procHint">US standard rates. Stripe: +1.5% for international cards, +1% if currency conversion is required.</div>
+      </div>
+      <div class="field full">
+        <label class="checkline" style="margin-top:2px"><input type="checkbox" id="intlCheck" onchange="onIntlChange()"> International buyers — add the +1.5% processor fee (Stripe international cards &amp; PayPal international payments)</label>
+      </div>
+      <div class="field full" id="etsyRow">
+        <label for="etsyCountry">Etsy Payments country (your bank account location)</label>
+        <select id="etsyCountry" onchange="onEtsyChange()">
+          <option value="US" selected>United States — 3% + $0.25</option>
+          <option value="KR">South Korea — 6.5% + $0.30</option>
+          <option value="UK">United Kingdom — 4% + £0.20 (≈ $0.25)</option>
+          <option value="EU">European Union — 4% + €0.30 (≈ $0.32)</option>
+          <option value="CA">Canada — 3% + CA$0.25 (≈ $0.18)</option>
+          <option value="AU">Australia — 3% + AU$0.25 (≈ $0.16)</option>
+          <option value="OTHER">Other countries — 4% + $0.30</option>
+        </select>
+        <div class="hint">Etsy's processing rate depends on where your bank account is. Non-USD fixed fees are shown as approximate USD.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STEP 2 : PLATFORM ================= -->
+  <div class="section-label">STEP 2 · PLATFORM AND FEE STACK</div>
+  <div class="card">
+    <h2><span class="num">2</span>Pick a platform</h2>
+    <div class="pills" id="platPills"></div>
+    <div class="pills" id="modePills" style="margin-bottom:10px"></div>
+    <div class="note" id="presetNote" style="margin:0 0 12px"></div>
+    <div class="grid">
+      <div class="field">
+        <label for="fPlatPct">Platform fee (%)</label>
+        <div class="inp"><input type="number" id="fPlatPct" inputmode="decimal" min="0" max="100" step="0.1" value="10"><span class="unit">%</span></div>
+        <div class="hint">Commission the platform keeps from each sale.</div>
+      </div>
+      <div class="field">
+        <label for="fPlatFixed">Fixed fee per sale (USD)</label>
+        <div class="inp"><input type="number" id="fPlatFixed" inputmode="decimal" min="0" step="0.01" value="0.50"><span class="unit">$</span></div>
+        <div class="hint">Gumroad: $0.50 per direct sale.</div>
+      </div>
+      <div class="field">
+        <label for="fListing">Listing fee per sale (USD)</label>
+        <div class="inp"><input type="number" id="fListing" inputmode="decimal" min="0" step="0.01" value="0"><span class="unit">$</span></div>
+        <div class="hint">Etsy: $0.20 per listing / auto-renew after a sale.</div>
+      </div>
+      <div class="field">
+        <label for="fProcPct">Processing fee (%)</label>
+        <div class="inp"><input type="number" id="fProcPct" inputmode="decimal" min="0" max="100" step="0.1" value="2.9"><span class="unit">%</span></div>
+        <div class="hint" id="procFieldHint">Stripe 2.9% · PayPal 3.49% · Etsy by country.</div>
+      </div>
+      <div class="field">
+        <label for="fProcFixed">Processing fixed (USD)</label>
+        <div class="inp"><input type="number" id="fProcFixed" inputmode="decimal" min="0" step="0.01" value="0.30"><span class="unit">$</span></div>
+        <div class="hint">Per transaction.</div>
+      </div>
+      <div class="field">
+        <label for="fMonthly">Monthly plan fee (USD)</label>
+        <div class="inp"><input type="number" id="fMonthly" inputmode="decimal" min="0" step="1" value="0"><span class="unit">$</span></div>
+        <div class="hint">Payhip Plus $29 · Pro $99. Spread over monthly orders.</div>
+      </div>
+    </div>
+    <div class="btnrow" style="margin-top:12px">
+      <button type="button" class="chip" id="resetBtn" onclick="resetFees()">↺ Reset to published 2026–2027 rates</button>
+    </div>
+  </div>
+
+  <!-- ================= RESULT ================= -->
+  <div class="section-label">RESULT · WHAT YOU KEEP PER SALE</div>
+  <div class="result">
+    <div class="rlabel" id="resLabel">Net profit per sale · Gumroad · Direct sale</div>
+    <div class="rbig" id="resBig">$0.00<span class="rbadge" id="resBadge">Margin 0.0%</span></div>
+    <div class="rsub" id="resSub"></div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">Total fees per sale</div><div class="v" id="mFees">$0.00</div></div>
+    <div class="metric"><div class="k">Effective fee rate</div><div class="v" id="mRate">0.0%</div></div>
+    <div class="metric"><div class="k">You keep (net payout)</div><div class="v" id="mPayout">$0.00</div></div>
+    <div class="metric gold"><div class="k" id="mTargetK">Price for $10.00 profit</div><div class="v" id="mTarget">$0.00</div></div>
+  </div>
+
+  <div class="breakdown">
+    <div class="bd-head"><h3>Where the sale price goes</h3><span id="bdTotal"></span></div>
+    <div class="bar" id="bdBar"></div>
+    <div class="legend" id="bdLegend"></div>
+  </div>
+
+  <div class="rows">
+    <div class="row total"><div class="rk">Sale price</div><div class="rv" id="rPrice">$0.00</div></div>
+    <div class="row"><div class="rk"><span id="rPlatLabel">− Platform fee</span><small id="rPlatSub"></small></div><div class="rv r" id="rPlat">$0.00</div></div>
+    <div class="row"><div class="rk"><span id="rFixedLabel">− Fixed fee per sale</span></div><div class="rv r" id="rFixed">$0.00</div></div>
+    <div class="row"><div class="rk"><span id="rListingLabel">− Listing fee per sale</span><small id="rListingSub"></small></div><div class="rv r" id="rListing">$0.00</div></div>
+    <div class="row"><div class="rk"><span id="rProcLabel">− Payment processing</span><small id="rProcSub"></small></div><div class="rv r" id="rProc">$0.00</div></div>
+    <div class="row"><div class="rk"><span id="rMonthlyLabel">− Monthly plan share</span><small id="rMonthlySub"></small></div><div class="rv r" id="rMonthly">$0.00</div></div>
+    <div class="row"><div class="rk">− Product cost</div><div class="rv r" id="rCost">$0.00</div></div>
+    <div class="row"><div class="rk">− Other cost (shipping, ads)</div><div class="rv r" id="rOther">$0.00</div></div>
+    <div class="row total"><div class="rk">Net profit per sale<small id="rNetSub"></small></div><div class="rv" id="rNet">$0.00</div></div>
+  </div>
+
+  <div class="rows">
+    <div class="row"><div class="rk">Monthly revenue<small id="rMonthRevSub"></small></div><div class="rv" id="rMonthRev">$0.00</div></div>
+    <div class="row"><div class="rk">Monthly plan fee</div><div class="rv r" id="rMonthPlan">$0.00</div></div>
+    <div class="row total"><div class="rk">Monthly net profit<small id="rMonthProfitSub"></small></div><div class="rv" id="rMonthProfit">$0.00</div></div>
+  </div>
+
+  <div class="rows" id="reverseBox">
+    <div class="row"><div class="rk">Price you need to charge<small id="rTargetSub"></small></div><div class="rv g" id="rTargetPrice">$0.00</div></div>
+  </div>
+  <p class="note" id="reverseNote"></p>
+
+  <!-- ================= COMPARISON ================= -->
+  <div class="section-label" id="cmpSectionLabel">COMPARE ALL PLATFORMS</div>
+  <div class="cmp" id="cmp">
+    <div class="cmp-head">
+      <span>Platform</span><span>Fees / sale</span><span>Net profit / sale</span><span>Margin</span><span id="cmpHeadTarget">Price for $10</span>
+    </div>
+    <div id="cmpList"></div>
+  </div>
+  <p class="note" id="cmpNote"></p>
+
+  <details class="ref">
+    <summary>Published 2026–2027 fee rates used in this calculator</summary>
+    <table>
+      <tr><th>Platform / plan</th><th>Platform fee</th><th>Fixed per sale</th><th>Payment processing</th><th>Monthly</th></tr>
+      <tr><td>Gumroad — direct sale</td><td>10% (5% once $20,000/mo in paid sales)</td><td>$0.50</td><td>Stripe 2.9% + $0.30 or PayPal 3.49% + $0.49</td><td>$0</td></tr>
+      <tr><td>Gumroad — Discover marketplace</td><td>30% (processing included)</td><td>—</td><td>included</td><td>$0</td></tr>
+      <tr><td>Etsy</td><td>6.5% transaction fee</td><td>$0.20 listing (auto-renews)</td><td>Etsy Payments: US 3% + $0.25 · South Korea 6.5% + $0.30 · UK 4% + £0.20 · EU 4% + €0.30</td><td>$0</td></tr>
+      <tr><td>Payhip — Free Forever</td><td>5%</td><td>—</td><td>Stripe 2.9% + $0.30 or PayPal</td><td>$0</td></tr>
+      <tr><td>Payhip — Plus</td><td>2%</td><td>—</td><td>Stripe or PayPal</td><td>$29</td></tr>
+      <tr><td>Payhip — Pro</td><td>0%</td><td>—</td><td>Stripe or PayPal</td><td>$99</td></tr>
+      <tr><td>Ko-fi — Shop, memberships, commissions</td><td>5%</td><td>—</td><td>Stripe or PayPal</td><td>$0</td></tr>
+      <tr><td>Ko-fi — one-time tips (Standard off)</td><td>0%</td><td>—</td><td>Stripe or PayPal</td><td>$0</td></tr>
+      <tr><td>Stripe — own site</td><td>—</td><td>—</td><td>2.9% + $0.30 domestic card · +1.5% international · +1% currency conversion</td><td>$0</td></tr>
+      <tr><td>PayPal — own site</td><td>—</td><td>—</td><td>3.49% + $0.49 PayPal Checkout (2.99% + $0.49 card) · +1.5% international</td><td>$0</td></tr>
+    </table>
+    <p>Rates are the US account rates published in December 2026 (Gumroad pricing &amp; help centre, Etsy Help, Payhip pricing, Ko-fi Help, Stripe pricing, PayPal merchant fees). Fees vary by country, account type, category and currency — check your own dashboard before pricing.<br>
+    Not included: sales tax / VAT (Gumroad and Etsy collect buyer tax as merchant of record), Etsy Offsite Ads (15%, 12% for shops over $10,000/year) and regulatory operating fees, refund and chargeback fees, PayPal currency-conversion spread (4%), discounts, subscription billing and ad spend.<br>
+    Formulas: platform fee = price × platform %; processing fee = price × processing % + fixed; monthly plan share = monthly fee ÷ monthly orders; net profit = price − all fees − product cost − other cost. Price for target profit = (target + product cost + other cost + fixed fees) ÷ (1 − (platform % + processing %) ÷ 100), rounded up to the cent.</p>
+  </details>
+
+  <p class="note">This is a reference calculator. Actual fees depend on your contract, country, payment method and promotions; taxes are not included. Nothing you type leaves your browser.</p>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta-title">
+    <div class="kicker">MORE FROM PIXELNOTESTUDIO</div>
+    <h2>Fees sorted — now run the pricing, margins and inventory</h2>
+    <p>Two $9 templates that do the math after the sale.</p>
+  </div>
+  <div class="offer">
+    <div class="offer-card">
+      <span class="tag">Notion template · $9</span>
+      <h3>2027 Freelancer &amp; Solopreneur OS — 5 linked Notion databases</h3>
+      <p>Clients, projects, tasks, invoices and a tax sheet in one Notion workspace. Set your rate once; totals, VAT and unpaid balances roll up on their own.</p>
+      <div class="btnrow">
+        <a class="go" href="https://pixelnotestudio.gumroad.com/l/notion-freelancer-os" target="_blank" rel="noopener">Gumroad — $9 →</a>
+        <a class="go alt" href="https://ko-fi.com/s/edc1eb5b24" target="_blank" rel="noopener">Ko-fi</a>
+        <a class="go alt" href="https://payhip.com/PixelNoteStudio" target="_blank" rel="noopener">Payhip store</a>
+      </div>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag">Excel tracker + 6-page PDF guide · $9</span>
+      <h3>2027 E-Commerce Margin &amp; Inventory Tracker — Excel + Fee Guide</h3>
+      <p>The fee stack for 8 marketplaces, margin and break-even ROAS for 20 products, a daily sales ledger, reorder points and a 12-month P&amp;L — formulas already built.</p>
+      <div class="btnrow">
+        <a class="go" href="https://pixelnotestudio.gumroad.com/l/2027margin" target="_blank" rel="noopener">Gumroad — $9 →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>PixelNoteStudio</b> · 2027 Creator Fee &amp; Profit Calculator (free)<br>
+    More free tools: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a><br>
+    Reference only — check your platform dashboard for your actual fee rates.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var r2 = function(n){ return Math.round((n + 1e-9) * 100) / 100; };
+  var usd = function(n){
+    var neg = n < 0;
+    var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-$' : '$') + s;
+  };
+  var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; };
+  var pctStr = function(n, d){ return (isFinite(n) ? n : 0).toFixed(d == null ? 1 : d) + '%'; };
+  var trimNum = function(n){ return (Math.round(n * 100) / 100).toString(); };
+
+  /* ---------------- Published rates (Dec 2026, US rates) ---------------- */
+  var PROC = {
+    stripe: { pct: 2.9,  fixed: 0.30, label: 'Stripe 2.9% + $0.30' },
+    paypal: { pct: 3.49, fixed: 0.49, label: 'PayPal Checkout 3.49% + $0.49' }
+  };
+  var ETSY_PROC = {
+    US:    { pct: 3,   fixed: 0.25, label: 'United States 3% + $0.25' },
+    KR:    { pct: 6.5, fixed: 0.30, label: 'South Korea 6.5% + $0.30' },
+    UK:    { pct: 4,   fixed: 0.25, label: 'United Kingdom 4% + £0.20 (≈$0.25)' },
+    EU:    { pct: 4,   fixed: 0.32, label: 'EU 4% + €0.30 (≈$0.32)' },
+    CA:    { pct: 3,   fixed: 0.18, label: 'Canada 3% + CA$0.25 (≈$0.18)' },
+    AU:    { pct: 3,   fixed: 0.16, label: 'Australia 3% + AU$0.25 (≈$0.16)' },
+    OTHER: { pct: 4,   fixed: 0.30, label: 'Other countries 4% + $0.30' }
+  };
+  var PLATFORMS = {
+    gumroad: { name: 'Gumroad', modes: [
+      { key: 'direct', name: 'Direct sale', pp: 10, pf: 0.50, listing: 0, proc: 'proc', monthly: 0,
+        stack: '10% + $0.50 + card processing',
+        note: '10% + $0.50 per direct sale (your profile or your own link) plus card processing through Stripe or PayPal. The rate drops to 5% + $0.50 once paid sales pass $20,000 in a calendar month.' },
+      { key: 'discover', name: 'Discover marketplace', pp: 30, pf: 0, listing: 0, proc: 'none', monthly: 0,
+        stack: '30% flat · processing included',
+        note: 'Flat 30% per sale when a new customer finds and buys from you through Gumroad.com. All processing fees are included in the 30%.' }
+    ]},
+    etsy: { name: 'Etsy', modes: [
+      { key: 'std', name: 'Etsy shop', pp: 6.5, pf: 0, listing: 0.20, proc: 'etsy', monthly: 0,
+        stack: '6.5% + $0.20 listing + Etsy Payments',
+        note: '6.5% transaction fee on the order total + $0.20 listing fee (auto-renews for $0.20 after each sale) + Etsy Payments processing at your bank country\'s rate.' }
+    ]},
+    payhip: { name: 'Payhip', modes: [
+      { key: 'free', name: 'Free Forever · $0/mo', pp: 5, pf: 0, listing: 0, proc: 'proc', monthly: 0,
+        stack: '5% + processing',
+        note: '5% Payhip fee on every sale, no monthly cost. Stripe or PayPal processing comes on top.' },
+      { key: 'plus', name: 'Plus · $29/mo', pp: 2, pf: 0, listing: 0, proc: 'proc', monthly: 29,
+        stack: '2% + $29/mo + processing',
+        note: '2% Payhip fee + $29/month. The $29 is spread across your monthly orders below.' },
+      { key: 'pro', name: 'Pro · $99/mo', pp: 0, pf: 0, listing: 0, proc: 'proc', monthly: 99,
+        stack: '0% + $99/mo + processing',
+        note: 'No Payhip fee + $99/month. The comparison table shows at how many orders it beats Payhip Free.' }
+    ]},
+    kofi: { name: 'Ko-fi', modes: [
+      { key: 'shop', name: 'Shop · 5%', pp: 5, pf: 0, listing: 0, proc: 'proc', monthly: 0,
+        stack: '5% + processing',
+        note: '5% Ko-fi service fee on shop items, memberships, commissions and monthly tips.' },
+      { key: 'tips', name: 'One-time tips · 0%', pp: 0, pf: 0, listing: 0, proc: 'proc', monthly: 0,
+        stack: '0% on one-time tips (Standard off) + processing',
+        note: '0% on one-time tips when Ko-fi Standard is switched off. Shop sales and memberships stay at 5%.' }
+    ]},
+    direct: { name: 'Own site', modes: [
+      { key: 'std', name: 'Direct checkout', pp: 0, pf: 0, listing: 0, proc: 'proc', monthly: 0,
+        stack: '0% platform fee + processing',
+        note: 'No platform fee — you only pay the payment processor (Stripe or PayPal, selected in Step 1).' }
+    ]}
+  };
+  var CMP_ENTRIES = [
+    { id: 'gumroad:direct',   pkey: 'gumroad', mkey: 'direct' },
+    { id: 'gumroad:discover', pkey: 'gumroad', mkey: 'discover' },
+    { id: 'etsy:std',         pkey: 'etsy',    mkey: 'std' },
+    { id: 'payhip:free',      pkey: 'payhip',  mkey: 'free' },
+    { id: 'payhip:plus',      pkey: 'payhip',  mkey: 'plus' },
+    { id: 'payhip:pro',       pkey: 'payhip',  mkey: 'pro' },
+    { id: 'kofi:shop',        pkey: 'kofi',    mkey: 'shop' },
+    { id: 'kofi:tips',        pkey: 'kofi',    mkey: 'tips' },
+    { id: 'own:stripe',       pkey: 'direct',  mkey: 'std', proc: 'stripe', name: 'Own site — Stripe', sub: 'No platform fee' },
+    { id: 'own:paypal',       pkey: 'direct',  mkey: 'std', proc: 'paypal', name: 'Own site — PayPal', sub: 'No platform fee' }
+  ];
+
+  var state = { pkey: 'gumroad', mkey: 'direct', processor: 'stripe', intl: false, etsy: 'US' };
+
+  function findMode(pkey, mkey){
+    var modes = PLATFORMS[pkey].modes;
+    for (var i = 0; i < modes.length; i++) if (modes[i].key === mkey) return modes[i];
+    return modes[0];
+  }
+  function getPreset(pkey, mkey, procOverride){
+    var mode = findMode(pkey, mkey);
+    var procPct = 0, procFixed = 0, procLabel = 'processing included';
+    if (mode.proc === 'proc') {
+      var pk = procOverride || state.processor;
+      var pr = PROC[pk];
+      procPct = pr.pct + (state.intl ? 1.5 : 0);
+      procFixed = pr.fixed;
+      procLabel = pr.label + (state.intl ? ' + 1.5% intl' : '');
+    } else if (mode.proc === 'etsy') {
+      var e = ETSY_PROC[state.etsy];
+      procPct = e.pct; procFixed = e.fixed; procLabel = 'Etsy Payments · ' + e.label;
+    }
+    return { pp: mode.pp, pf: mode.pf, listing: mode.listing, procPct: procPct, procFixed: procFixed,
+             monthly: mode.monthly, procLabel: procLabel, mode: mode, name: PLATFORMS[pkey].name };
+  }
+
+  /* ---------------- Comparison / generic math ---------------- */
+  function compute(cfg, price, cost, other, units){
+    var platformFee = r2(price * cfg.pp / 100);
+    var platformFixed = r2(cfg.pf);
+    var listingFee = r2(cfg.listing);
+    var procFee = r2(price * cfg.procPct / 100 + cfg.procFixed);
+    var monthlyShare = (cfg.monthly > 0 && units > 0) ? cfg.monthly / units : 0;
+    var feeSubtotal = platformFee + platformFixed + listingFee + procFee;
+    var totalFees = feeSubtotal + monthlyShare;
+    var netPayout = price - totalFees;
+    var netProfit = netPayout - cost - other;
+    var margin = price > 0 ? netProfit / price * 100 : 0;
+    var effRate = price > 0 ? totalFees / price * 100 : 0;
+    var rate = (cfg.pp + cfg.procPct) / 100;
+    var fixedAll = cfg.pf + cfg.listing + cfg.procFixed + monthlyShare;
+    var target = num('target');
+    var need = null;
+    if (rate < 1) need = Math.ceil(((target + cost + other + fixedAll) / (1 - rate)) * 100 - 1e-9) / 100;
+    if (price <= 0) {
+      return { platformFee: 0, platformFixed: 0, listingFee: 0, procFee: 0, monthlyShare: 0, feeSubtotal: 0,
+               totalFees: 0, netPayout: 0, netProfit: 0, margin: 0, effRate: 0, need: need, zero: true };
+    }
+    return { platformFee: platformFee, platformFixed: platformFixed, listingFee: listingFee,
+             procFee: procFee, monthlyShare: monthlyShare, feeSubtotal: feeSubtotal, totalFees: totalFees,
+             netPayout: netPayout, netProfit: netProfit, margin: margin, effRate: effRate, need: need };
+  }
+
+  /* ---------------- UI: platform pills ---------------- */
+  function renderPlatformPills(){
+    var wrap = $('platPills');
+    wrap.innerHTML = '';
+    Object.keys(PLATFORMS).forEach(function(k){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill' + (k === state.pkey ? ' active' : '');
+      b.setAttribute('data-plat', k);
+      b.textContent = PLATFORMS[k].name;
+      b.onclick = function(){ pickPlatform(k); };
+      wrap.appendChild(b);
+    });
+    var mwrap = $('modePills');
+    mwrap.innerHTML = '';
+    PLATFORMS[state.pkey].modes.forEach(function(m){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill' + (m.key === state.mkey ? ' active' : '');
+      b.style.fontSize = '12px';
+      b.style.padding = '6px 12px';
+      b.setAttribute('data-mode', m.key);
+      b.textContent = m.name;
+      b.onclick = function(){ pickMode(m.key); };
+      mwrap.appendChild(b);
+    });
+  }
+
+  window.pickPlatform = function(k){
+    state.pkey = k;
+    state.mkey = PLATFORMS[k].modes[0].key;
+    applyPresetToFields();
+    renderPlatformPills();
+    calc();
+  };
+  window.pickMode = function(mk){
+    state.mkey = mk;
+    applyPresetToFields();
+    renderPlatformPills();
+    calc();
+  };
+  function applyPresetToFields(){
+    var p = getPreset(state.pkey, state.mkey);
+    $('fPlatPct').value = trimNum(p.pp);
+    $('fPlatFixed').value = trimNum(p.pf);
+    $('fListing').value = trimNum(p.listing);
+    $('fProcPct').value = trimNum(p.procPct);
+    $('fProcFixed').value = trimNum(p.procFixed);
+    $('fMonthly').value = trimNum(p.monthly);
+    $('presetNote').innerHTML = '<b>' + PLATFORMS[state.pkey].name + ' · ' + p.mode.name + '</b> — ' + p.mode.note;
+    $('procFieldHint').textContent = 'Current preset: ' + p.procLabel + '. Editable.';
+  }
+  window.resetFees = function(){ applyPresetToFields(); calc(); };
+
+  window.setPrice = function(v){ $('price').value = v; calc(); };
+  window.setProcessor = function(pk){
+    state.processor = pk;
+    $('procStripe').classList.toggle('active', pk === 'stripe');
+    $('procPaypal').classList.toggle('active', pk === 'paypal');
+    // refresh processing fields of the current preset if it uses a processor
+    var mode = findMode(state.pkey, state.mkey);
+    if (mode.proc === 'proc') {
+      var pr = PROC[pk];
+      $('fProcPct').value = trimNum(pr.pct + (state.intl ? 1.5 : 0));
+      $('fProcFixed').value = trimNum(pr.fixed);
+      var p = getPreset(state.pkey, state.mkey);
+      $('procFieldHint').textContent = 'Current preset: ' + p.procLabel + '. Editable.';
+    }
+    calc();
+  };
+  window.onIntlChange = function(){
+    state.intl = $('intlCheck').checked;
+    var mode = findMode(state.pkey, state.mkey);
+    if (mode.proc === 'proc') {
+      var pr = PROC[state.processor];
+      $('fProcPct').value = trimNum(pr.pct + (state.intl ? 1.5 : 0));
+      var p = getPreset(state.pkey, state.mkey);
+      $('procFieldHint').textContent = 'Current preset: ' + p.procLabel + '. Editable.';
+    }
+    calc();
+  };
+  window.onEtsyChange = function(){
+    state.etsy = $('etsyCountry').value;
+    var mode = findMode(state.pkey, state.mkey);
+    if (mode.proc === 'etsy') {
+      var e = ETSY_PROC[state.etsy];
+      $('fProcPct').value = trimNum(e.pct);
+      $('fProcFixed').value = trimNum(e.fixed);
+      var p = getPreset(state.pkey, state.mkey);
+      $('procFieldHint').textContent = 'Current preset: ' + p.procLabel + '. Editable.';
+    }
+    calc();
+  };
+
+  function renderBar(barId, legendId, parts){
+    var bar = $(barId), legend = $(legendId);
+    bar.innerHTML = ''; legend.innerHTML = '';
+    var total = 0;
+    parts.forEach(function(p){ if (p.val > 0) total += p.val; });
+    var base = Math.max(total, 1);
+    parts.forEach(function(p){
+      if (p.val <= 0.0000001) return;
+      var seg = document.createElement('div');
+      seg.style.width = Math.max(0, Math.min(100, p.val / base * 100)) + '%';
+      seg.style.background = p.color;
+      seg.title = p.label + ' ' + usd(p.val);
+      bar.appendChild(seg);
+      var lg = document.createElement('div');
+      lg.className = 'lg';
+      lg.innerHTML = '<i style="background:' + p.color + '"></i>' + p.label + '<b>' + usd(p.val) + '</b>';
+      legend.appendChild(lg);
+    });
+  }
+
+  /* ---------------- Main calculation ---------------- */
+  function calc(){
+    var price = num('price');
+    var cost = num('prodCost');
+    var other = num('otherCost');
+    var units = Math.floor(num('units'));
+    var target = num('target');
+    var plat = PLATFORMS[state.pkey];
+    var mode = findMode(state.pkey, state.mkey);
+
+    var cfg = {
+      pp: num('fPlatPct'), pf: num('fPlatFixed'), listing: num('fListing'),
+      procPct: num('fProcPct'), procFixed: num('fProcFixed'), monthly: num('fMonthly')
+    };
+    var res = compute(cfg, price, cost, other, units);
+
+    // headline
+    $('resLabel').textContent = 'Net profit per sale · ' + plat.name + ' · ' + mode.name;
+    var big = $('resBig');
+    big.textContent = usd(res.netProfit);
+    var badge = document.createElement('span');
+    badge.className = 'rbadge';
+    badge.id = 'resBadge';
+    if (price <= 0) {
+      badge.textContent = 'Enter a sale price';
+      big.className = 'rbig';
+    } else if (res.netProfit < 0) {
+      badge.textContent = 'Loss ' + pctStr(res.margin, 1);
+      big.className = 'rbig neg';
+    } else {
+      badge.textContent = 'Margin ' + pctStr(res.margin, 1);
+      big.className = 'rbig pos';
+    }
+    big.appendChild(badge);
+    if (price <= 0) {
+      $('resSub').textContent = 'Enter a sale price above to see fees and profit per sale.';
+    } else {
+      $('resSub').textContent = usd(price) + ' sale − ' + usd(res.totalFees) + ' fees − ' + usd(cost + other) +
+        ' cost = ' + usd(res.netProfit) + ' per sale · you keep ' + pctStr(res.netPayout / price * 100, 1) + ' of the price';
+    }
+
+    // metrics
+    $('mFees').textContent = usd(res.totalFees);
+    $('mRate').textContent = price > 0 ? pctStr(res.effRate, 1) : '—';
+    $('mPayout').textContent = usd(res.netPayout);
+    $('mTargetK').textContent = 'Price for ' + usd(target) + ' profit';
+    $('mTarget').textContent = res.need == null ? '—' : usd(res.need);
+
+    // breakdown
+    var parts = [
+      { label: 'Platform fee', val: res.platformFee, color: '#debe82' },
+      { label: 'Fixed & listing fees', val: res.platformFixed + res.listingFee, color: '#e8a87c' },
+      { label: 'Processing fee', val: res.procFee, color: '#94c4ae' },
+      { label: 'Monthly plan share', val: res.monthlyShare, color: '#a9b7d0' },
+      { label: 'Product & other cost', val: cost + other, color: '#c9cfc9' },
+      { label: 'Net profit', val: Math.max(0, res.netProfit), color: '#1e7a58' }
+    ];
+    renderBar('bdBar', 'bdLegend', parts);
+    $('bdTotal').textContent = 'Fees ' + usd(res.totalFees) + ' · ' + (price > 0 ? pctStr(res.effRate, 1) + ' of price' : '');
+
+    // rows
+    $('rPrice').textContent = usd(price);
+    $('rPlatLabel').textContent = '− Platform fee (' + trimNum(cfg.pp) + '% of price)';
+    $('rPlatSub').textContent = plat.name + ' · ' + mode.name;
+    $('rPlat').textContent = usd(res.platformFee);
+    $('rFixedLabel').textContent = '− Fixed fee per sale';
+    $('rFixed').textContent = usd(res.platformFixed);
+    $('rListingLabel').textContent = '− Listing fee per sale';
+    $('rListingSub').textContent = res.listingFee > 0 ? 'Listing / auto-renew per sale' : 'Not charged by this platform';
+    $('rListing').textContent = usd(res.listingFee);
+    $('rProcLabel').textContent = '− Payment processing (' + trimNum(cfg.procPct) + '% + ' + usd(cfg.procFixed) + ')';
+    $('rProcSub').textContent = (mode.proc === 'none') ? 'Included in the platform fee' : (mode.proc === 'etsy' ? ETSY_PROC[state.etsy].label : PROC[state.processor].label + (state.intl ? ' + 1.5% international' : ''));
+    $('rProc').textContent = usd(res.procFee);
+    if (cfg.monthly > 0) {
+      $('rMonthlyLabel').textContent = '− Monthly plan share (' + usd(cfg.monthly) + ' ÷ ' + Math.max(units, 0) + ' orders)';
+      $('rMonthlySub').textContent = units > 0 ? 'Plan fee spread per sale' : 'Enter monthly orders to spread the plan fee';
+    } else {
+      $('rMonthlyLabel').textContent = '− Monthly plan share';
+      $('rMonthlySub').textContent = 'No monthly plan fee';
+    }
+    $('rMonthly').textContent = usd(res.monthlyShare);
+    $('rCost').textContent = usd(cost);
+    $('rOther').textContent = usd(other);
+    $('rNet').textContent = usd(res.netProfit);
+    $('rNet').className = 'rv ' + (res.netProfit < 0 ? 'r' : 'g');
+    $('rNetSub').textContent = price > 0 ? 'Margin ' + pctStr(res.margin, 1) + ' of sale price' : '';
+
+    // monthly
+    $('rMonthRevSub').textContent = usd(price) + ' × ' + units + ' orders';
+    $('rMonthRev').textContent = usd(price * units);
+    $('rMonthPlan').textContent = usd(cfg.monthly);
+    var monthProfit = res.netProfit * units;
+    $('rMonthProfitSub').textContent = usd(res.netProfit) + ' × ' + units + ' orders';
+    $('rMonthProfit').textContent = usd(monthProfit);
+    $('rMonthProfit').className = 'rv ' + (monthProfit < 0 ? 'r' : 'g');
+
+    // reverse
+    var fixedAll = cfg.pf + cfg.listing + cfg.procFixed + res.monthlyShare;
+    $('rTargetPrice').textContent = res.need == null ? 'Not possible' : usd(res.need);
+    $('rTargetSub').textContent = 'to net ' + usd(target) + ' profit per sale on ' + plat.name + ' · ' + mode.name;
+    if (res.need == null) {
+      $('reverseNote').textContent = 'Platform and processing percentages add up to 100% or more, so no price can reach the target.';
+    } else {
+      $('reverseNote').textContent = 'Formula: (' + usd(target) + ' target + ' + usd(cost + other) + ' cost + ' + usd(fixedAll) + ' fixed fees) ÷ (1 − ' +
+        trimNum(cfg.pp + cfg.procPct) + '%) = ' + usd(res.need) + ' (rounded up to the cent).' +
+        (price > 0 ? ' Selling at your current ' + usd(price) + ' leaves ' + usd(res.netProfit) + ', ' + (res.netProfit >= target ? 'above' : 'below') + ' your target.' : '');
+    }
+
+    // comparison
+    renderComparison(price, cost, other, units, target);
+  }
+
+  function renderComparison(price, cost, other, units, target){
+    var list = $('cmpList');
+    var rows = CMP_ENTRIES.map(function(e){
+      var cfg = getPreset(e.pkey, e.mkey, e.proc);
+      var res = compute(cfg, price, cost, other, units);
+      return { e: e, cfg: cfg, res: res };
+    });
+    var best = null;
+    rows.forEach(function(r){ if (best === null || r.res.netProfit > best.res.netProfit) best = r; });
+
+    $('cmpSectionLabel').textContent = 'COMPARE ALL PLATFORMS AT ' + usd(price).toUpperCase();
+    $('cmpHeadTarget').textContent = 'Price for ' + usd(target);
+    list.innerHTML = '';
+    rows.forEach(function(r){
+      var e = r.e, res = r.res, mode = findMode(e.pkey, e.mkey);
+      var isSel = (state.pkey === e.pkey && state.mkey === e.mkey &&
+                   (e.pkey !== 'direct' || state.processor === e.proc));
+      var div = document.createElement('div');
+      div.className = 'cmp-row' + (isSel ? ' sel' : '');
+      div.setAttribute('data-id', e.id);
+      div.setAttribute('tabindex', '0');
+      var nm = e.name || PLATFORMS[e.pkey].name;
+      var sub = e.sub || (mode.name + ' · ' + r.cfg.procLabel);
+      var badges = '';
+      if (best && Math.abs(r.res.netProfit - best.res.netProfit) < 1e-9 && rows.length > 1) badges += '<span class="cmp-badge best">LOWEST FEES</span>';
+      if (isSel) badges += '<span class="cmp-badge">SELECTED</span>';
+      div.innerHTML =
+        '<div class="cmp-name">' + nm + '<small>' + sub + '</small>' + badges + '</div>' +
+        '<div class="cmp-metric"><span>Fees</span><b>' + usd(res.totalFees) + '</b></div>' +
+        '<div class="cmp-metric"><span>Net profit</span><b class="' + (res.netProfit < 0 ? 'neg' : 'pos') + '">' + usd(res.netProfit) + '</b></div>' +
+        '<div class="cmp-metric"><span>Margin</span><b>' + (price > 0 ? pctStr(res.margin, 1) : '—') + '</b></div>' +
+        '<div class="cmp-metric"><span>Price for target</span><b>' + (res.need == null ? '—' : usd(res.need)) + '</b></div>' +
+        '<div class="cmp-stack">' + mode.stack + (mode.proc === 'none' ? '' : ' → ' + r.cfg.procLabel) + (r.cfg.monthly > 0 ? ' · ' + usd(r.cfg.monthly) + '/mo ÷ ' + units + ' orders' : '') + '</div>';
+      div.onclick = function(){ chooseComparison(e); };
+      div.onkeydown = function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); chooseComparison(e); } };
+      list.appendChild(div);
+    });
+
+    var note = 'Net profit uses ' + usd(price) + ' price, ' + usd(cost + other) + ' cost per sale, ' + units + ' orders/month' +
+      (state.intl ? ', international +1.5% on' : ', domestic processing');
+    var bestMsg = '';
+    if (best) {
+      var bn = best.e.name || PLATFORMS[best.e.pkey].name;
+      bestMsg = ' · lowest fees here: ' + bn + ' (' + usd(best.res.netProfit) + ' profit).';
+    }
+    $('cmpNote').textContent = note + bestMsg + ' Tap any row to load it in the calculator.';
+  }
+
+  function chooseComparison(e){
+    state.pkey = e.pkey;
+    state.mkey = e.mkey;
+    if (e.pkey === 'direct' && e.proc) {
+      state.processor = e.proc;
+      $('procStripe').classList.toggle('active', e.proc === 'stripe');
+      $('procPaypal').classList.toggle('active', e.proc === 'paypal');
+    }
+    applyPresetToFields();
+    renderPlatformPills();
+    calc();
+  }
+
+  /* ---------------- live recalculation on input ---------------- */
+  ['price','target','prodCost','otherCost','units','fPlatPct','fPlatFixed','fListing','fProcPct','fProcFixed','fMonthly'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+  });
+
+  /* ---------------- init ---------------- */
+  applyPresetToFields();
+  renderPlatformPills();
+  calc();
+})();
+</script>
+</body>
+</html>
