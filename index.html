@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creator Fee, Tax, Seller &amp; Delivery Calculators — free Single-File Web Apps | PixelNoteStudio</title>
-<meta name="description" content="Four free, single-file HTML calculators: creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal, plus Korean VAT (general &amp; simplified), 3.3% freelancer income tax &amp; refund, platform fees, break-even ROAS, delivery-app commission and per-order take-home pay.">
+<title>Freelance Rate, Creator Fee, Tax, Seller &amp; Delivery Calculators — free Single-File Web Apps | PixelNoteStudio</title>
+<meta name="description" content="Five free, single-file HTML calculators: freelance hourly rate, project quote and 3-milestone split, creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal, plus Korean VAT (general &amp; simplified), 3.3% freelancer income tax &amp; refund, platform fees, break-even ROAS, delivery-app commission and per-order take-home pay.">
 <style>
   :root{
     --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
@@ -26,6 +26,8 @@
   .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
   @media(max-width:680px){.grid{grid-template-columns:1fr}}
+  .card.wide{grid-column:1 / -1}
+  @media(max-width:680px){.card.wide{grid-column:auto}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(16,40,34,.04);display:flex;flex-direction:column}
   .card .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--mint-bg);color:var(--ink);font-size:13px;font-weight:800;margin-bottom:10px}
   .card h2{font-size:18px;margin:0 0 4px;color:var(--ink);line-height:1.3}
@@ -50,8 +52,8 @@
 <header class="hero">
   <div class="wrap">
     <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE WEB CALCULATORS</div>
-    <h1>Creator Fee, Tax, Seller &amp; Delivery Calculators</h1>
-    <p>Four free, single-file HTML calculators: creator fees and net profit on Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus VAT, freelancer income tax, seller margin and delivery-app take-home for the Korean market. No sign-up, no tracking — every calculation runs in your browser.</p>
+    <h1>Freelance Rate, Creator Fee, Tax, Seller &amp; Delivery Calculators</h1>
+    <p>Five free, single-file HTML calculators: freelance hourly rate, project quote and milestone split — creator fees and net profit on Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus VAT, freelancer income tax, seller margin and delivery-app take-home for the Korean market. No sign-up, no tracking — every calculation runs in your browser.</p>
     <div class="badges">
       <span>Single HTML file</span>
       <span>Zero dependencies</span>
@@ -125,6 +127,22 @@
       <div class="btns">
         <a class="btn primary" href="./creator-fee-calculator/">Open calculator →</a>
         <a class="btn" href="https://pixelnotestudio.itch.io/creator-fee-profit-calculator" target="_blank" rel="noopener">itch.io</a>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <span class="num">5</span>
+      <h2>Freelance Hourly Rate &amp; Project Quote Calculator</h2>
+      <p class="ko">2027 프리랜서 시급·견적 계산기 (영문)</p>
+      <ul>
+        <li>Target annual take-home + tax % + monthly fixed costs (software, health, office) → minimum hourly rate</li>
+        <li>Billable hours per week, weeks off and project scope buffer % → recommended hourly rate</li>
+        <li>Fixed-price project quote for your estimated hours + 3-milestone split (30% kickoff · 40% mid-project · 30% delivery)</li>
+        <li>Rate comparison at 15–40 billable hours per week, annual revenue breakdown (take-home · tax · fixed costs · buffer) and full formulas</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="./freelance-rate-calculator/">Open calculator →</a>
+        <a class="btn" href="https://pixelnotestudio.itch.io/freelance-rate-calculator" target="_blank" rel="noopener">itch.io</a>
       </div>
     </section>
   </div>

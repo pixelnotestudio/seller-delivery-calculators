@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Freelance Hourly Rate &amp; Project Quote Calculator | PixelNoteStudio</title>
+<meta name="description" content="Free freelance rate calculator for 2027: work backwards from the annual take-home you want to your minimum hourly rate, recommended rate, a fixed-price project quote and a 3-milestone payment split.">
+<style>
+  :root{
+    --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
+    --mint:#94c4ae; --mint-bg:#e4efea; --mint-line:#c7dfd4;
+    --gold:#debe82;
+    --text:#1f2328; --muted:#5f6b68; --line:#dde8e4;
+    --green:#1e7a58; --red:#c2413b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;overflow-wrap:anywhere;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px 44px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:26px 0 22px}
+  .hero .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--mint);font-weight:700}
+  .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
+  .hero h1{font-size:26px;line-height:1.24;margin:12px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:14px;color:#cfe2d9}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
+
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:18px 2px 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,34,.03)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field .inp{position:relative}
+  .field input[type=number],.field input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:16px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .field input[type=number]{padding-right:34px}
+  .field input[type=number]:focus,.field input[type=text]:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+  .field .hint{font-size:11px;color:#8a9692;line-height:1.35}
+  .field .unit.wide{font-size:11px}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#f7faf8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:active{background:var(--mint-bg)}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  .subtotal{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 0 0;padding:10px 12px;background:#f7faf8;border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--muted)}
+  .subtotal b{color:var(--ink);font-size:14px;white-space:nowrap}
+  .gridsub{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:520px){.gridsub{grid-template-columns:repeat(3,1fr);gap:6px}}
+
+  .result{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+  .result::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .result .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .result .rbig{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .result .rbig.pos{color:#9fe3c2}
+  .result .rbig.neg{color:#ffb4ae}
+  .result .rsub{font-size:13px;color:#cfe2d9}
+  .result .rbadge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb;vertical-align:middle}
+  .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
+  .warn.show{display:block}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3;min-height:15px}
+  .metric .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+  .metric .v small{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px}
+  .metric.gold{background:#fbf6ea;border-color:#efe2c4}
+  .metric.gold .v{color:#7a5a1f}
+
+  .breakdown{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .bd-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+  .bd-head h3{margin:0;font-size:13.5px;color:var(--ink)}
+  .bd-head span{font-size:11.5px;color:var(--muted)}
+  .bar{height:16px;border-radius:8px;overflow:hidden;display:flex;background:#eef2f0;margin-bottom:12px}
+  .bar div{height:100%}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .lg i{width:9px;height:9px;border-radius:3px;flex:none}
+  .lg b{margin-left:auto;color:var(--text);font-weight:700}
+
+  .rows{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f0;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .rk{color:var(--muted);min-width:0}
+  .row .rk small{display:block;font-size:11px;color:#93a09c}
+  .row .rv{font-weight:800;color:var(--text);white-space:nowrap}
+  .row .rv.g{color:var(--green)}
+  .row .rv.r{color:var(--red)}
+  .row.total .rk{color:var(--text);font-weight:700}
+  .row.total .rv{font-size:17px;color:var(--ink)}
+  .row.total .rv.g{color:var(--green)}
+  .row.total .rv.r{color:var(--red)}
+  .row.step .rk{padding-left:8px}
+  .row.step .rv{font-weight:700}
+
+  .note{font-size:11.5px;color:#8a9692;line-height:1.55;margin:10px 2px 0}
+  details.ref{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+  details.ref summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:13px}
+  details.ref .formula{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap}
+  details.ref p{margin:8px 0 0;font-size:11.5px;color:#8a9692}
+  details.ref ul{margin:8px 0 0;padding-left:18px;font-size:12px}
+  details.ref li{margin-bottom:4px}
+
+  /* comparison */
+  .cmp{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+  .cmp-head,.cmp-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.05fr;gap:8px;align-items:center;padding:10px 14px}
+  .cmp-head{background:#f0efe7;font-size:11px;letter-spacing:.03em;color:var(--muted);font-weight:700;text-transform:uppercase}
+  .cmp-head span:not(:first-child),.cmp-row .cmp-metric b{text-align:right}
+  .cmp-row{border-top:1px solid #eef2f0;cursor:pointer}
+  .cmp-row:hover{background:#fafcfb}
+  .cmp-row.sel{background:var(--mint-bg)}
+  .cmp-row .cmp-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;min-width:0}
+  .cmp-row .cmp-name small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+  .cmp-badge{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:1px 7px;border-radius:999px;background:#fbf3df;border:1px solid #efdfbd;color:#7a5a1f}
+  .cmp-badge.best{background:#e4efea;border-color:var(--mint-line);color:#1c5d49}
+  .cmp-metric{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .cmp-metric span{display:none}
+  .cmp-metric b{display:block}
+  .cmp-metric b.pos{color:var(--green)}
+  @media(max-width:640px){
+    .cmp-head{display:none}
+    .cmp-row{grid-template-columns:1fr 1fr;gap:6px 8px;padding:13px 14px}
+    .cmp-row .cmp-name{grid-column:1 / -1}
+    .cmp-metric{display:flex;justify-content:space-between;align-items:baseline;gap:6px;background:#fafbf9;border-radius:8px;padding:5px 8px;font-size:12.5px}
+    .cmp-row.sel .cmp-metric{background:rgba(255,255,255,.6)}
+    .cmp-metric span{display:inline;font-size:11px;font-weight:600;color:var(--muted)}
+    .cmp-metric b{text-align:right}
+  }
+
+  /* quote + milestones */
+  .quote{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+  .quote::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .quote .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .quote .rbig{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .quote .rbig.pos{color:#9fe3c2}
+  .quote .rsub{font-size:13px;color:#cfe2d9}
+  .quote .rbadge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb;vertical-align:middle}
+  .ms .row .rv{font-size:15px}
+  .ms .row .rk b{color:var(--text);font-weight:700}
+  .ms .pct{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--mint-bg);color:#1c5d49;border:1px solid var(--mint-line)}
+
+  /* CTA */
+  .cta-title{text-align:center;margin:26px 0 4px}
+  .cta-title .kicker{font-size:12px;letter-spacing:.12em;color:#8a7a52;font-weight:700}
+  .cta-title h2{font-size:20px;margin:4px 0 6px;color:var(--ink)}
+  .cta-title p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .offer{display:flex;flex-direction:column;gap:12px}
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
+  .offer-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,40,34,.08)}
+  .offer-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2c6d59;background:var(--mint-bg);border:1px solid var(--mint-line);padding:3px 9px;border-radius:999px}
+  .offer-card.gold .tag{color:#7a5a1f;background:#fbf3df;border-color:#efdfbd}
+  .offer-card h3{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+  .offer-card p{font-size:13px;color:var(--muted);margin:0}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .offer-card .go{align-self:flex-start;margin-top:4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
+  .offer-card .go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:7.5px 13px}
+  .offer-card.gold .go{background:#8a6c2e}
+  .offer-card.gold .go.alt{background:#fff;color:#7a5a1f;border-color:#8a6c2e}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#93a09c;line-height:1.7}
+  footer b{color:#5f6b68}
+  footer a{color:#5f6b68}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE FREELANCE RATE CALCULATOR</div>
+    <h1>2027 Freelance Hourly Rate &amp;<br>Project Quote Calculator</h1>
+    <p>Work backwards from the take-home you actually want: your minimum hourly rate, a recommended rate with a scope buffer, and a fixed project quote split into three milestone payments.</p>
+    <div class="badges"><span>Free · no sign-up</span><span>Nothing leaves your browser</span><span>Mobile friendly</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="warn" id="warnBox">Your tax rate is 100% or more — lower it below 100% to see a rate.</div>
+
+  <!-- ================= STEP 1 : INCOME TARGET ================= -->
+  <div class="section-label">STEP 1 · WHAT YOU WANT TO TAKE HOME</div>
+  <div class="card">
+    <h2><span class="num">1</span>Your income target and fixed costs</h2>
+    <div class="grid">
+      <div class="field full">
+        <label for="target">Target annual take-home (USD)</label>
+        <div class="inp"><input type="number" id="target" inputmode="decimal" min="0" step="1000" value="60000"><span class="unit">/yr</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="50000" onclick="setTarget(50000)">$50k</button>
+          <button type="button" class="chip" data-target="75000" onclick="setTarget(75000)">$75k</button>
+          <button type="button" class="chip" data-target="100000" onclick="setTarget(100000)">$100k</button>
+          <button type="button" class="chip" data-target="150000" onclick="setTarget(150000)">$150k</button>
+        </div>
+        <div class="hint">The money that actually reaches your bank account after tax and business costs.</div>
+      </div>
+      <div class="field full">
+        <label for="tax">Tax rate on profit (%)</label>
+        <div class="inp"><input type="number" id="tax" inputmode="decimal" min="0" max="99" step="1" value="25"><span class="unit">%</span></div>
+        <div class="hint">Income tax + self-employment tax + local tax, as one planning rate. 20–35% is a common range. Not tax advice.</div>
+      </div>
+      <div class="gridsub">
+        <div class="field">
+          <label for="software">Software &amp; tools</label>
+          <div class="inp"><input type="number" id="software" inputmode="decimal" min="0" step="10" value="150"><span class="unit">$/mo</span></div>
+        </div>
+        <div class="field">
+          <label for="health">Health insurance</label>
+          <div class="inp"><input type="number" id="health" inputmode="decimal" min="0" step="10" value="350"><span class="unit">$/mo</span></div>
+        </div>
+        <div class="field">
+          <label for="office">Office &amp; other</label>
+          <div class="inp"><input type="number" id="office" inputmode="decimal" min="0" step="10" value="250"><span class="unit">$/mo</span></div>
+        </div>
+      </div>
+      <div class="subtotal" style="grid-column:1 / -1">
+        <span>Total fixed costs — software, health, office, accounting, subscriptions</span>
+        <b id="fixedTotal">$750/mo · $9,000/yr</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STEP 2 : WORKING YEAR ================= -->
+  <div class="section-label">STEP 2 · YOUR WORKING YEAR AND A PROJECT</div>
+  <div class="card">
+    <h2><span class="num">2</span>Hours, time off and project scope</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="hrsWk">Billable hours per week</label>
+        <div class="inp"><input type="number" id="hrsWk" inputmode="decimal" min="0" max="80" step="1" value="25"><span class="unit">h/wk</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-hrs="15" onclick="setHrs(15)">15</button>
+          <button type="button" class="chip" data-hrs="20" onclick="setHrs(20)">20</button>
+          <button type="button" class="chip" data-hrs="25" onclick="setHrs(25)">25</button>
+          <button type="button" class="chip" data-hrs="30" onclick="setHrs(30)">30</button>
+          <button type="button" class="chip" data-hrs="40" onclick="setHrs(40)">40</button>
+        </div>
+        <div class="hint">Hours you actually invoice. Admin, email, marketing and calls are not billable — most freelancers bill 50–70% of their working hours.</div>
+      </div>
+      <div class="field">
+        <label for="weeksOff">Weeks off per year</label>
+        <div class="inp"><input type="number" id="weeksOff" inputmode="decimal" min="0" max="52" step="1" value="4"><span class="unit">wks</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-off="2" onclick="setOff(2)">2</button>
+          <button type="button" class="chip" data-off="4" onclick="setOff(4)">4</button>
+          <button type="button" class="chip" data-off="6" onclick="setOff(6)">6</button>
+          <button type="button" class="chip" data-off="8" onclick="setOff(8)">8</button>
+        </div>
+        <div class="hint">Vacation, public holidays and sick days — time you will not bill.</div>
+      </div>
+      <div class="field">
+        <label for="buffer">Project scope buffer (%)</label>
+        <div class="inp"><input type="number" id="buffer" inputmode="decimal" min="0" max="200" step="1" value="15"><span class="unit">%</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-buf="0" onclick="setBuf(0)">0</button>
+          <button type="button" class="chip" data-buf="10" onclick="setBuf(10)">10</button>
+          <button type="button" class="chip" data-buf="15" onclick="setBuf(15)">15</button>
+          <button type="button" class="chip" data-buf="20" onclick="setBuf(20)">20</button>
+          <button type="button" class="chip" data-buf="25" onclick="setBuf(25)">25</button>
+        </div>
+        <div class="hint">Cushion for scope creep, revision rounds and unbilled admin. 10–20% is typical.</div>
+      </div>
+      <div class="field">
+        <label for="projHours">Estimated project hours</label>
+        <div class="inp"><input type="number" id="projHours" inputmode="decimal" min="0" step="1" value="40"><span class="unit">h</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-ph="10" onclick="setHours(10)">10</button>
+          <button type="button" class="chip" data-ph="20" onclick="setHours(20)">20</button>
+          <button type="button" class="chip" data-ph="40" onclick="setHours(40)">40</button>
+          <button type="button" class="chip" data-ph="80" onclick="setHours(80)">80</button>
+          <button type="button" class="chip" data-ph="120" onclick="setHours(120)">120</button>
+        </div>
+        <div class="hint">Your honest hour estimate for one project — before the buffer.</div>
+      </div>
+      <div class="subtotal" style="grid-column:1 / -1">
+        <span id="yearLine">48 working weeks × 25 h = 1,200 billable hours a year</span>
+        <b id="yearTotal">1,200 h/yr</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESULT ================= -->
+  <div class="section-label">RESULT · YOUR RATE</div>
+  <div class="result">
+    <div class="rlabel">Recommended hourly rate · with scope buffer</div>
+    <div class="rbig" id="resBig">$0.00<span class="rbadge" id="resBadge">Minimum $0.00</span></div>
+    <div class="rsub" id="resSub"></div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">Minimum hourly rate</div><div class="v" id="mMin">$0.00</div></div>
+    <div class="metric gold"><div class="k">Recommended hourly rate</div><div class="v" id="mRec">$0.00</div></div>
+    <div class="metric"><div class="k" id="mQuoteK">Project quote · 40 h</div><div class="v" id="mQuote">$0.00</div></div>
+    <div class="metric"><div class="k">Gross revenue needed / month</div><div class="v" id="mMonthly">$0.00</div></div>
+  </div>
+
+  <div class="breakdown">
+    <div class="bd-head"><h3>Where the money you bill goes (a year at the recommended rate)</h3><span id="bdTotal"></span></div>
+    <div class="bar" id="bdBar"></div>
+    <div class="legend" id="bdLegend"></div>
+  </div>
+
+  <div class="rows">
+    <div class="row total"><div class="rk">Target annual take-home</div><div class="rv" id="rTarget">$0.00</div></div>
+    <div class="row step"><div class="rk"><span id="rTaxLabel">+ Income tax (25%)</span><small>Tax on your business profit</small></div><div class="rv r" id="rTax">$0.00</div></div>
+    <div class="row step"><div class="rk">= Pre-tax income needed</div><div class="rv" id="rPreTax">$0.00</div></div>
+    <div class="row step"><div class="rk"><span>+ Fixed costs</span><small id="rFixedSub">Software, health, office — $0/mo × 12</small></div><div class="rv r" id="rFixed">$0.00</div></div>
+    <div class="row total"><div class="rk">= Gross revenue to bill</div><div class="rv" id="rRevenue">$0.00</div></div>
+    <div class="row step"><div class="rk"><span>÷ Billable hours a year</span><small id="rHoursSub">25 h/wk × 48 working weeks</small></div><div class="rv" id="rHours">0 h</div></div>
+    <div class="row total"><div class="rk">= Minimum hourly rate</div><div class="rv" id="rMin">$0.00</div></div>
+    <div class="row step"><div class="rk"><span id="rBufLabel">+ Scope buffer (15%)</span><small>Scope creep, revisions and admin cushion</small></div><div class="rv g" id="rBuf">$0.00</div></div>
+    <div class="row total"><div class="rk">= Recommended hourly rate</div><div class="rv g" id="rRec">$0.00</div></div>
+  </div>
+
+  <!-- ================= PROJECT QUOTE ================= -->
+  <div class="section-label">PROJECT QUOTE · FIXED PRICE AND 3 MILESTONES</div>
+  <div class="quote">
+    <div class="rlabel" id="qLabel">Fixed-price project quote · 40 estimated hours</div>
+    <div class="rbig" id="qBig">$0.00<span class="rbadge" id="qBadge">Minimum $0.00</span></div>
+    <div class="rsub" id="qSub"></div>
+  </div>
+
+  <div class="rows ms">
+    <div class="row"><div class="rk"><b>Milestone 1 · Kickoff deposit</b><span class="pct">30%</span><small>Paid before work starts — books the slot and covers the first week.</small></div><div class="rv g" id="ms1">$0.00</div></div>
+    <div class="row"><div class="rk"><b>Milestone 2 · Mid-project review</b><span class="pct">40%</span><small>Paid when the client sees the first working version.</small></div><div class="rv g" id="ms2">$0.00</div></div>
+    <div class="row"><div class="rk"><b>Milestone 3 · Final delivery</b><span class="pct">30%</span><small>Paid on handover of the final files.</small></div><div class="rv g" id="ms3">$0.00</div></div>
+    <div class="row total"><div class="rk">Total fixed quote</div><div class="rv" id="msTotal">$0.00</div></div>
+  </div>
+  <p class="note" id="quoteNote"></p>
+
+  <!-- ================= COMPARISON ================= -->
+  <div class="section-label">WHAT IF YOU BILL MORE OR FEWER HOURS?</div>
+  <div class="cmp" id="cmp">
+    <div class="cmp-head">
+      <span>Billable h / week</span><span>Hours / year</span><span>Minimum rate</span><span>Recommended</span><span id="cmpHeadQuote">Quote · 40 h</span>
+    </div>
+    <div id="cmpList"></div>
+  </div>
+  <p class="note">Same take-home target, tax rate, fixed costs, weeks off and scope buffer — only the billable hours change. Tap a row to load it into the calculator.</p>
+
+  <details class="ref">
+    <summary>Formulas and assumptions</summary>
+    <div class="formula">pre-tax income        = target take-home ÷ (1 − tax %)
+gross revenue to bill = pre-tax income + (monthly fixed costs × 12)
+billable hours / year = billable hours per week × (52 − weeks off)
+minimum hourly rate   = gross revenue to bill ÷ billable hours / year
+recommended rate      = minimum hourly rate × (1 + scope buffer %)
+project quote         = recommended rate × estimated project hours   (rounded to $1)
+milestones            = 30% kickoff · 40% mid-project · 30% final delivery</div>
+    <ul>
+      <li><strong>Fixed costs are treated as tax-deductible business expenses</strong> — they are added on top of the pre-tax income you need, so you are taxed on profit after those costs.</li>
+      <li><strong>Billable hours means hours you invoice.</strong> Email, admin, marketing, calls, invoicing and revisions are not billable. Most solo freelancers bill 50–70% of the hours they actually work.</li>
+      <li><strong>Weeks off</strong> should include vacation, public holidays and sick days.</li>
+      <li><strong>The scope buffer</strong> sits on top of the minimum rate. It is the cheapest insurance against scope creep: quote it up front instead of asking for more later.</li>
+      <li><strong>Not included:</strong> retirement contributions, savings, debt repayment, bad-debt risk, unpaid invoices and tool costs you forgot to list. Add them to your target or fixed costs.</li>
+      <li><strong>Tax rate</strong> is a planning estimate (income tax + self-employment tax + local tax) — not tax advice. Check your local rates.</li>
+    </ul>
+  </details>
+
+  <p class="note">This is a planning calculator. Actual taxes and costs differ by country, entity and year. Nothing you type leaves your browser.</p>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta-title">
+    <div class="kicker">MORE FROM PIXELNOTESTUDIO</div>
+    <h2>Your rate is set — now track the hours, quotes and invoices</h2>
+    <p>Two templates that put today's numbers to work.</p>
+  </div>
+  <div class="offer">
+    <div class="offer-card">
+      <span class="tag">Notion template · $9</span>
+      <h3>2027 Freelancer &amp; Solopreneur OS — 5 linked Notion databases</h3>
+      <p>Clients, projects, tasks, invoices and a tax sheet in one Notion workspace. Set your rate once; totals, VAT and unpaid balances roll up on their own.</p>
+      <div class="btnrow">
+        <a class="go" href="https://pixelnotestudio.gumroad.com/l/notion-freelancer-os" target="_blank" rel="noopener">Gumroad — $9 →</a>
+        <a class="go alt" href="https://ko-fi.com/s/edc1eb5b24" target="_blank" rel="noopener">Ko-fi</a>
+        <a class="go alt" href="https://payhip.com/PixelNoteStudio" target="_blank" rel="noopener">Payhip store</a>
+      </div>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag">2027 Invoice &amp; Quote Pack · $7</span>
+      <h3>Freelancer Invoice, Quote &amp; Payment Tracker — Excel + Printable PDF</h3>
+      <p>Quote it, invoice it and see what is still unpaid: quote, invoice, revenue and unpaid sheets with formulas already wired, plus printable quote, invoice and reminder pages.</p>
+      <div class="btnrow">
+        <a class="go" href="https://pixelnotestudio.gumroad.com/l/2027invoice" target="_blank" rel="noopener">Gumroad — $7 →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>PixelNoteStudio</b> · 2027 Freelance Hourly Rate &amp; Project Quote Calculator (free)<br>
+    More free tools: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a><br>
+    Planning estimate only — not tax or legal advice.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var r2 = function(n){ return Math.round((n + 1e-9) * 100) / 100; };
+  var usd = function(n){
+    var neg = n < 0;
+    var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-$' : '$') + s;
+  };
+  var usd0 = function(n){
+    var neg = n < 0;
+    var s = Math.abs(Math.round(n)).toLocaleString('en-US');
+    return (neg ? '-$' : '$') + s;
+  };
+  var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; };
+  var pctStr = function(n, d){ return (isFinite(n) ? n : 0).toFixed(d == null ? 1 : d) + '%'; };
+  var intStr = function(n){ return Math.round(n).toLocaleString('en-US'); };
+
+  window.setTarget = function(v){ $('target').value = v; calc(); };
+  window.setHrs = function(v){ $('hrsWk').value = v; calc(); };
+  window.setOff = function(v){ $('weeksOff').value = v; calc(); };
+  window.setBuf = function(v){ $('buffer').value = v; calc(); };
+  window.setHours = function(v){ $('projHours').value = v; calc(); };
+
+  function compute(){
+    var target = num('target');
+    var taxPct = num('tax');
+    var fixedMonthly = num('software') + num('health') + num('office');
+    var fixedAnnual = fixedMonthly * 12;
+    var hrsWk = num('hrsWk');
+    var weeksOff = Math.min(num('weeksOff'), 52);
+    var weeksWorked = Math.max(0, 52 - weeksOff);
+    var hoursYr = hrsWk * weeksWorked;
+    var bufferPct = num('buffer');
+    var projHours = num('projHours');
+    var invalidTax = taxPct >= 100;
+
+    var grossPreTax = invalidTax ? 0 : target / (1 - taxPct / 100);
+    var taxAmt = invalidTax ? 0 : grossPreTax - target;
+    var revenueNeeded = grossPreTax + fixedAnnual;
+    var minRate = hoursYr > 0 ? revenueNeeded / hoursYr : 0;
+    var recRate = minRate * (1 + bufferPct / 100);
+    var bufferPerHour = recRate - minRate;
+    var bufferAnnual = recRate * hoursYr - revenueNeeded;
+    var revenueAtRec = recRate * hoursYr;
+    var quoteRaw = recRate * projHours;
+    var quote = Math.round(quoteRaw + 1e-9);
+    var minQuote = Math.round(minRate * projHours + 1e-9);
+    var ms1 = r2(quote * 0.3);
+    var ms2 = r2(quote * 0.4);
+    var ms3 = r2(quote - ms1 - ms2);
+    return {
+      target: target, taxPct: taxPct, fixedMonthly: fixedMonthly, fixedAnnual: fixedAnnual,
+      hrsWk: hrsWk, weeksOff: weeksOff, weeksWorked: weeksWorked, hoursYr: hoursYr,
+      bufferPct: bufferPct, projHours: projHours, invalidTax: invalidTax,
+      grossPreTax: grossPreTax, taxAmt: taxAmt, revenueNeeded: revenueNeeded,
+      minRate: minRate, recRate: recRate, bufferPerHour: bufferPerHour, bufferAnnual: bufferAnnual,
+      revenueAtRec: revenueAtRec, quoteRaw: quoteRaw, quote: quote, minQuote: minQuote,
+      ms1: ms1, ms2: ms2, ms3: ms3
+    };
+  }
+
+  function rateAt(hrsWk, r){
+    var hoursYr = hrsWk * r.weeksWorked;
+    var minRate = hoursYr > 0 ? r.revenueNeeded / hoursYr : 0;
+    var recRate = minRate * (1 + r.bufferPct / 100);
+    var quote = Math.round(recRate * r.projHours + 1e-9);
+    return { hrsWk: hrsWk, hoursYr: hoursYr, minRate: minRate, recRate: recRate, quote: quote };
+  }
+
+  function renderBar(barId, legendId, parts){
+    var bar = $(barId), legend = $(legendId);
+    bar.innerHTML = ''; legend.innerHTML = '';
+    var total = 0;
+    parts.forEach(function(p){ if (p.val > 0) total += p.val; });
+    var base = Math.max(total, 1);
+    parts.forEach(function(p){
+      if (p.val <= 0.0000001) return;
+      var seg = document.createElement('div');
+      seg.style.width = Math.max(0, Math.min(100, p.val / base * 100)) + '%';
+      seg.style.background = p.color;
+      seg.title = p.label + ' ' + usd(p.val);
+      bar.appendChild(seg);
+      var lg = document.createElement('div');
+      lg.className = 'lg';
+      lg.innerHTML = '<i style="background:' + p.color + '"></i>' + p.label + '<b>' + usd(p.val) + '</b>';
+      legend.appendChild(lg);
+    });
+  }
+
+  function setBig(el, value, badgeText, cls){
+    el.textContent = value;
+    var badge = document.createElement('span');
+    badge.className = 'rbadge';
+    if (el.id === 'resBig') badge.id = 'resBadge';
+    if (el.id === 'qBig') badge.id = 'qBadge';
+    badge.textContent = badgeText;
+    el.className = cls;
+    el.appendChild(badge);
+  }
+
+  function calc(){
+    var r = compute();
+    var ok = !r.invalidTax && r.hoursYr > 0;
+
+    $('warnBox').classList.toggle('show', r.invalidTax);
+
+    // summary lines
+    $('fixedTotal').textContent = usd0(r.fixedMonthly) + '/mo · ' + usd0(r.fixedAnnual) + '/yr';
+    $('yearLine').textContent = intStr(r.weeksWorked) + ' working weeks × ' + (Math.round(r.hrsWk * 100) / 100) + ' h = ' + intStr(r.hoursYr) + ' billable hours a year';
+    $('yearTotal').textContent = intStr(r.hoursYr) + ' h/yr';
+
+    // active chips
+    document.querySelectorAll('.chip[data-target]').forEach(function(c){
+      c.classList.toggle('active', parseFloat(c.getAttribute('data-target')) === r.target);
+    });
+    document.querySelectorAll('.chip[data-hrs]').forEach(function(c){
+      c.classList.toggle('active', parseFloat(c.getAttribute('data-hrs')) === r.hrsWk);
+    });
+    document.querySelectorAll('.chip[data-off]').forEach(function(c){
+      c.classList.toggle('active', parseFloat(c.getAttribute('data-off')) === r.weeksOff);
+    });
+    document.querySelectorAll('.chip[data-buf]').forEach(function(c){
+      c.classList.toggle('active', parseFloat(c.getAttribute('data-buf')) === r.bufferPct);
+    });
+    document.querySelectorAll('.chip[data-ph]').forEach(function(c){
+      c.classList.toggle('active', parseFloat(c.getAttribute('data-ph')) === r.projHours);
+    });
+
+    // headline
+    if (!ok) {
+      setBig($('resBig'), usd(0), r.invalidTax ? 'Tax rate too high' : 'Enter billable hours', 'rbig neg');
+      $('resSub').textContent = r.invalidTax
+        ? 'A tax rate of 100% or more leaves nothing to take home.'
+        : 'Enter billable hours per week (and remember weeks off cannot be 52+).';
+    } else {
+      setBig($('resBig'), usd(r.recRate), 'Minimum ' + usd(r.minRate), 'rbig pos');
+      $('resSub').textContent = usd(r.revenueNeeded) + ' gross ÷ ' + intStr(r.hoursYr) + ' billable hours = ' +
+        usd(r.minRate) + ' minimum · +' + (Math.round(r.bufferPct * 10) / 10) + '% buffer = ' + usd(r.recRate) + ' recommended';
+    }
+
+    // metrics
+    $('mMin').textContent = ok ? usd(r.minRate) : '—';
+    $('mRec').textContent = ok ? usd(r.recRate) : '—';
+    $('mQuoteK').textContent = 'Project quote · ' + (Math.round(r.projHours * 100) / 100) + ' h';
+    $('mQuote').textContent = ok ? usd(r.quote) : '—';
+    $('mMonthly').textContent = r.invalidTax ? '—' : usd(r.revenueNeeded / 12);
+
+    // breakdown
+    var parts = [
+      { label: 'Take-home', val: r.target, color: '#1e7a58' },
+      { label: 'Income tax', val: Math.max(0, r.taxAmt), color: '#debe82' },
+      { label: 'Fixed costs', val: r.fixedAnnual, color: '#94c4ae' },
+      { label: 'Scope buffer', val: Math.max(0, r.bufferAnnual), color: '#a9b7d0' }
+    ];
+    renderBar('bdBar', 'bdLegend', parts);
+    $('bdTotal').textContent = ok ? usd(r.revenueAtRec) + ' a year · ' + usd(r.revenueAtRec / 12) + '/mo' : '—';
+
+    // rows
+    $('rTarget').textContent = usd(r.target);
+    $('rTaxLabel').textContent = '+ Income tax (' + (Math.round(r.taxPct * 10) / 10) + '%)';
+    $('rTax').textContent = r.invalidTax ? '—' : usd(r.taxAmt);
+    $('rPreTax').textContent = r.invalidTax ? '—' : usd(r.grossPreTax);
+    $('rFixed').textContent = usd(r.fixedAnnual);
+    $('rFixedSub').textContent = 'Software, health, office — ' + usd0(r.fixedMonthly) + '/mo × 12';
+    $('rRevenue').textContent = r.invalidTax ? '—' : usd(r.revenueNeeded);
+    $('rHours').textContent = intStr(r.hoursYr) + ' h';
+    $('rHoursSub').textContent = (Math.round(r.hrsWk * 100) / 100) + ' h/wk × ' + intStr(r.weeksWorked) + ' working weeks';
+    $('rMin').textContent = ok ? usd(r.minRate) : '—';
+    $('rBufLabel').textContent = '+ Scope buffer (' + (Math.round(r.bufferPct * 10) / 10) + '%)';
+    $('rBuf').textContent = ok ? usd(r.bufferPerHour) + ' / h' : '—';
+    $('rRec').textContent = ok ? usd(r.recRate) : '—';
+
+    // quote
+    $('qLabel').textContent = 'Fixed-price project quote · ' + (Math.round(r.projHours * 100) / 100) + ' estimated hours';
+    if (!ok) {
+      setBig($('qBig'), usd(0), '—', 'rbig neg');
+      $('qSub').textContent = 'Fix the inputs above to see the quote.';
+      $('ms1').textContent = '—'; $('ms2').textContent = '—'; $('ms3').textContent = '—';
+      $('msTotal').textContent = '—';
+      $('quoteNote').textContent = '';
+    } else {
+      setBig($('qBig'), usd(r.quote), 'Minimum ' + usd(r.minQuote), 'rbig pos');
+      $('qSub').textContent = usd(r.recRate) + ' recommended × ' + (Math.round(r.projHours * 100) / 100) + ' h = ' +
+        usd(r.quoteRaw) + ' → ' + usd(r.quote) + '. Without the buffer the floor is ' + usd(r.minQuote) + ' — never quote below it.';
+      $('ms1').textContent = usd(r.ms1);
+      $('ms2').textContent = usd(r.ms2);
+      $('ms3').textContent = usd(r.ms3);
+      $('msTotal').textContent = usd(r.quote);
+      $('quoteNote').textContent = 'Milestones add up to the ' + usd(r.quote) + ' fixed quote (30% ' + usd(r.ms1) + ' + 40% ' + usd(r.ms2) +
+        ' + 30% ' + usd(r.ms3) + '). 30/40/30 is a common split: enough up front to start, the largest payment once the client has seen progress, ' +
+        'and the rest on delivery. ' + (r.bufferPct > 0 ? 'The ' + (Math.round(r.bufferPct * 10) / 10) + '% buffer inside the rate is what absorbs the extra revision round nobody planned for.' : 'With a 0% buffer the quote has no room for scope creep — add one if you are not sure of the scope.');
+    }
+
+    // comparison
+    renderComparison(r, ok);
+  }
+
+  function renderComparison(r, ok){
+    var list = $('cmpList');
+    var hoursList = [15, 20, 25, 30, 35, 40];
+    if (r.hrsWk > 0 && hoursList.indexOf(r.hrsWk) === -1) hoursList.push(r.hrsWk);
+    hoursList.sort(function(a, b){ return a - b; });
+    $('cmpHeadQuote').textContent = 'Quote · ' + (Math.round(r.projHours * 100) / 100) + ' h';
+    list.innerHTML = '';
+    var maxRec = 0;
+    hoursList.forEach(function(h){
+      var row = rateAt(h, r);
+      if (row.recRate > maxRec) maxRec = row.recRate;
+    });
+    hoursList.forEach(function(h){
+      var row = rateAt(h, r);
+      var isSel = Math.abs(h - r.hrsWk) < 1e-9;
+      var div = document.createElement('div');
+      div.className = 'cmp-row' + (isSel ? ' sel' : '');
+      div.setAttribute('data-hrs', h);
+      div.setAttribute('tabindex', '0');
+      var badges = '';
+      if (isSel) badges += '<span class="cmp-badge">CURRENT</span>';
+      if (maxRec > 0 && Math.abs(row.recRate - maxRec) < 1e-9 && !isSel) badges += '<span class="cmp-badge best">HIGHEST RATE</span>';
+      div.innerHTML =
+        '<div class="cmp-name">' + h + ' h/week<small>' + intStr(r.weeksWorked) + ' working weeks</small>' + badges + '</div>' +
+        '<div class="cmp-metric"><span>Hours/yr</span><b>' + intStr(row.hoursYr) + '</b></div>' +
+        '<div class="cmp-metric"><span>Minimum</span><b>' + (ok ? usd(row.minRate) : '—') + '</b></div>' +
+        '<div class="cmp-metric"><span>Recommended</span><b class="pos">' + (ok ? usd(row.recRate) : '—') + '</b></div>' +
+        '<div class="cmp-metric"><span>Quote</span><b>' + (ok ? usd(row.quote) : '—') + '</b></div>';
+      div.onclick = function(){ $('hrsWk').value = h; calc(); };
+      div.onkeydown = function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); $('hrsWk').value = h; calc(); } };
+      list.appendChild(div);
+    });
+  }
+
+  ['target','tax','software','health','office','hrsWk','weeksOff','buffer','projHours'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

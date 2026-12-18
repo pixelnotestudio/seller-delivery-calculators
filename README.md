@@ -1,14 +1,15 @@
-# Creator Fee, Tax, Seller & Delivery Calculators
+# Freelance Rate, Creator Fee, Tax, Seller & Delivery Calculators
 
 [![Live demo — GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-1e7a58?style=for-the-badge)](https://pixelnotestudio.github.io/seller-delivery-calculators/)
 [![itch.io — Calculator #1](https://img.shields.io/badge/itch.io-Seller%20%26%20Freelancer%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator)
 [![itch.io — Calculator #2](https://img.shields.io/badge/itch.io-Delivery%20App%20Fee%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/delivery-app-fee-calculator)
 [![itch.io — Calculator #3](https://img.shields.io/badge/itch.io-VAT%20%26%20Income%20Tax%20Estimator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator)
 [![itch.io — Calculator #4](https://img.shields.io/badge/itch.io-Creator%20Fee%20%26%20Profit%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/creator-fee-profit-calculator)
+[![itch.io — Calculator #5](https://img.shields.io/badge/itch.io-Freelance%20Rate%20%26%20Quote%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/freelance-rate-calculator)
 [![Gumroad — Excel & Notion $7–$9](https://img.shields.io/badge/Gumroad-Excel%20%26%20Notion%20%247--%249-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
 [![Ko-fi Shop — $4.99–$9](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%244.99--%249-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
 
-Four free, single-file HTML calculators: creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus Korean VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
+Five free, single-file HTML calculators: freelance hourly rate, project quote and 3-milestone split — creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus Korean VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
 
 ## ▶ Live calculators
 
@@ -18,8 +19,9 @@ Four free, single-file HTML calculators: creator fees and net profit for Gumroad
 | 2 | **Delivery App Fee & Owner Take-Home Calculator** — Baemin / Coupang Eats / Yogiyo commission plans, card payment fees, owner-paid delivery fee, VAT, break-even order amount, per-order payout and monthly order targets | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/delivery-fee-calculator/) | [itch.io](https://pixelnotestudio.itch.io/delivery-app-fee-calculator) | [`delivery-fee-calculator/index.html`](delivery-fee-calculator/index.html) |
 | 3 | **2027 VAT & Freelancer Income Tax Estimator** — general VAT (sales VAT − purchase VAT, refund), simplified VAT (industry value-added rate 15–40%, 0.5% purchase credit, exemption / conversion checks), and 3.3% freelancer comprehensive income tax (simplified expense rate presets, basic deduction, 6–45% brackets, standard credit, local income tax, estimated refund) | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/tax-calculator/) | [itch.io](https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator) | [`tax-calculator/index.html`](tax-calculator/index.html) |
 | 4 | **2027 Creator Fee & Profit Calculator** (English) — Gumroad (10% + $0.50 direct, 30% Discover), Etsy (6.5% + $0.20 listing + Etsy Payments by country), Payhip (Free 5% / Plus 2% / Pro 0%), Ko-fi (Shop 5% / tips 0%), Stripe 2.9% + $0.30 and PayPal 3.49% + $0.49; net profit per sale, full fee breakdown, price for a target profit, all-platform comparison | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/creator-fee-calculator/) | [itch.io](https://pixelnotestudio.itch.io/creator-fee-profit-calculator) | [`creator-fee-calculator/index.html`](creator-fee-calculator/index.html) |
+| 5 | **2027 Freelance Hourly Rate & Project Quote Calculator** (English) — target annual take-home, tax rate, monthly fixed costs (software, health, office), billable hours per week, weeks off, project scope buffer %; minimum hourly rate, recommended rate, fixed-price project quote and 3-milestone split (30% / 40% / 30%), rate comparison at 15–40 billable hours/week | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/freelance-rate-calculator/) | [itch.io](https://pixelnotestudio.itch.io/freelance-rate-calculator) | [`freelance-rate-calculator/index.html`](freelance-rate-calculator/index.html) |
 
-> Calculators 1–3 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT and 3.3% withholding). Calculator 4 is in English for global creator platforms. The code is plain HTML/CSS/JS and easy to translate.
+> Calculators 1–3 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT and 3.3% withholding). Calculators 4–5 are in English for global creator platforms and freelancers. The code is plain HTML/CSS/JS and easy to translate.
 
 ## What the calculators do
 
@@ -70,6 +72,13 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
   `price for target = ceil((target + product cost + other cost + fixed fees) ÷ (1 − (platform% + processing%) ÷ 100))`
 - Sources: Gumroad pricing & help centre, Etsy Help, Payhip pricing, Ko-fi Help, Stripe pricing, PayPal merchant fees (read December 2026, US rates)
 
+### 5. 2027 Freelance Hourly Rate & Project Quote Calculator (English)
+
+- Inputs: target annual take-home, tax rate on profit, monthly fixed costs (software & tools, health insurance, office & other), billable hours per week, weeks off per year, project scope buffer %, estimated project hours
+- Outputs: minimum hourly rate, recommended hourly rate (minimum + scope buffer), fixed-price project quote, 3-milestone payment split (30% kickoff · 40% mid-project · 30% final delivery), annual revenue breakdown (take-home · tax · fixed costs · scope buffer), step-by-step math rows, and a comparison table at 15 / 20 / 25 / 30 / 35 / 40 billable hours per week
+- Math: `pre-tax income = take-home ÷ (1 − tax%)`; `gross revenue = pre-tax income + monthly fixed costs × 12`; `billable hours/year = hours/week × (52 − weeks off)`; `minimum rate = gross revenue ÷ billable hours/year`; `recommended rate = minimum × (1 + scope buffer%)`; `project quote = recommended rate × estimated hours` (rounded to $1); `milestones = 30% / 40% / 30%`
+- Default example: $60,000 take-home, 25% tax, $750/mo fixed costs, 25 h/wk, 4 weeks off, 15% buffer → $89,000 gross ÷ 1,200 h = $74.17 minimum → $85.29 recommended → $3,412 quote for 40 h → $1,023.60 / $1,364.80 / $1,023.60
+
 ## Full versions (paid — Excel & Notion, $7–$9)
 
 The free web calculators are the funnel; the repeat-use workbooks and Notion templates live on Gumroad and Ko-fi:
@@ -96,6 +105,7 @@ seller-margin-calculator/index.html
 delivery-fee-calculator/index.html
 tax-calculator/index.html
 creator-fee-calculator/index.html
+freelance-rate-calculator/index.html
 ```
 
 Or embed one in an iframe:
@@ -116,6 +126,8 @@ tax-calculator/
   index.html                      calculator #3 — VAT (general/simplified) + 3.3% freelancer income tax & refund
 creator-fee-calculator/
   index.html                      calculator #4 — creator fees & net profit (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal)
+freelance-rate-calculator/
+  index.html                      calculator #5 — freelance hourly rate, project quote & 3-milestone split
 LICENSE                           MIT
 ```
 
