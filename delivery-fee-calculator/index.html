@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 배달앱 수수료 &amp; 사장님 실수령 계산기 | PixelNoteStudio</title>
+<meta name="description" content="배달의민족·쿠팡이츠·요기요 중개이용료, 결제수수료, 배달비 부담금, 부가세, 원가까지 넣고 배달 한 건에 진짜 남는 돈과 월 목표 달성 주문 건수를 계산하는 무료 웹 계산기.">
+<style>
+  :root{
+    --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
+    --mint:#94c4ae; --mint-bg:#e4efea; --mint-line:#c7dfd4;
+    --gold:#debe82;
+    --text:#1f2328; --muted:#5f6b68; --line:#dde8e4;
+    --green:#1e7a58; --red:#c2413b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:26px 0 22px}
+  .hero .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--mint);font-weight:700}
+  .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
+  .hero h1{font-size:26px;line-height:1.28;margin:12px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:14px;color:#cfe2d9}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
+
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:18px 2px 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,34,.03)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit}
+  .pill.active{border-color:var(--ink);background:var(--ink);color:#fff}
+  .pill small{font-weight:500;opacity:.75;margin-left:3px}
+
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+  @media(min-width:560px){.plans{grid-template-columns:repeat(4,1fr)}}
+  .plan{border:1.5px solid var(--line);background:#fbfdfc;border-radius:12px;padding:8px 9px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;text-align:left;line-height:1.35}
+  .plan small{display:block;font-weight:500;font-size:11px;color:#8a9692;margin-top:1px}
+  .plan.active{border-color:var(--mint-line);background:var(--mint-bg);color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field .inp{position:relative}
+  .field input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 34px 11px 12px;font-size:16px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .field input[type=number]:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+  .field .hint{font-size:11px;color:#8a9692;line-height:1.35}
+
+  .checkline{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:10px}
+  .checkline input{width:16px;height:16px;accent-color:var(--ink)}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#f7faf8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:active{background:var(--mint-bg)}
+
+  .result{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+  .result::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .result .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .result .rbig{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .result .rbig.neg{color:#ffb4ae}
+  .result .rsub{font-size:13px;color:#cfe2d9}
+  .result .rbadge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb;vertical-align:middle}
+  .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
+  .warn.show{display:block}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3;min-height:15px}
+  .metric .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+  .metric .v small{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px}
+  .metric.gold{background:#fbf6ea;border-color:#efe2c4}
+  .metric.gold .v{color:#7a5a1f}
+
+  .breakdown{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .bd-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .bd-head h3{margin:0;font-size:13.5px;color:var(--ink)}
+  .bd-head span{font-size:11.5px;color:var(--muted)}
+  .bar{height:16px;border-radius:8px;overflow:hidden;display:flex;background:#eef2f0;margin-bottom:12px}
+  .bar div{height:100%}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  @media(min-width:560px){.legend{grid-template-columns:repeat(2,1fr)}}
+  .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .lg i{width:9px;height:9px;border-radius:3px;flex:none}
+  .lg b{margin-left:auto;color:var(--text);font-weight:700}
+
+  .rows{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f0;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .rk{color:var(--muted)}
+  .row .rk small{display:block;font-size:11px;color:#93a09c}
+  .row .rv{font-weight:800;color:var(--text);white-space:nowrap}
+  .row .rv.g{color:var(--green)}
+  .row .rv.r{color:var(--red)}
+  .row.total .rk{color:var(--text);font-weight:700}
+  .row.total .rv{font-size:17px;color:var(--ink)}
+
+  .note{font-size:11.5px;color:#8a9692;line-height:1.55;margin:10px 2px 0}
+  details.ref{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+  details.ref summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:13px}
+  details.ref table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+  details.ref th,details.ref td{border-bottom:1px solid #eef2f0;padding:7px 4px;text-align:left;vertical-align:top}
+  details.ref th{color:var(--ink);font-weight:700;background:#f7faf8}
+  details.ref p{margin:8px 0 0;font-size:11px;color:#8a9692}
+
+  /* CTA */
+  .cta-title{text-align:center;margin:26px 0 4px}
+  .cta-title .kicker{font-size:12px;letter-spacing:.12em;color:#8a7a52;font-weight:700}
+  .cta-title h2{font-size:20px;margin:4px 0 6px;color:var(--ink)}
+  .cta-title p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .offer{display:flex;flex-direction:column;gap:12px}
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
+  .offer-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,40,34,.08)}
+  .offer-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2c6d59;background:var(--mint-bg);border:1px solid var(--mint-line);padding:3px 9px;border-radius:999px}
+  .offer-card.gold .tag{color:#7a5a1f;background:#fbf3df;border-color:#efdfbd}
+  .offer-card.kofi .tag{color:#3d2a6b;background:#efe9fb;border-color:#d8c9f2}
+  .offer-card h3{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+  .offer-card p{font-size:13px;color:var(--muted);margin:0}
+  .offer-card .go{align-self:flex-start;margin-top:4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:10px}
+  .offer-card.gold .go{background:#8a6c2e}
+  .offer-card.kofi .go{background:#4b3585}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#93a09c;line-height:1.7}
+  footer b{color:#5f6b68}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE CALCULATOR</div>
+    <h1>2027 배달앱 수수료 &amp;<br>사장님 실수령 계산기</h1>
+    <p>배민·쿠팡이츠·요기요 중개이용료, 결제수수료, 배달비, 부가세, 원가까지 — 배달 한 건에 진짜 남는 돈을 10초 만에 계산하세요.</p>
+    <div class="badges"><span>무료 · 회원가입 없음</span><span>입력값 외부 전송 없음</span><span>모바일 지원</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 1. 플랫폼 ===== -->
+  <div class="section-label">STEP 1 · 배달앱 선택</div>
+  <div class="card">
+    <h2><span class="num">1</span>어느 배달앱으로 받으시나요?</h2>
+    <div class="pills" id="platformPills">
+      <button class="pill active" data-platform="baemin" onclick="pickPlatform(this)">배달의민족 <small>7.8%</small></button>
+      <button class="pill" data-platform="coupang" onclick="pickPlatform(this)">쿠팡이츠 <small>7.8%</small></button>
+      <button class="pill" data-platform="yogiyo" onclick="pickPlatform(this)">요기요 <small>9.7%</small></button>
+    </div>
+    <div style="font-size:12px;color:#5f6b68;font-weight:600;margin-bottom:6px">요금제 · 매출 구간 <span style="font-weight:500;color:#9aa6a2">(2026.12 공개 요율 기준 · 부가세 별도)</span></div>
+    <div class="plans" id="planGrid"></div>
+    <div class="grid">
+      <div class="field">
+        <label for="commissionRate">중개이용료율</label>
+        <div class="inp"><input type="number" id="commissionRate" inputmode="decimal" min="0" max="50" step="0.1" value="7.8"><span class="unit">%</span></div>
+      </div>
+      <div class="field">
+        <label for="payRate">결제수수료율</label>
+        <div class="inp"><input type="number" id="payRate" inputmode="decimal" min="0" max="20" step="0.1" value="3.0"><span class="unit">%</span></div>
+        <div class="chips">
+          <button class="chip" onclick="setPay(1.4)">영세 1.4%</button>
+          <button class="chip" onclick="setPay(2.0)">중소 2.0%</button>
+          <button class="chip" onclick="setPay(3.0)">일반·신규 3.0%</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="deliveryFee">가게 부담 배달비 (건당)</label>
+        <div class="inp"><input type="number" id="deliveryFee" inputmode="numeric" min="0" step="100" value="3400"><span class="unit">원</span></div>
+        <div class="hint">직접배달·픽업이면 0원, 배달대행이면 대행비 입력</div>
+      </div>
+      <div class="field">
+        <label for="discount">사장님 부담 할인 (건당)</label>
+        <div class="inp"><input type="number" id="discount" inputmode="numeric" min="0" step="100" value="0"><span class="unit">원</span></div>
+        <div class="hint">쿠폰·즉시할인 직접 부담분</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. 주문·원가 ===== -->
+  <div class="section-label">STEP 2 · 주문 금액과 원가</div>
+  <div class="card">
+    <h2><span class="num">2</span>한 건당 숫자를 넣어 보세요</h2>
+    <div class="grid">
+      <div class="field full">
+        <label for="orderAmount">주문금액 (고객이 결제한 메뉴 금액 · 배달비 별도)</label>
+        <div class="inp"><input type="number" id="orderAmount" inputmode="numeric" min="0" step="1000" value="25000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button class="chip" onclick="setOrder(15000)">15,000</button>
+          <button class="chip" onclick="setOrder(20000)">20,000</button>
+          <button class="chip" onclick="setOrder(25000)">25,000</button>
+          <button class="chip" onclick="setOrder(30000)">30,000</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cost">재료비·원가</label>
+        <div class="inp"><input type="number" id="cost" inputmode="numeric" min="0" step="100" value="9000"><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label for="pack">포장비·용기값</label>
+        <div class="inp"><input type="number" id="pack" inputmode="numeric" min="0" step="100" value="800"><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label for="ad">건당 광고비</label>
+        <div class="inp"><input type="number" id="ad" inputmode="numeric" min="0" step="100" value="0"><span class="unit">원</span></div>
+        <div class="hint">쓸 때만 넣으세요 (우리가게클릭 등)</div>
+      </div>
+      <div class="field">
+        <label for="targetMonthly">목표 월 순이익</label>
+        <div class="inp"><input type="number" id="targetMonthly" inputmode="numeric" min="0" step="100000" value="1000000"><span class="unit">원</span></div>
+      </div>
+    </div>
+    <label class="checkline"><input type="checkbox" id="vatOn" checked onchange="calc()"> 부가세 10% 반영 (메뉴 가격은 부가세 포함, 수수료·배달비는 부가세 별도 기준)</label>
+  </div>
+
+  <!-- ===== 결과 ===== -->
+  <div class="section-label">RESULT · 건당 실수령</div>
+  <div class="warn" id="warn1">⚠️ 이 주문은 한 건 팔 때마다 손해예요. 메뉴 가격을 올리거나 원가·포장비를 줄여 보세요.</div>
+
+  <div class="result">
+    <div class="rlabel">건당 실수령액 (정산 입금 · 수수료·배달비·부가세 반영)</div>
+    <div class="rbig" id="payout">0원<span class="rbadge" id="marginBadge">순이익률 0%</span></div>
+    <div class="rsub" id="payoutSub">개당 순이익 0원 · 공급가 0원 기준</div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">총 공제 (수수료+배달비+부가세)</div><div class="v" id="mTotalFee">0원</div></div>
+    <div class="metric"><div class="k">개당 순이익</div><div class="v" id="mNet">0원</div></div>
+    <div class="metric"><div class="k">손익분기 주문금액</div><div class="v" id="mBreakeven">0원</div></div>
+    <div class="metric gold"><div class="k">월 목표 달성 필요 주문</div><div class="v" id="mOrders">0건</div></div>
+  </div>
+
+  <div class="breakdown">
+    <div class="bd-head"><h3>주문금액 25,000원의 흐름</h3><span id="bdTotal">주문금액 기준</span></div>
+    <div class="bar" id="bdBar"></div>
+    <div class="legend" id="bdLegend"></div>
+  </div>
+
+  <div class="rows">
+    <div class="row"><div class="rk">주문금액 (부가세 포함)</div><div class="rv" id="rOrder">0원</div></div>
+    <div class="row"><div class="rk">공급가 (부가세 제외)<small>주문금액 ÷ 1.1</small></div><div class="rv" id="rSupply">0원</div></div>
+    <div class="row"><div class="rk">중개이용료 (<span id="rCommL">7.8%</span>)<small>주문금액 × 중개이용료율 · 부가세 별도</small></div><div class="rv r" id="rComm">0원</div></div>
+    <div class="row"><div class="rk">결제수수료 (<span id="rPayL">3.0%</span>)<small>주문금액 × 결제수수료율 · 부가세 별도</small></div><div class="rv r" id="rPay">0원</div></div>
+    <div class="row"><div class="rk">가게 부담 배달비<small>건당 · 부가세 별도</small></div><div class="rv r" id="rDelivery">0원</div></div>
+    <div class="row"><div class="rk">수수료·배달비 부가세 10%<small>(중개+결제+배달비) × 10%</small></div><div class="rv r" id="rFeeVat">0원</div></div>
+    <div class="row"><div class="rk">사장님 부담 할인 + 건당 광고비</div><div class="rv r" id="rDiscAd">0원</div></div>
+    <div class="row total"><div class="rk">정산 입금액 (통장)</div><div class="rv g" id="rPayout">0원</div></div>
+  </div>
+
+  <div class="rows">
+    <div class="row"><div class="rk">정산 입금액 (통장)</div><div class="rv" id="rPayout2">0원</div></div>
+    <div class="row"><div class="rk">− 재료비·원가 + 포장비</div><div class="rv r" id="rCostPack">0원</div></div>
+    <div class="row"><div class="rk">− 부가세 순납부액<small>매출 부가세 − 수수료 매입세액</small></div><div class="rv r" id="rVatNet">0원</div></div>
+    <div class="row total"><div class="rk">개당 순이익</div><div class="rv" id="rNet">0원</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span>월 목표 순이익이 있다면</h2>
+    <div class="rows" style="margin-bottom:0">
+      <div class="row"><div class="rk">월 목표 순이익</div><div class="rv" id="rTarget">1,000,000원</div></div>
+      <div class="row"><div class="rk">달성에 필요한 월 주문 건수</div><div class="rv" id="rOrders">0건</div></div>
+      <div class="row total"><div class="rk">그때 월 매출 (주문금액 기준)</div><div class="rv" id="rMonthlySales">0원</div></div>
+    </div>
+    <p class="note" id="monthlyNote"></p>
+  </div>
+
+  <div class="rows" style="display:none"></div>
+
+  <details class="ref">
+    <summary>2026년 12월 공개 자료 기준 배달앱 요율 참고표 (부가세 별도)</summary>
+    <table>
+      <tr><th>앱 · 방식</th><th>중개이용료</th><th>가게 부담 배달비</th><th>결제수수료</th></tr>
+      <tr><td>배달의민족 · 배민배달</td><td>7.8% (상위 35%·신규) / 6.8% / 2.0% (하위 20%)</td><td>2,400~3,400원</td><td>카드 1.40~3.00% (연매출 구간) · 선불 3.00%</td></tr>
+      <tr><td>배달의민족 · 가게배달</td><td>6.8% (픽업 6.8%)</td><td>직접배달·대행비 별도</td><td>카드 1.40~3.00%</td></tr>
+      <tr><td>쿠팡이츠 · 배달</td><td>7.8% (1구간 선적용, 월말 차액 환급) / 6.8% / 2.0%</td><td>1,900~3,400원</td><td>3% (영세·중소 차액 환급)</td></tr>
+      <tr><td>요기요 · 요기배달</td><td>9.7% ~ 4.7% (주문 수 구간별)</td><td>2,900원</td><td>외부결제이용료 별도 (연매출 우대)</td></tr>
+    </table>
+    <p>배민배달·쿠팡이츠는 2024년 상생협의체 합의에 따른 매출 구간 요금제(2025년 시행, 3년 적용)입니다. 배달비는 지역·거리별 할인에 따라 다르며, 실제 적용 요율·배달비는 각 사장님 사이트 정산서에서 확인 후 입력하세요.</p>
+  </details>
+
+  <p class="note">계산 기준: 주문금액은 부가세가 포함된 메뉴 금액입니다. 공급가 = 주문금액 ÷ 1.1, 중개이용료·결제수수료 = 주문금액 × 요율, 배달비는 건당 고정. 수수료와 배달비는 부가세 별도라 10%를 더해 정산에서 차감합니다. 개당 순이익 = 공급가 − 중개이용료 − 결제수수료 − 배달비 − 할인·광고 − 원가 − 포장비 (일반과세자 기준, 수수료 부가세는 매입세액으로 공제). 실제 정산·세금은 계약 조건과 세법에 따라 달라질 수 있는 참고용 계산입니다.</p>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta-title">
+    <div class="kicker">MORE FROM PIXELNOTESTUDIO</div>
+    <h2>이 계산기로 끝내지 말고, 매출·정산은 자동으로 관리하세요</h2>
+    <p>매번 손으로 정산하지 않도록 만든 실무용 양식과 1:1 제작 서비스입니다.</p>
+  </div>
+  <div class="offer">
+    <a class="offer-card" href="https://smartstore.naver.com/pixelnotestudio/products/13953977102" target="_blank" rel="noopener">
+      <span class="tag">스마트스토어 4호 · 11,000원</span>
+      <h3>셀러·자영업자 마진·정산·재고관리 엑셀 자동계산</h3>
+      <p>상품 20개 마진·손익분기 ROAS·권장 판매가·재고 발주까지 한 파일에서 자동으로 계산됩니다.</p>
+      <span class="go">스마트스토어에서 보기 →</span>
+    </a>
+    <a class="offer-card gold" href="https://kmong.com/gig/943437" target="_blank" rel="noopener">
+      <span class="tag">크몽 9호 · 30,000원~</span>
+      <h3>맞춤형 엑셀 자동화 · 노션 업무시스템 1:1 제작 대행</h3>
+      <p>쓰던 시트 수식 수정부터 매장 정산 대시보드·노션 DB 구축까지, 내 업무에 맞게 1:1로 만들어 드립니다.</p>
+      <span class="go">크몽에서 보기 →</span>
+    </a>
+    <a class="offer-card kofi" href="https://ko-fi.com/pixelnotestudio/shop" target="_blank" rel="noopener">
+      <span class="tag">Ko-fi Shop · $4.99~$9</span>
+      <h3>PixelNoteStudio 디지털 샵 — Notion OS · 엑셀 · 아이콘/벡터 팩</h3>
+      <p>2027 프리랜서 노션 OS, 셀러 마진·예산 엑셀, 미니멀 UI 아이콘 72종, 카페 벡터 키트. 결제 즉시 다운로드.</p>
+      <span class="go">Ko-fi 샵에서 보기 →</span>
+    </a>
+  </div>
+
+  <footer>
+    <b>PixelNoteStudio</b> · 2027 배달앱 수수료 &amp; 사장님 실수령 계산기 (무료)<br>
+    입력한 값은 브라우저 안에서만 계산되며 외부로 전송되지 않습니다.<br>
+    이 계산기는 참고용이며, 실제 수수료율·배달비·세금·정산 금액은 계약 조건과 세법에 따라 달라질 수 있습니다.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var won = function(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; };
+
+  // 2026-12 공개 요율 기준 (부가세 별도)
+  var PLANS = {
+    baemin: [
+      {key:'bm78', name:'배민배달 7.8%', sub:'상위 35%·신규', rate:7.8, delivery:3400},
+      {key:'bm68', name:'배민배달 6.8%', sub:'35~80% 구간', rate:6.8, delivery:3100},
+      {key:'bm20', name:'배민배달 2.0%', sub:'하위 20%', rate:2.0, delivery:2900},
+      {key:'bmstore', name:'가게배달 6.8%', sub:'직접배달·대행', rate:6.8, delivery:0}
+    ],
+    coupang: [
+      {key:'cp78', name:'1구간 7.8%', sub:'기본 선적용', rate:7.8, delivery:3400},
+      {key:'cp68', name:'2·3구간 6.8%', sub:'차액 환급', rate:6.8, delivery:3100},
+      {key:'cp20', name:'4구간 2.0%', sub:'하위 20%', rate:2.0, delivery:2900},
+      {key:'cppick', name:'포장 6.8%', sub:'배달비 없음', rate:6.8, delivery:0}
+    ],
+    yogiyo: [
+      {key:'yg97', name:'요기배달 9.7%', sub:'기본 요율', rate:9.7, delivery:2900},
+      {key:'yg87', name:'요기배달 8.7%', sub:'주문 수 구간', rate:8.7, delivery:2900},
+      {key:'yg77', name:'요기배달 7.7%', sub:'주문 수 구간', rate:7.7, delivery:2900},
+      {key:'yg47', name:'요기배달 4.7%', sub:'최저 요율', rate:4.7, delivery:2900}
+    ]
+  };
+
+  var curPlatform = 'baemin';
+  var curPlan = 'bm78';
+
+  function renderPlans(){
+    var grid = $('planGrid');
+    grid.innerHTML = '';
+    PLANS[curPlatform].forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'plan' + (p.key === curPlan ? ' active' : '');
+      b.innerHTML = p.name + '<small>' + p.sub + '</small>';
+      b.onclick = function(){
+        curPlan = p.key;
+        $('commissionRate').value = p.rate;
+        $('deliveryFee').value = p.delivery;
+        renderPlans();
+        calc();
+      };
+      grid.appendChild(b);
+    });
+  }
+
+  window.pickPlatform = function(btn){
+    var pills = document.querySelectorAll('#platformPills .pill');
+    for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+    btn.classList.add('active');
+    curPlatform = btn.getAttribute('data-platform');
+    var first = PLANS[curPlatform][0];
+    curPlan = first.key;
+    $('commissionRate').value = first.rate;
+    $('deliveryFee').value = first.delivery;
+    renderPlans();
+    calc();
+  };
+
+  window.setPay = function(v){ $('payRate').value = v; calc(); };
+  window.setOrder = function(v){ $('orderAmount').value = v; calc(); };
+
+  function calc(){
+    var P = num('orderAmount'), cost = num('cost'), pack = num('pack'), ad = num('ad'),
+        D = num('deliveryFee'), disc = num('discount'),
+        rc = num('commissionRate') / 100, rp = num('payRate') / 100,
+        vatOn = $('vatOn').checked, target = num('targetMonthly');
+
+    var comm = P * rc;
+    var pay = P * rp;
+    var baseFee = comm + pay + D;
+    var feeVat = vatOn ? baseFee * 0.1 : 0;
+    var deduct = baseFee + feeVat + disc + ad;          // 정산에서 빠지는 총액
+    var payout = P - deduct;                             // 정산 입금액(통장)
+    var S = vatOn ? P / 1.1 : P;                         // 공급가
+    var salesVat = P - S;                                // 매출 부가세
+    var net = S - comm - pay - D - disc - ad - cost - pack;
+    var margin = S > 0 ? (net / S * 100) : 0;
+    var vatNet = vatOn ? salesVat - feeVat : 0;
+    var fixed = D + disc + ad + cost + pack;
+
+    // headline
+    var pEl = $('payout');
+    pEl.classList.toggle('neg', payout < 0);
+    pEl.innerHTML = won(payout) + '<span class="rbadge" id="marginBadge">순이익률 ' + (isFinite(margin) ? margin.toFixed(1) : '0.0') + '%</span>';
+    $('payoutSub').textContent = '개당 순이익 ' + won(net) + ' · 공급가 ' + won(S) + ' 기준';
+    $('warn1').classList.toggle('show', net < 0);
+
+    $('mTotalFee').textContent = won(deduct);
+    $('mNet').textContent = won(net);
+    $('mNet').style.color = net < 0 ? 'var(--red)' : '';
+
+    // break-even order amount
+    var denom = vatOn ? (1 / 1.1 - rc - rp) : (1 - rc - rp);
+    if (denom > 0) {
+      $('mBreakeven').textContent = won(Math.ceil(fixed / denom / 100) * 100);
+    } else {
+      $('mBreakeven').textContent = '불가';
+    }
+
+    // monthly
+    var orders = (net > 0 && target > 0) ? Math.ceil(target / net) : 0;
+    $('mOrders').textContent = orders > 0 ? orders.toLocaleString('ko-KR') + '건' : (net <= 0 ? '불가' : '0건');
+    $('rTarget').textContent = won(target);
+    $('rOrders').textContent = orders > 0 ? orders.toLocaleString('ko-KR') + '건' : (net <= 0 ? '달성 불가' : '0건');
+    $('rMonthlySales').textContent = orders > 0 ? won(orders * P) : '—';
+    if (net <= 0) {
+      $('monthlyNote').textContent = '개당 순이익이 0원 이하라 목표를 달성할 수 없어요. 주문금액을 올리거나 원가·수수료를 낮춰 보세요.';
+    } else if (target <= 0) {
+      $('monthlyNote').textContent = '목표 월 순이익을 입력하면 필요한 주문 건수를 계산해 드려요.';
+    } else {
+      $('monthlyNote').textContent = '월 순이익 ' + won(target) + '을 만들려면 하루 평균 약 ' + (orders / 30).toFixed(1) + '건(' + Math.ceil(orders / 30) + '건)의 주문이 필요해요.';
+    }
+
+    // rows
+    $('rOrder').textContent = won(P);
+    $('rSupply').textContent = won(S);
+    $('rCommL').textContent = (rc * 100).toFixed(1) + '%';
+    $('rPayL').textContent = (rp * 100).toFixed(1) + '%';
+    $('rComm').textContent = '-' + won(comm);
+    $('rPay').textContent = '-' + won(pay);
+    $('rDelivery').textContent = '-' + won(D);
+    $('rFeeVat').textContent = '-' + won(feeVat);
+    $('rDiscAd').textContent = '-' + won(disc + ad);
+    $('rPayout').textContent = won(payout);
+    $('rPayout').style.color = payout < 0 ? 'var(--red)' : '';
+    $('rPayout2').textContent = won(payout);
+    $('rCostPack').textContent = '-' + won(cost + pack);
+    $('rVatNet').textContent = '-' + won(vatNet);
+    var rNet = $('rNet');
+    rNet.textContent = won(net);
+    rNet.style.color = net < 0 ? 'var(--red)' : '';
+
+    // bar (sums to order amount P)
+    var parts = [
+      {label:'재료·포장', val:cost + pack, color:'#94c4ae'},
+      {label:'중개이용료', val:comm, color:'#debe82'},
+      {label:'결제수수료', val:pay, color:'#c9b8e8'},
+      {label:'배달비', val:D, color:'#8fb2c9'},
+      {label:'수수료 부가세', val:feeVat, color:'#d9a7b8'},
+      {label:'할인·광고', val:disc + ad, color:'#b8a17a'},
+      {label:'부가세 납부', val:Math.max(vatNet, 0), color:'#9aa6a2'},
+      {label:'순이익', val:Math.max(net, 0), color:'#102822'}
+    ];
+    var bar = $('bdBar'); bar.innerHTML = '';
+    var legend = $('bdLegend'); legend.innerHTML = '';
+    var base = Math.max(P, 1);
+    parts.forEach(function(p){
+      var pct = Math.max(0, Math.min(100, p.val / base * 100));
+      if (p.val <= 0) return;
+      var seg = document.createElement('div');
+      seg.style.width = pct + '%';
+      seg.style.background = p.color;
+      seg.title = p.label + ' ' + won(p.val);
+      bar.appendChild(seg);
+      var lg = document.createElement('div');
+      lg.className = 'lg';
+      lg.innerHTML = '<i style="background:' + p.color + '"></i>' + p.label + '<b>' + won(p.val) + '</b>';
+      legend.appendChild(lg);
+    });
+    $('bdTotal').textContent = '주문금액 ' + won(P) + ' 기준';
+    document.querySelector('.breakdown .bd-head h3').textContent = '주문금액 ' + won(P) + '의 흐름';
+  }
+
+  window.calc = calc;
+
+  ['orderAmount','cost','pack','ad','deliveryFee','discount','commissionRate','payRate','targetMonthly'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+  });
+  $('vatOn').addEventListener('change', calc);
+
+  renderPlans();
+  calc();
+})();
+</script>
+</body>
+</html>
