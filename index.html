@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seller &amp; Delivery Fee Calculators — free Single-File Web Apps | PixelNoteStudio</title>
-<meta name="description" content="Two free, single-file HTML calculators for Korean sellers, delivery-restaurant owners and freelancers: platform fees, VAT, break-even ROAS, delivery-app commission and per-order take-home pay.">
+<title>Tax, Seller &amp; Delivery Calculators — free Single-File Web Apps | PixelNoteStudio</title>
+<meta name="description" content="Three free, single-file HTML calculators for Korean sellers, delivery-restaurant owners and freelancers: VAT (general &amp; simplified), 3.3% freelancer income tax &amp; refund, platform fees, break-even ROAS, delivery-app commission and per-order take-home pay.">
 <style>
   :root{
     --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
@@ -25,6 +25,7 @@
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  @media(min-width:820px){.grid{grid-template-columns:repeat(3,1fr)}}
   @media(max-width:680px){.grid{grid-template-columns:1fr}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(16,40,34,.04);display:flex;flex-direction:column}
   .card .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--mint-bg);color:var(--ink);font-size:13px;font-weight:800;margin-bottom:10px}
@@ -50,8 +51,8 @@
 <header class="hero">
   <div class="wrap">
     <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE WEB CALCULATORS</div>
-    <h1>Seller &amp; Delivery Fee Calculators</h1>
-    <p>Two free, single-file HTML calculators for Korean sellers, delivery-restaurant owners and freelancers. No sign-up, no tracking — every calculation runs in your browser.</p>
+    <h1>Tax, Seller &amp; Delivery Calculators</h1>
+    <p>Three free, single-file HTML calculators for Korean sellers, delivery-restaurant owners and freelancers. No sign-up, no tracking — every calculation runs in your browser.</p>
     <div class="badges">
       <span>Single HTML file</span>
       <span>Zero dependencies</span>
@@ -93,6 +94,22 @@
       <div class="btns">
         <a class="btn primary" href="./delivery-fee-calculator/">Open calculator →</a>
         <a class="btn" href="https://pixelnotestudio.itch.io/delivery-app-fee-calculator" target="_blank" rel="noopener">itch.io</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="num">3</span>
+      <h2>VAT &amp; Freelancer Income Tax Estimator</h2>
+      <p class="ko">2027 부가세·종합소득세 예상세액 계산기</p>
+      <ul>
+        <li>General VAT: sales (VAT incl. / excl.) − purchase VAT → payable or refund</li>
+        <li>Simplified VAT: industry value-added rate (15–40%) − 0.5% purchase credit, exemption &amp; conversion checks</li>
+        <li>3.3% freelancer income tax: simplified expense rate presets (18 industries), basic deduction, 6–45% brackets, local income tax</li>
+        <li>Estimated refund or extra payment after 3.3% withholding</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="./tax-calculator/">Open calculator →</a>
+        <a class="btn" href="https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator" target="_blank" rel="noopener">itch.io</a>
       </div>
     </section>
   </div>
