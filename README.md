@@ -7,10 +7,11 @@
 [![itch.io — Calculator #4](https://img.shields.io/badge/itch.io-Creator%20Fee%20%26%20Profit%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/creator-fee-profit-calculator)
 [![itch.io — Calculator #5](https://img.shields.io/badge/itch.io-Freelance%20Rate%20%26%20Quote%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/freelance-rate-calculator)
 [![itch.io — Calculator #6](https://img.shields.io/badge/itch.io-Salary%20Take--Home%20%26%20Severance%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/salary-take-home-calculator)
+[![itch.io — Calculator #7](https://img.shields.io/badge/itch.io-Year--End%20Tax%20Refund%20%26%20Card%20Golden%20Ratio%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/yearend-tax-refund-calculator)
 [![Gumroad — Excel & Notion $7–$9](https://img.shields.io/badge/Gumroad-Excel%20%26%20Notion%20%247--%249-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
 [![Ko-fi Shop — $4.99–$9](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%244.99--%249-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
 
-Six free, single-file HTML calculators: Korean salary take-home pay with the 4 major insurances, income tax and severance — freelance hourly rate, project quote and 3-milestone split — creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus Korean VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
+Seven free, single-file HTML calculators: Korean 2026 year-end tax refund with credit-card golden ratio and December tax-saving actions — Korean salary take-home pay with the 4 major insurances, income tax and severance — freelance hourly rate, project quote and 3-milestone split — creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus Korean VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
 
 ## ▶ Live calculators
 
@@ -22,8 +23,9 @@ Six free, single-file HTML calculators: Korean salary take-home pay with the 4 m
 | 4 | **2027 Creator Fee & Profit Calculator** (English) — Gumroad (10% + $0.50 direct, 30% Discover), Etsy (6.5% + $0.20 listing + Etsy Payments by country), Payhip (Free 5% / Plus 2% / Pro 0%), Ko-fi (Shop 5% / tips 0%), Stripe 2.9% + $0.30 and PayPal 3.49% + $0.49; net profit per sale, full fee breakdown, price for a target profit, all-platform comparison | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/creator-fee-calculator/) | [itch.io](https://pixelnotestudio.itch.io/creator-fee-profit-calculator) | [`creator-fee-calculator/index.html`](creator-fee-calculator/index.html) |
 | 5 | **2027 Freelance Hourly Rate & Project Quote Calculator** (English) — target annual take-home, tax rate, monthly fixed costs (software, health, office), billable hours per week, weeks off, project scope buffer %; minimum hourly rate, recommended rate, fixed-price project quote and 3-milestone split (30% / 40% / 30%), rate comparison at 15–40 billable hours/week | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/freelance-rate-calculator/) | [itch.io](https://pixelnotestudio.itch.io/freelance-rate-calculator) | [`freelance-rate-calculator/index.html`](freelance-rate-calculator/index.html) |
 | 6 | **2027 연봉·월급 실수령액 & 4대보험·퇴직금 계산기** (Korean) — annual or monthly salary, monthly tax-free allowance (₩200,000 meal allowance), dependents 1–11, severance separate/included; National Pension 10% (5% employee, cap ₩6.59M), Health 7.19%, Long-term care 13.90% of health premium, Employment 2.0% (1.0% employee; 0.9% current toggle); work income deduction, basic deduction, earned income tax credit (55% / 30% + caps), standard credit ₩130,000, local income tax 10%; monthly take-home, deduction breakdown, estimated severance, ₩30M–₩100M comparison table | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/salary-calculator/) | [itch.io](https://pixelnotestudio.itch.io/salary-take-home-calculator) | [`salary-calculator/index.html`](salary-calculator/index.html) |
+| 7 | **2026년 귀속 연말정산 환급 & 카드 황금비율 계산기** (Korean) — gross salary, dependents, children, optional prepaid tax (auto-estimated); credit-card deduction: 25% threshold, 15% credit / 30% debit &amp; cash receipt / 40% traditional market &amp; transit, base limit 300/250만 with per-child add-on (₩50만/25만 each, max ₩100만/50만, 2026 rule), extra limit 300/200만; tax credits: pension savings &amp; IRP (₩6M/₩9M cap, 16.5%/13.2% incl. local tax), monthly rent (17%/15%, ₩10M cap), medical (3% threshold), education 15%, donations 15%/30%, earned income credit, standard credit; card golden ratio (credit card to the threshold, then debit), six December 31 tax-saving actions; estimated refund or extra payment incl. 10% local income tax | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/yearend-tax-calculator/) | [itch.io](https://pixelnotestudio.itch.io/yearend-tax-refund-calculator) | [`yearend-tax-calculator/index.html`](yearend-tax-calculator/index.html) |
 
-> Calculators 1–3 and 6 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT, 3.3% withholding and 2027 salary withholding). Calculators 4–5 are in English for global creator platforms and freelancers. The code is plain HTML/CSS/JS and easy to translate.
+> Calculators 1–3, 6 and 7 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT, 3.3% withholding and 2027 salary withholding). Calculators 4–5 are in English for global creator platforms and freelancers. The code is plain HTML/CSS/JS and easy to translate.
 
 ## What the calculators do
 
@@ -93,6 +95,14 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - Default example: ₩50,000,000 annual, ₩200,000 tax-free, 1 dependent, severance separate, 3 years → monthly ₩4,166,667; 4 insurances ₩400,411 (pension ₩198,330 · health ₩142,601 · long-term care ₩19,820 · employment ₩39,660); monthly tax ₩246,446; **monthly take-home ₩3,519,810 (84.5%)**; severance ₩12,500,000
 - ₩30,000,000 → ₩2,236,862/mo (89.5%) · ₩40,000,000 → ₩2,888,138 (86.6%) · ₩60,000,000 → ₩4,145,264 (82.9%) · ₩80,000,000 → ₩5,310,660 (79.7%) · ₩100,000,000 → ₩6,469,868 (77.6%)
 
+
+### 7. 2026년 귀속 연말정산 환급 & 카드 황금비율 계산기 (Korean)
+
+- Inputs: gross salary (annual, excluding tax-free), dependents 1–11, children 0 / 1 / 2+ (card limit add-on), optional prepaid tax (blank → auto-estimated); credit card, debit card & cash receipts, traditional market, transit spending; pension savings, IRP / retirement pension extra, monthly rent (no-home householder), medical, education, donations
+- Outputs: estimated refund or extra payment (incl. 10% local income tax), final tax, card deduction, total tax credits, full year-end settlement breakdown (earned income deduction → tax base → output tax → credits → local tax → refund), card golden ratio box (optimal credit/debit split for the same spending), and six December 31 tax-saving actions (pension room, debit switch, rent cap, medical threshold, donation, standard credit)
+- 2026 rules: credit card deduction threshold = 25% of gross salary; rates 15% credit card, 30% debit card / cash receipt, 40% traditional market & transit; base limit ₩3M (≤₩70M) / ₩2.5M (>₩70M) plus ₩500k per child (≤₩70M) or ₩250k (>₩70M), max ₩1M / ₩500k for 2+ children (2026 amendment); extra limit ₩3M / ₩2M for market & transit; pension credit 15% / 12% (16.5% / 13.2% incl. local tax) on min(pension savings ₩6M + IRP, ₩9M); rent credit 17% (≤₩55M) / 15% (≤₩80M) up to ₩10M; medical 15% over 3% of gross salary; education 15%; donations 15% / 30% over ₩10M; earned income credit 55% / 30% with cap ₩740k → ₩200k; standard credit ₩130,000; local income tax 10%
+- Math: `card deduction = threshold-excess × rate`, threshold consumed in order credit card → debit/cash → market/transit; `base deduction = min(general, base limit)`, `extra = min(general − base limit, market/transit credit, extra limit)`; `tax base = gross − work deduction − basic deduction (₩1.5M × dependents) − employee pension deduction (estimated gross ÷ 12 × 5% × 12) − card deduction`; `output tax = base × 6–45% − progressive deduction`; `final tax = max(0, output tax − earned income credit − special credits − pension credit − rent credit)`; `refund = prepaid − (final tax + 10% local tax)`
+- Default example: gross ₩50,000,000, 1 dependent, credit ₩18,000,000, debit ₩4,000,000, market ₩1,000,000, transit ₩1,200,000, pension savings ₩3,000,000 → card deduction ₩2,905,000, tax credits ₩1,240,000, final tax ₩2,339,431, auto prepaid ₩3,313,756 → **estimated refund ₩974,325**; golden ratio "credit ₩12,500,000 + debit ₩9,500,000" → card deduction ₩3,730,000 (+₩825,000); pension room ₩6,000,000 → +₩990,000
 ## Full versions (paid — Excel & Notion, $7–$9)
 
 The free web calculators are the funnel; the repeat-use workbooks and Notion templates live on Gumroad and Ko-fi:
@@ -121,6 +131,7 @@ tax-calculator/index.html
 creator-fee-calculator/index.html
 freelance-rate-calculator/index.html
 salary-calculator/index.html
+yearend-tax-calculator/index.html
 ```
 
 Or embed one in an iframe:
@@ -145,6 +156,8 @@ freelance-rate-calculator/
   index.html                      calculator #5 — freelance hourly rate, project quote & 3-milestone split
 salary-calculator/
   index.html                      calculator #6 — 2027 Korean salary take-home, 4 insurances, income tax & severance
+yearend-tax-calculator/
+  index.html                      calculator #7 — 2026 year-end tax refund, card golden ratio & December tax-saving actions
 LICENSE                           MIT
 ```
 
