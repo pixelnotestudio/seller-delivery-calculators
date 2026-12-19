@@ -46,6 +46,11 @@
   td a{color:var(--green);font-weight:700;text-decoration:none}
   td a:hover{text-decoration:underline}
   footer{margin-top:32px;font-size:12.5px;color:var(--muted);text-align:center}
+  .listed-on{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:18px}
+  .listed-on .listed-label{font-size:11px;letter-spacing:.12em;font-weight:700;color:#8a7a52}
+  .listed-on a{display:inline-flex;align-items:center;text-decoration:none;opacity:.95}
+  .listed-on a:hover{opacity:1}
+  .listed-on img{display:block;height:40px;width:auto}
 </style>
 </head>
 <body>
@@ -212,6 +217,12 @@
     <a href="https://pixelnotestudio.gumroad.com" target="_blank" rel="noopener">Gumroad</a> ·
     <a href="https://ko-fi.com/pixelnotestudio/shop" target="_blank" rel="noopener">Ko-fi Shop</a><br>
     Reference calculators only — actual fees, taxes and payouts depend on your contract and tax rules. Inputs never leave your browser.
+    <div class="listed-on" aria-label="Listed on">
+      <span class="listed-label">Listed on</span>
+      <a href="https://toolscase.com/directory" target="_blank" rel="noopener"><img src="https://toolscase.com/badge/featured-on-toolscase.svg" alt="Featured on Toolscase" width="200" height="54" loading="lazy"></a>
+      <a href="https://peerpush.com/p/pixelnotestudio-calculators" target="_blank" rel="noopener"><img src="https://peerpush.com/p/pixelnotestudio-calculators/badge.png" alt="PixelNoteStudio Calculators on PeerPush" width="230" height="65" loading="lazy"></a>
+      <a href="https://neeed.directory/products/pixelnotestudio-free-calculators?utm_source=pixelnotestudio-free-calculators" target="_blank" rel="noopener"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" loading="lazy"></a>
+    </div>
   </footer>
 </main>
 </body>
