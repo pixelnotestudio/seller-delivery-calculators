@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 고정비·손익분기점(BEP) 계산기 — 임대료·인건비·목표매출 | PixelNoteStudio</title>
+<meta name="description" content="월 임대료·관리비·인건비·고정비와 변동비율·객단가를 넣으면 월·일 손익분기점(BEP) 매출액, 하루에 필요한 손님(주문) 수, 목표 순이익 달성 매출을 바로 계산하는 무료 웹 계산기. 자영업·1인 매장·스튜디오용.">
+<meta property="og:title" content="2027 고정비·손익분기점(BEP) &amp; 목표매출 계산기">
+<meta property="og:description" content="임대료·인건비·변동비율·객단가만 넣으면 월/일 손익분기 매출과 하루 필요 손님 수, 목표 순이익 달성 매출까지 — 무료 계산기.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
+    --mint:#94c4ae; --mint-bg:#e4efea; --mint-line:#c7dfd4;
+    --gold:#debe82;
+    --text:#1f2328; --muted:#5f6b68; --line:#dde8e4;
+    --green:#1e7a58; --red:#c2413b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:26px 0 22px}
+  .hero .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--mint);font-weight:700}
+  .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
+  .hero h1{font-size:26px;line-height:1.28;margin:12px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:14px;color:#cfe2d9}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
+
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:18px 2px 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,34,.03)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field .inp{position:relative}
+  .field input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 34px 11px 12px;font-size:16px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .field input[type=number]:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+  .field .hint{font-size:11px;color:#8a9692;line-height:1.35}
+  .field .unit.wide{font-size:11px;right:9px}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#f7faf8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:active{background:var(--mint-bg)}
+
+  .result{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+  .result::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .result .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .result .rbig{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .result .rbig.pos{color:#9fe3c2}
+  .result .rbig.neg{color:#f3b0a8}
+  .result .rsub{font-size:13px;color:#cfe2d9}
+  .result .rbadge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb;vertical-align:middle}
+  .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
+  .warn.show{display:block}
+  .warn.info{background:#fbf6ea;border-color:#efe2c4;color:#7a5a1f}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3;min-height:15px}
+  .metric .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+  .metric .v small{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px}
+  .metric.gold{background:#fbf6ea;border-color:#efe2c4}
+  .metric.gold .v{color:#7a5a1f}
+
+  .rows{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f0;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .rk{color:var(--muted);min-width:0}
+  .row .rk small{display:block;font-size:11px;color:#93a09c}
+  .row .rv{font-weight:800;color:var(--text);white-space:nowrap}
+  .row .rv.g{color:var(--green)}
+  .row .rv.r{color:var(--red)}
+  .row.total .rk{color:var(--text);font-weight:700}
+  .row.total .rv{font-size:17px;color:var(--ink)}
+  .row.total .rv.g{color:var(--green)}
+  .row.total .rv.r{color:var(--red)}
+  .row.step .rk{padding-left:8px}
+  .row.step .rv{font-weight:700}
+
+  .note{font-size:11.5px;color:#8a9692;line-height:1.55;margin:10px 2px 0}
+  details.ref{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+  details.ref summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:13px}
+  details.ref .formula{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap}
+  details.ref p{margin:8px 0 0;font-size:11.5px;color:#8a9692}
+  details.ref ul{margin:8px 0 0;padding-left:18px;font-size:12px}
+  details.ref li{margin-bottom:4px}
+  details.ref table{width:100%;border-collapse:collapse;margin:10px 0 2px;font-size:12px}
+  details.ref th,details.ref td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  details.ref th{background:#f0efe7;color:var(--muted);font-weight:700}
+  details.ref td:last-child,details.ref th:last-child{text-align:right;white-space:nowrap}
+  .tblwrap{overflow-x:auto}
+
+  /* CTA */
+  .cta-title{text-align:center;margin:26px 0 4px}
+  .cta-title .kicker{font-size:12px;letter-spacing:.12em;color:#8a7a52;font-weight:700}
+  .cta-title h2{font-size:20px;margin:4px 0 6px;color:var(--ink);line-height:1.35}
+  .cta-title p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .offer{display:flex;flex-direction:column;gap:12px}
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .offer-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2c6d59;background:var(--mint-bg);border:1px solid var(--mint-line);padding:3px 9px;border-radius:999px}
+  .offer-card.gold .tag{color:#7a5a1f;background:#fbf3df;border-color:#efdfbd}
+  .offer-card h3{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+  .offer-card p{font-size:13px;color:var(--muted);margin:0}
+  .offer-card .go{align-self:flex-start;margin-top:4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
+  .offer-card.gold .go{background:#8a6c2e}
+  .offer-card .go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:8px 13px}
+  .offer-card .go.alt.gold{background:#fbf6ea;color:#7a5a1f;border-color:#8a6c2e}
+  .offer-card .golinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+  .offer-card .golinks .go{margin-top:0}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#93a09c;line-height:1.7}
+  footer b{color:#5f6b68}
+  footer a{color:#5f6b68}
+
+  /* ---- BEP additions ---- */
+  .goldbox{background:linear-gradient(160deg,#173a30,#1f4b3e);color:#fff;border-radius:20px;padding:18px 20px;margin-bottom:14px;position:relative;overflow:hidden;border:1px solid #2b5a4a}
+  .goldbox .g-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--gold)}
+  .goldbox .g-big{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:7px 0 6px;color:#fff}
+  .goldbox .g-sub{font-size:12.5px;color:#cfe2d9;line-height:1.6}
+  .goldbox .rows{background:rgba(255,255,255,.06);border-color:rgba(148,196,174,.25);margin:12px 0 0}
+  .goldbox .row{border-bottom-color:rgba(148,196,174,.18)}
+  .goldbox .row .rk{color:#cfe2d9}
+  .goldbox .row .rk small{color:#9db9ad}
+  .goldbox .row .rv{color:#fff}
+  .goldbox .row.total .rk{color:#fff}
+  .goldbox .row.total .rv{color:#9fe3c2;font-size:17px}
+  .goldbox .row .rv.r{color:#f3b0a8}
+  .goldbox .row .rv.g{color:#9fe3c2}
+  .goldbox .curblock{display:none}
+  .goldbox .curblock.show{display:block}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .action{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+  .action .a-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  .action .a-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800;flex:none}
+  .action .a-title{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .action .a-amt{margin-left:auto;font-size:12.5px;font-weight:800;color:#7a5a1f;background:#fbf6ea;border:1px solid #efe2c4;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .action .a-text{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  @media(max-width:420px){.goldbox .g-big{font-size:18px}.result .rbig{font-size:27px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE BREAK-EVEN CALCULATOR</div>
+    <h1>2027 고정비·손익분기점(BEP) &amp;<br>목표매출 계산기</h1>
+    <p>월 임대료·관리비·인건비·고정 구독료와 변동비율, 객단가만 넣으면 월·일 손익분기 매출액, 하루에 필요한 손님(주문) 수, 목표 순이익 달성 매출을 바로 계산합니다.</p>
+    <div class="badges"><span>무료 · 회원가입 없음</span><span>입력값은 브라우저 안에서만</span><span>모바일 지원</span><span>자영업·1인 매장·스튜디오용</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="warn" id="warnBox"></div>
+
+  <!-- ================= STEP 1 : FIXED COSTS ================= -->
+  <div class="section-label">STEP 1 · 매달 나가는 고정비 (월 기준)</div>
+  <div class="card">
+    <h2><span class="num">1</span>임대료·관리비·인건비·고정 구독료</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="rent">월 임대료</label>
+        <div class="inp"><input type="number" id="rent" inputmode="numeric" min="0" step="10000" value="1500000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="rent" data-val="0">0</button>
+          <button type="button" class="chip" data-target="rent" data-val="500000">50만</button>
+          <button type="button" class="chip" data-target="rent" data-val="1000000">100만</button>
+          <button type="button" class="chip" data-target="rent" data-val="1500000">150만</button>
+          <button type="button" class="chip" data-target="rent" data-val="2000000">200만</button>
+          <button type="button" class="chip" data-target="rent" data-val="3000000">300만</button>
+        </div>
+        <div class="hint">부가세·공과금 별도. 매장이 없으면 0원.</div>
+      </div>
+      <div class="field">
+        <label for="maintenance">월 관리비</label>
+        <div class="inp"><input type="number" id="maintenance" inputmode="numeric" min="0" step="10000" value="200000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="maintenance" data-val="0">0</button>
+          <button type="button" class="chip" data-target="maintenance" data-val="100000">10만</button>
+          <button type="button" class="chip" data-target="maintenance" data-val="200000">20만</button>
+          <button type="button" class="chip" data-target="maintenance" data-val="300000">30만</button>
+          <button type="button" class="chip" data-target="maintenance" data-val="500000">50만</button>
+        </div>
+        <div class="hint">관리비·수도·전기·인터넷 등 매달 고정으로 나가는 금액.</div>
+      </div>
+      <div class="field">
+        <label for="labor">월 인건비</label>
+        <div class="inp"><input type="number" id="labor" inputmode="numeric" min="0" step="10000" value="2500000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="labor" data-val="0">0</button>
+          <button type="button" class="chip" data-target="labor" data-val="1000000">100만</button>
+          <button type="button" class="chip" data-target="labor" data-val="2000000">200만</button>
+          <button type="button" class="chip" data-target="labor" data-val="2500000">250만</button>
+          <button type="button" class="chip" data-target="labor" data-val="3000000">300만</button>
+          <button type="button" class="chip" data-target="labor" data-val="5000000">500만</button>
+        </div>
+        <div class="hint">직원·아르바이트 급여 + 4대보험 + 본인 급여(원하는 만큼) 포함.</div>
+      </div>
+      <div class="field">
+        <label for="fixedOther">월 고정 구독료·기타</label>
+        <div class="inp"><input type="number" id="fixedOther" inputmode="numeric" min="0" step="10000" value="300000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="fixedOther" data-val="0">0</button>
+          <button type="button" class="chip" data-target="fixedOther" data-val="100000">10만</button>
+          <button type="button" class="chip" data-target="fixedOther" data-val="300000">30만</button>
+          <button type="button" class="chip" data-target="fixedOther" data-val="500000">50만</button>
+          <button type="button" class="chip" data-target="fixedOther" data-val="1000000">100만</button>
+        </div>
+        <div class="hint">POS·예약 프로그램, 배달앱 광고, 보험, 대출이자, 통신비, 구독 서비스 등.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STEP 2 : VARIABLE / PRICE ================= -->
+  <div class="section-label">STEP 2 · 변동비율·객단가·영업일수</div>
+  <div class="card">
+    <h2><span class="num">2</span>팔릴 때마다 드는 돈과 1건당 단가</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="varRate">변동비율</label>
+        <div class="inp"><input type="number" id="varRate" inputmode="decimal" min="0" max="99.9" step="0.5" value="35"><span class="unit">%</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="varRate" data-val="20">20%</button>
+          <button type="button" class="chip" data-target="varRate" data-val="25">25%</button>
+          <button type="button" class="chip" data-target="varRate" data-val="30">30%</button>
+          <button type="button" class="chip" data-target="varRate" data-val="35">35%</button>
+          <button type="button" class="chip" data-target="varRate" data-val="40">40%</button>
+          <button type="button" class="chip" data-target="varRate" data-val="50">50%</button>
+        </div>
+        <div class="hint">재료·매입원가, 배달앱·카드 수수료, 포장재 등 매출에 비례하는 비용.</div>
+      </div>
+      <div class="field">
+        <label for="ticket">객단가 (1손님·1주문 평균)</label>
+        <div class="inp"><input type="number" id="ticket" inputmode="numeric" min="0" step="500" value="8000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="ticket" data-val="5000">5천</button>
+          <button type="button" class="chip" data-target="ticket" data-val="8000">8천</button>
+          <button type="button" class="chip" data-target="ticket" data-val="10000">1만</button>
+          <button type="button" class="chip" data-target="ticket" data-val="15000">1.5만</button>
+          <button type="button" class="chip" data-target="ticket" data-val="20000">2만</button>
+          <button type="button" class="chip" data-target="ticket" data-val="30000">3만</button>
+        </div>
+        <div class="hint">매출 ÷ 주문(결제) 건수. 배달·포장 주문도 1건으로 셉니다.</div>
+      </div>
+      <div class="field">
+        <label for="targetProfit">목표 순이익 (월)</label>
+        <div class="inp"><input type="number" id="targetProfit" inputmode="numeric" min="0" step="100000" value="2000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="targetProfit" data-val="0">0</button>
+          <button type="button" class="chip" data-target="targetProfit" data-val="1000000">100만</button>
+          <button type="button" class="chip" data-target="targetProfit" data-val="2000000">200만</button>
+          <button type="button" class="chip" data-target="targetProfit" data-val="3000000">300만</button>
+          <button type="button" class="chip" data-target="targetProfit" data-val="5000000">500만</button>
+        </div>
+        <div class="hint">세전·본인 급여 반영 전 기준의 사장님 몫. 목표 매출 = (고정비 + 목표 순이익) ÷ 공헌이익률.</div>
+      </div>
+      <div class="field">
+        <label for="bizDays">월 영업일수</label>
+        <div class="inp"><input type="number" id="bizDays" inputmode="numeric" min="1" max="31" step="1" value="26"><span class="unit">일</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="bizDays" data-val="22">22일</button>
+          <button type="button" class="chip" data-target="bizDays" data-val="24">24일</button>
+          <button type="button" class="chip" data-target="bizDays" data-val="26">26일</button>
+          <button type="button" class="chip" data-target="bizDays" data-val="28">28일</button>
+          <button type="button" class="chip" data-target="bizDays" data-val="30">30일</button>
+        </div>
+        <div class="hint">한 달에 문 여는 날. 하루 필요 손님 수를 계산할 때 나눕니다.</div>
+      </div>
+      <div class="field full">
+        <label for="currentSales">현재 월 매출 (선택)</label>
+        <div class="inp"><input type="number" id="currentSales" inputmode="numeric" min="0" step="100000" placeholder="비우면 생략"><span class="unit">원</span></div>
+        <div class="hint">지금 월 매출을 넣으면 예상 월 순이익과 손익분기까지 남은 매출·손님 수를 함께 보여 줍니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESULT ================= -->
+  <div class="result">
+    <div class="rlabel" id="resLabel">월 손익분기 매출액 (BEP · 순이익 0원)</div>
+    <div class="rbig pos" id="resBig"><span id="resBigNum">0원</span><span class="rbadge" id="resBadge">매달 반드시 팔아야 하는 매출</span></div>
+    <div class="rsub" id="resSub"></div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">일 손익분기 매출액</div><div class="v" id="mDayBep">0원</div></div>
+    <div class="metric gold"><div class="k">일 필요 손님/주문 수</div><div class="v" id="mDayUsers">0명</div></div>
+    <div class="metric"><div class="k">목표 순이익 달성 월 매출</div><div class="v" id="mTargetMonth">0원</div></div>
+    <div class="metric"><div class="k">목표 달성 일 필요 손님</div><div class="v" id="mTargetDayUsers">0명</div></div>
+  </div>
+
+  <div class="rows">
+    <div class="row"><div class="rk">월 임대료</div><div class="rv" id="rRent">0원</div></div>
+    <div class="row"><div class="rk">+ 월 관리비</div><div class="rv" id="rMaint">0원</div></div>
+    <div class="row"><div class="rk">+ 월 인건비</div><div class="rv" id="rLabor">0원</div></div>
+    <div class="row"><div class="rk">+ 고정 구독료·기타</div><div class="rv" id="rOther">0원</div></div>
+    <div class="row total"><div class="rk">= 월 고정비 합계</div><div class="rv" id="rFixedTotal">0원</div></div>
+    <div class="row step"><div class="rk"><span>변동비율</span><small id="rVarSub">매출에 비례해 나가는 비용</small></div><div class="rv r" id="rVarRate">0%</div></div>
+    <div class="row step"><div class="rk"><span>공헌이익률</span><small>1 − 변동비율</small></div><div class="rv g" id="rMargin">0%</div></div>
+    <div class="row step"><div class="rk"><span>÷ 공헌이익률 → 월 손익분기 매출액</span><small id="rMonthBepSub"></small></div><div class="rv" id="rMonthBep">0원</div></div>
+    <div class="row step"><div class="rk"><span>÷ 월 영업일수 → 일 손익분기 매출액</span><small id="rDayBepSub"></small></div><div class="rv" id="rDayBep">0원</div></div>
+    <div class="row step"><div class="rk"><span>÷ 객단가 → 월 필요 손님/주문</span><small id="rMonthUsersSub"></small></div><div class="rv" id="rMonthUsers">0명</div></div>
+    <div class="row step"><div class="rk"><span>÷ 월 영업일수 → 일 필요 손님/주문</span><small>올림</small></div><div class="rv" id="rDayUsers">0명</div></div>
+    <div class="row step"><div class="rk"><span>(고정비 + 목표 순이익) ÷ 공헌이익률</span><small id="rTargetSub"></small></div><div class="rv g" id="rTarget">0원</div></div>
+    <div class="row step"><div class="rk"><span>목표 일 매출</span><small id="rTargetDaySub"></small></div><div class="rv" id="rTargetDay">0원</div></div>
+    <div class="row step"><div class="rk"><span>목표 월 필요 손님 · 일 필요 손님</span><small id="rTargetUsersSub"></small></div><div class="rv" id="rTargetUsers">0명</div></div>
+  </div>
+
+  <div class="goldbox" id="goldBox">
+    <div class="g-kicker">DAILY BREAK-EVEN BOARD · 하루 목표 보드</div>
+    <div class="g-big" id="goldBig">하루 손님 0명 · 0원</div>
+    <div class="g-sub" id="goldSub"></div>
+    <div class="rows">
+      <div class="row"><div class="rk">일 손익분기 매출액</div><div class="rv" id="gDayBep">0원</div></div>
+      <div class="row"><div class="rk">일 필요 손님/주문 수</div><div class="rv g" id="gDayUsers">0명</div></div>
+      <div class="row"><div class="rk">목표 순이익 달성 월 매출</div><div class="rv" id="gTargetMonth">0원</div></div>
+      <div class="row"><div class="rk">목표 순이익 달성 일 매출</div><div class="rv" id="gTargetDay">0원</div></div>
+      <div class="row"><div class="rk">목표 달성 일 필요 손님/주문 수</div><div class="rv" id="gTargetDayUsers">0명</div></div>
+      <div class="curblock" id="curBlock">
+        <div class="row total"><div class="rk">현재 월 매출 기준 예상 월 순이익</div><div class="rv" id="gCurProfit">0원</div></div>
+        <div class="row"><div class="rk">현재 매출 ÷ 객단가 → 하루 손님 수</div><div class="rv" id="gCurUsers">0명</div></div>
+        <div class="row"><div class="rk" id="gCurGapK">손익분기까지 남은 매출</div><div class="rv" id="gCurGap">0원</div></div>
+      </div>
+    </div>
+    <p class="note" id="goldNote" style="color:#cfe2d9"></p>
+  </div>
+
+  <div class="blocktitle" style="margin-top:18px">손익분기점을 낮추는 4가지 — 숫자로 비교</div>
+  <div class="actions" id="actionList">
+    <div class="action" id="actionFixed">
+      <div class="a-top"><span class="a-num">1</span><span class="a-title">고정비 10% 절감</span><span class="a-amt" id="actionFixedAmt">0원</span></div>
+      <p class="a-text" id="actionFixedText"></p>
+    </div>
+    <div class="action" id="actionVar">
+      <div class="a-top"><span class="a-num">2</span><span class="a-title">변동비율 5%p 낮추기</span><span class="a-amt" id="actionVarAmt">0원</span></div>
+      <p class="a-text" id="actionVarText"></p>
+    </div>
+    <div class="action" id="actionTicket">
+      <div class="a-top"><span class="a-num">3</span><span class="a-title">객단가 10% 올리기</span><span class="a-amt" id="actionTicketAmt">0명</span></div>
+      <p class="a-text" id="actionTicketText"></p>
+    </div>
+    <div class="action" id="actionTarget">
+      <div class="a-top"><span class="a-num">4</span><span class="a-title">목표 순이익 100만 원 더</span><span class="a-amt" id="actionTargetAmt">0원</span></div>
+      <p class="a-text" id="actionTargetText"></p>
+    </div>
+  </div>
+
+  <details class="ref">
+    <summary>계산 공식 · 변동비율별 손익분기 배수 · 계산 가정</summary>
+    <div class="tblwrap">
+      <table>
+        <tr><th>변동비율</th><th>공헌이익률</th><th>손익분기 매출 (고정비 대비)</th><th>고정비 450만 원일 때 월 BEP</th></tr>
+        <tr><td>20%</td><td>80%</td><td>1.25배</td><td>5,625,000원</td></tr>
+        <tr><td>25%</td><td>75%</td><td>1.33배</td><td>6,000,000원</td></tr>
+        <tr><td>30%</td><td>70%</td><td>1.43배</td><td>6,428,571원</td></tr>
+        <tr><td>35%</td><td>65%</td><td>1.54배</td><td>6,923,077원</td></tr>
+        <tr><td>40%</td><td>60%</td><td>1.67배</td><td>7,500,000원</td></tr>
+        <tr><td>45%</td><td>55%</td><td>1.82배</td><td>8,181,818원</td></tr>
+        <tr><td>50%</td><td>50%</td><td>2.00배</td><td>9,000,000원</td></tr>
+        <tr><td>60%</td><td>40%</td><td>2.50배</td><td>11,250,000원</td></tr>
+        <tr><td>70%</td><td>30%</td><td>3.33배</td><td>15,000,000원</td></tr>
+      </table>
+    </div>
+    <div class="formula">월 고정비          = 임대료 + 관리비 + 인건비 + 고정 구독료·기타
+공헌이익률         = 1 − 변동비율
+월 손익분기 매출액 = 월 고정비 ÷ 공헌이익률
+일 손익분기 매출액 = 월 손익분기 매출액 ÷ 월 영업일수
+월 필요 손님 수    = 올림(월 손익분기 매출액 ÷ 객단가)
+일 필요 손님 수    = 올림(월 필요 손님 수 ÷ 월 영업일수)
+목표 매출          = (월 고정비 + 목표 순이익) ÷ 공헌이익률
+목표 일 매출       = 목표 매출 ÷ 월 영업일수
+목표 필요 손님 수  = 올림(목표 매출 ÷ 객단가) → 하루 = 올림(월 손님 ÷ 영업일수)
+현재 매출 순이익   = 현재 월 매출 × 공헌이익률 − 월 고정비</div>
+    <ul>
+      <li><strong>손익분기점(BEP)</strong>은 순이익이 0원이 되는 매출액입니다. 그보다 덜 팔면 적자, 더 팔면 그 차액 × 공헌이익률만큼 이익이 납니다.</li>
+      <li><strong>공헌이익률</strong>은 매출 1원이 고정비·이익에 얼마나 남는지입니다. 변동비율이 35%면 공헌이익률은 65%입니다.</li>
+      <li><strong>변동비율</strong>에는 재료·매입원가, 배달앱 수수료, 카드 수수료, 포장재, 판매 수수료 등 매출에 비례해 늘어나는 비용만 넣습니다. 부가세·소득세·법인세는 반영하지 않았습니다.</li>
+      <li><strong>인건비</strong>는 직원 급여·4대보험·아르바이트 인건비와 본인이 가져가고 싶은 급여를 포함한 월 고정 기준입니다. 매출 연동 인센티브는 변동비율에 넣으세요.</li>
+      <li><strong>객단가</strong>는 매출 ÷ 결제 건수입니다. 배달 주문도 1건으로 세면 손님 수 대신 주문 수로 읽으면 됩니다.</li>
+      <li><strong>월 영업일수</strong>로 나눈 값은 정확한 예측이 아니라 목표치입니다. 요일·날씨·성수기 편차는 반영하지 않았습니다.</li>
+      <li>참고용 추정이며 세무·법률·회계 조언이 아닙니다. 실제 고정비는 고정비·변동비 구분에 따라 달라질 수 있습니다.</li>
+    </ul>
+  </details>
+
+  <p class="note">입력한 금액은 어디에도 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta-title">
+    <div class="kicker">MORE FROM PIXELNOTESTUDIO</div>
+    <h2>손익분기점 확인했으면, 매출·원가·구독료를 엑셀로 자동 관리하세요</h2>
+    <p>카페·음식점 매출·원가·재고 트래커, 구독 해지·월간 예산 트래커, 1:1 맞춤 엑셀 제작까지.</p>
+  </div>
+  <div class="offer">
+    <div class="offer-card gold">
+      <span class="tag">카페·음식점 10호 · 런칭 특가 $2.99 (정가 $9)</span>
+      <h3>2027 카페·음식점 매출·원가·재고 관리 올인원 엑셀 (12시트 + 가이드 PDF 12쪽)</h3>
+      <p>일일 매출·배달 정산·메뉴 원가·재고·손익계산서·연간 요약까지 12시트 자동계산. 손익분기점 공헌이익 시트가 들어 있습니다. 할인 코드 <b>STARTER299</b>.</p>
+      <div class="golinks">
+        <a class="go gold" href="https://pixelnotestudio.gumroad.com/l/2027shop" target="_blank" rel="noopener">Gumroad — $2.99 →</a>
+        <a class="go alt gold" href="https://payhip.com/b/ysvnF" target="_blank" rel="noopener">Payhip — $2.99 →</a>
+      </div>
+    </div>
+    <div class="offer-card">
+      <span class="tag">구독·예산 트래커 12호 · $1.99</span>
+      <h3>2027 구독 해지·월간 예산 트래커 (8시트 Excel + 가이드 PDF 8쪽)</h3>
+      <p>구독 60개 정리, 해지 우선순위·누수 계산, 12개월 예산과 저축 목표까지. 고정비가 새는 곳을 먼저 막는 8시트 자동계산 템플릿.</p>
+      <div class="golinks">
+        <a class="go" href="https://pixelnotestudio.gumroad.com/l/2027sub" target="_blank" rel="noopener">Gumroad — $1.99 →</a>
+        <a class="go alt" href="https://payhip.com/b/dMr1x" target="_blank" rel="noopener">Payhip — $1.99 →</a>
+        <a class="go alt" href="https://ko-fi.com/s/addbb57e77" target="_blank" rel="noopener">Ko-fi — $1.99 →</a>
+      </div>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag">크몽 11호 · 12,000원 (승인 심사 중)</span>
+      <h3>2027 카페·음식점·소상공인 매출·원가·재고 관리 올인원 엑셀 (국문판)</h3>
+      <p>같은 12시트 워크북의 한국어·원화 버전. 국문 가이드 PDF 12쪽과 세트로 제공합니다.</p>
+      <a class="go gold" href="https://kmong.com/gig/950071" target="_blank" rel="noopener">크몽 11호 보기 →</a>
+    </div>
+    <div class="offer-card">
+      <span class="tag">무료 계산기 모음</span>
+      <h3>셀러 마진·배달 수수료·연봉 실수령·연말정산 등 무료 웹 계산기 8종</h3>
+      <p>회원가입·서버 없이 브라우저에서만 계산하는 단일 HTML 무료 툴 모음입니다.</p>
+      <a class="go" href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">무료 계산기 랜딩 보기 →</a>
+    </div>
+  </div>
+
+  <footer>
+    <b>PixelNoteStudio</b> · 2027 고정비·손익분기점(BEP) &amp; 목표매출 계산기 (무료)<br>
+    무료 계산기 모음: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a><br>
+    참고용 추정입니다 — 세무·법률 조언이 아닙니다.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var raw = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  var nn = function(id){ return Math.max(0, raw(id)); };
+  var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var cnt = function(n){ return Math.round(n).toLocaleString('ko-KR') + '명'; };
+  var pct = function(r){ return (Math.round(r * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
+  var ratePct = function(r){ return (Math.round(r * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
+  var mok = function(n){ return Math.round(n).toLocaleString('ko-KR') + '만'; };
+
+  function compute(){
+    var rent = nn('rent'), maint = nn('maintenance'), labor = nn('labor'), other = nn('fixedOther');
+    var fixed = rent + maint + labor + other;
+    var rateRaw = raw('varRate');
+    var rate = Math.min(100, Math.max(0, rateRaw));
+    var margin = 1 - rate / 100;
+    var price = nn('ticket');
+    var target = nn('targetProfit');
+    var daysRaw = raw('bizDays');
+    var days = Math.round(daysRaw);
+    var cur = nn('currentSales');
+
+    var rateOk = rateRaw < 100;
+    var priceOk = price >= 1;
+    var daysOk = days >= 1;
+    var fixedOk = fixed > 0;
+
+    var o = {rent:rent, maint:maint, labor:labor, other:other, fixed:fixed, rate:rate, rateRaw:rateRaw,
+             margin:margin, price:price, target:target, days:days, daysRaw:daysRaw, cur:cur,
+             rateOk:rateOk, priceOk:priceOk, daysOk:daysOk, fixedOk:fixedOk};
+
+    if (!rateOk || !fixedOk) return o;
+
+    var monthBepRaw = fixed / margin;
+    o.monthBepRaw = monthBepRaw;
+    o.monthBep = Math.round(monthBepRaw);
+    if (daysOk) o.dayBep = Math.round(monthBepRaw / days);
+    if (priceOk) {
+      o.monthUsers = Math.ceil(monthBepRaw / price - 1e-9);
+      if (daysOk) o.dayUsers = Math.ceil(o.monthUsers / days - 1e-9);
+    }
+    var targetRaw = (fixed + target) / margin;
+    o.targetRaw = targetRaw;
+    o.targetMonth = Math.round(targetRaw);
+    if (daysOk) o.targetDay = Math.round(targetRaw / days);
+    if (priceOk) {
+      o.targetUsers = Math.ceil(targetRaw / price - 1e-9);
+      if (daysOk) o.targetDayUsers = Math.ceil(o.targetUsers / days - 1e-9);
+    }
+    if (cur > 0) {
+      o.profit = Math.round(cur * margin - fixed);
+      if (priceOk && daysOk) o.curDayUsers = Math.round(cur / price / days);
+      o.gap = monthBepRaw - cur;
+    }
+    return o;
+  }
+
+  function setWarn(html, info){
+    var w = $('warnBox');
+    if (!html){ w.className = 'warn'; w.innerHTML = ''; return; }
+    w.className = 'warn show' + (info ? ' info' : '');
+    w.innerHTML = html;
+  }
+
+  function render(){
+    var o = compute();
+    var rateOk = o.rateOk, priceOk = o.priceOk, daysOk = o.daysOk, fixedOk = o.fixedOk;
+
+    // ---- warnings ----
+    if (!rateOk) {
+      setWarn('변동비율이 <b>100% 이상</b>이면 매출이 늘어도 고정비를 덮지 못해 손익분기점이 없습니다. 변동비율을 100% 미만으로 입력하세요.', false);
+    } else if (!fixedOk) {
+      setWarn('월 고정비가 <b>0원</b>입니다. 임대료·관리비·인건비·고정 구독료 중 하나 이상을 입력하세요.', true);
+    } else if (!priceOk) {
+      setWarn('<b>객단가</b>를 1원 이상 입력하세요 — 필요 손님/주문 수를 계산할 수 없습니다.', false);
+    } else if (!daysOk) {
+      setWarn('<b>월 영업일수</b>를 1일 이상 입력하세요 — 하루 손익분기와 일 손님 수를 계산할 수 없습니다.', false);
+    } else {
+      setWarn('', false);
+    }
+
+    // ---- base rows ----
+    $('rRent').textContent = fmt(o.rent);
+    $('rMaint').textContent = fmt(o.maint);
+    $('rLabor').textContent = fmt(o.labor);
+    $('rOther').textContent = fmt(o.other);
+    $('rFixedTotal').textContent = fmt(o.fixed);
+    $('rVarRate').textContent = ratePct(o.rate);
+    $('rMargin').textContent = pct(o.margin);
+    $('rVarSub').textContent = '재료·수수료·포장재 등 매출 비례 비용';
+
+    var DASH = '—';
+    var blocked = !rateOk;
+    var zero = blocked || !fixedOk;
+
+    // ---- result card ----
+    if (blocked) {
+      $('resBigNum').textContent = '계산 불가';
+      $('resBig').className = 'rbig neg';
+      $('resSub').textContent = '변동비율을 100% 미만으로 입력하면 손익분기 매출을 계산합니다.';
+    } else if (!fixedOk) {
+      $('resBigNum').textContent = fmt(0);
+      $('resBig').className = 'rbig pos';
+      $('resSub').textContent = '월 고정비가 0원이면 손익분기 매출도 0원입니다. 고정비를 입력하세요.';
+    } else {
+      $('resBigNum').textContent = fmt(o.monthBep);
+      $('resBig').className = 'rbig pos';
+      var subParts = [];
+      if (daysOk) subParts.push('하루 <b>' + fmt(o.dayBep) + '</b>');
+      if (priceOk && daysOk) subParts.push('하루 손님 <b>' + cnt(o.dayUsers) + '</b>');
+      if (priceOk) subParts.push('한 달 손님 <b>' + cnt(o.monthUsers) + '</b>');
+      subParts.push('공헌이익률 ' + pct(o.margin));
+      $('resSub').innerHTML = subParts.join(' · ');
+    }
+
+    // ---- metrics ----
+    $('mDayBep').textContent = zero ? DASH : (daysOk ? fmt(o.dayBep) : DASH);
+    $('mDayUsers').textContent = zero ? DASH : ((priceOk && daysOk) ? cnt(o.dayUsers) : DASH);
+    $('mTargetMonth').textContent = zero ? DASH : fmt(o.targetMonth);
+    $('mTargetDayUsers').textContent = zero ? DASH : ((priceOk && daysOk) ? cnt(o.targetDayUsers) : DASH);
+
+    // ---- breakdown rows ----
+    $('rMonthBepSub').textContent = zero ? '' : '고정비 ' + fmt(o.fixed) + ' ÷ ' + pct(o.margin);
+    $('rMonthBep').textContent = zero ? DASH : fmt(o.monthBep);
+    $('rDayBepSub').textContent = zero ? '' : (daysOk ? '÷ ' + o.days + '일' : '영업일수 입력 필요');
+    $('rDayBep').textContent = (zero || !daysOk) ? DASH : fmt(o.dayBep);
+    $('rMonthUsersSub').textContent = zero ? '' : (priceOk ? '÷ 객단가 ' + fmt(o.price) : '객단가 입력 필요');
+    $('rMonthUsers').textContent = (zero || !priceOk) ? DASH : cnt(o.monthUsers);
+    $('rDayUsers').textContent = (zero || !priceOk || !daysOk) ? DASH : cnt(o.dayUsers);
+    $('rTargetSub').textContent = zero ? '' : '목표 순이익 ' + fmt(o.target);
+    $('rTarget').textContent = zero ? DASH : fmt(o.targetMonth);
+    $('rTargetDaySub').textContent = zero ? '' : (daysOk ? '÷ ' + o.days + '일' : '영업일수 입력 필요');
+    $('rTargetDay').textContent = (zero || !daysOk) ? DASH : fmt(o.targetDay);
+    $('rTargetUsersSub').textContent = (zero || !priceOk) ? '' : (daysOk ? cnt(o.targetUsers) + ' · ' + cnt(o.targetDayUsers) : cnt(o.targetUsers));
+    $('rTargetUsers').textContent = (zero || !priceOk || !daysOk) ? DASH : cnt(o.targetUsers) + ' · ' + cnt(o.targetDayUsers);
+
+    // ---- gold daily board ----
+    if (blocked) {
+      $('goldBig').textContent = '계산 불가';
+      $('goldSub').textContent = '변동비율이 100% 이상이면 공헌이익이 남지 않습니다.';
+    } else if (!fixedOk) {
+      $('goldBig').textContent = '하루 목표를 계산하려면 고정비를 입력하세요';
+      $('goldSub').textContent = '임대료·관리비·인건비·고정 구독료를 넣으면 하루 필요 손님 수가 나옵니다.';
+    } else if (!priceOk) {
+      $('goldBig').textContent = '하루 손익분기 매출 ' + (daysOk ? fmt(o.dayBep) : DASH);
+      $('goldSub').textContent = '객단가를 입력하면 하루에 필요한 손님/주문 수를 계산합니다.';
+    } else if (!daysOk) {
+      $('goldBig').textContent = '하루 필요 손님 ' + cnt(Math.max(1, Math.round(o.monthUsers / 26))) + ' (26일 가정)';
+      $('goldSub').textContent = '월 영업일수를 입력하면 정확히 다시 계산합니다.';
+    } else {
+      $('goldBig').textContent = '하루 손님 ' + cnt(o.dayUsers) + ' · ' + fmt(o.dayBep);
+      $('goldSub').innerHTML = '월 손익분기 ' + fmt(o.monthBep) + ' ÷ 영업일수 ' + o.days + '일 ÷ 객단가 ' + fmt(o.price) + ' 기준 · 목표 순이익 ' + fmt(o.target) + '이면 하루 ' + cnt(o.targetDayUsers) + ' · ' + fmt(o.targetDay);
+    }
+    $('gDayBep').textContent = zero ? DASH : (daysOk ? fmt(o.dayBep) : DASH);
+    $('gDayUsers').textContent = zero ? DASH : ((priceOk && daysOk) ? cnt(o.dayUsers) : DASH);
+    $('gTargetMonth').textContent = zero ? DASH : fmt(o.targetMonth);
+    $('gTargetDay').textContent = (zero || !daysOk) ? DASH : fmt(o.targetDay);
+    $('gTargetDayUsers').textContent = zero ? DASH : ((priceOk && daysOk) ? cnt(o.targetDayUsers) : DASH);
+
+    // ---- current sales block ----
+    var cb = $('curBlock');
+    if (!zero && o.cur > 0) {
+      cb.className = 'curblock show';
+      $('gCurProfit').textContent = fmt(o.profit) + (o.profit < 0 ? ' (적자)' : '');
+      $('gCurProfit').className = 'rv ' + (o.profit < 0 ? 'r' : 'g');
+      $('gCurUsers').textContent = (priceOk && daysOk) ? cnt(o.curDayUsers) : DASH;
+      if (!daysOk || !priceOk) {
+        $('gCurGapK').textContent = '손익분기까지 남은 매출';
+        $('gCurGap').textContent = o.gap > 0 ? fmt(o.gap) + ' 부족' : '돌파 · ' + fmt(-o.gap) + ' 여유';
+        $('gCurGap').className = 'rv ' + (o.gap > 0 ? 'r' : 'g');
+      } else {
+        if (o.gap > 0) {
+          var gapUsers = Math.ceil(o.gap / o.price - 1e-9);
+          var gapDayUsers = Math.ceil(gapUsers / o.days - 1e-9);
+          $('gCurGapK').innerHTML = '손익분기까지 남은 매출 <small>하루 ' + cnt(gapDayUsers) + ' 더</small>';
+          $('gCurGap').textContent = fmt(o.gap) + ' 부족';
+          $('gCurGap').className = 'rv r';
+        } else {
+          $('gCurGapK').innerHTML = '손익분기 대비 <small>이미 돌파</small>';
+          $('gCurGap').textContent = '+' + fmt(-o.gap) + ' 여유';
+          $('gCurGap').className = 'rv g';
+        }
+      }
+      $('goldNote').textContent = '현재 월 매출 ' + fmt(o.cur) + ' 기준 예상 월 순이익은 ' + fmt(o.profit) + '입니다 (매출 × 공헌이익률 − 고정비, 세전).';
+    } else {
+      cb.className = 'curblock';
+      $('goldNote').textContent = zero ? '' : ('목표 순이익 ' + fmt(o.target) + '을 노리면 하루 ' + (daysOk && priceOk ? cnt(o.targetDayUsers) + ' · ' + fmt(o.targetDay) : '—') + '이 필요합니다. 하루 손님이 ' + (daysOk && priceOk ? cnt(o.dayUsers) : '—') + '보다 적으면 팔수록 적자입니다.');
+    }
+
+    // ---- actions ----
+    if (zero) {
+      ['actionFixedAmt','actionVarAmt','actionTicketAmt','actionTargetAmt'].forEach(function(id){ $(id).textContent = DASH; });
+      ['actionFixedText','actionVarText','actionTicketText','actionTargetText'].forEach(function(id){ $(id).textContent = blocked ? '변동비율을 100% 미만으로 입력하면 계산됩니다.' : '고정비를 입력하면 계산됩니다.'; });
+      return;
+    }
+
+    // 1) fixed -10%
+    var f90 = o.fixed * 0.9;
+    var bep90Raw = f90 / o.margin;
+    var bep90 = Math.round(bep90Raw);
+    var dFixed = o.monthBep - bep90;
+    $('actionFixedAmt').textContent = '−' + fmt(dFixed);
+    var t1 = '월 고정비 ' + fmt(o.fixed) + ' → ' + fmt(f90) + '이면 월 손익분기 매출이 ' + fmt(o.monthBep) + ' → ' + fmt(bep90) + '으로 줄어듭니다';
+    if (priceOk && daysOk) {
+      var u90 = Math.ceil(Math.ceil(bep90Raw / o.price - 1e-9) / o.days - 1e-9);
+      var d90 = o.dayUsers - u90;
+      $('actionFixedAmt').textContent = '월 −' + fmt(dFixed) + ' · 일 ' + (d90 > 0 ? '−' + d90 + '명' : '0명');
+      t1 += ', 하루 필요 손님은 ' + cnt(o.dayUsers) + ' → ' + cnt(u90) + (d90 !== 0 ? ' (' + (d90 > 0 ? '−' : '+') + Math.abs(d90) + '명)' : '') + '이 됩니다.';
+    } else { t1 += '.'; }
+    $('actionFixedText').textContent = t1 + ' 임대료 재협상·고정 구독 정리·인건비 시간표 조정으로 가장 먼저 줄일 수 있는 항목입니다.';
+
+    // 2) variable rate -5%p
+    if (o.rate > 0) {
+      var r2 = Math.max(0, o.rate - 5);
+      var m2 = 1 - r2 / 100;
+      var bep2Raw = o.fixed / m2;
+      var bep2 = Math.round(bep2Raw);
+      var d2 = o.monthBep - bep2;
+      var t2 = '변동비율 ' + ratePct(o.rate) + ' → ' + ratePct(r2) + '면 공헌이익률이 ' + pct(o.margin) + ' → ' + pct(m2) + '로 올라 월 손익분기 매출이 ' + fmt(o.monthBep) + ' → ' + fmt(bep2) + '으로 줄어듭니다';
+      if (priceOk && daysOk) {
+        var u2 = Math.ceil(Math.ceil(bep2Raw / o.price - 1e-9) / o.days - 1e-9);
+        var dd2 = o.dayUsers - u2;
+        $('actionVarAmt').textContent = '월 −' + fmt(d2) + ' · 일 ' + (dd2 > 0 ? '−' + dd2 + '명' : '0명');
+        t2 += ', 하루 필요 손님은 ' + cnt(o.dayUsers) + ' → ' + cnt(u2) + (dd2 !== 0 ? ' (' + (dd2 > 0 ? '−' : '+') + Math.abs(dd2) + '명)' : '') + '이 됩니다.';
+      } else { $('actionVarAmt').textContent = '월 −' + fmt(d2); t2 += '.'; }
+      $('actionVarText').textContent = t2 + ' 재료 발주 단가·1인분 원가·배달 비중·카드 수수료를 점검하세요.';
+    } else {
+      $('actionVarAmt').textContent = '0원';
+      $('actionVarText').textContent = '변동비율이 이미 0%입니다. 변동비가 없다면 이 항목은 넘어가세요.';
+    }
+
+    // 3) ticket +10%
+    if (priceOk) {
+      var p2 = o.price * 1.1;
+      var t3 = '객단가 ' + fmt(o.price) + ' → ' + fmt(p2) + '으로 오르면 같은 월 손익분기 매출 ' + fmt(o.monthBep) + '을';
+      if (daysOk) {
+        var u3 = Math.ceil(Math.ceil(o.monthBepRaw / p2 - 1e-9) / o.days - 1e-9);
+        var dd3 = o.dayUsers - u3;
+        $('actionTicketAmt').textContent = '일 ' + (dd3 > 0 ? '−' + dd3 + '명' : '0명');
+        t3 += ' 하루 ' + cnt(o.dayUsers) + ' → ' + cnt(u3) + (dd3 !== 0 ? ' (' + (dd3 > 0 ? '−' : '+') + Math.abs(dd3) + '명)' : '') + '으로 채울 수 있습니다.';
+      } else { $('actionTicketAmt').textContent = DASH; t3 += ' 계산합니다(영업일수 입력 필요).'; }
+      $('actionTicketText').textContent = t3 + ' 세트·사이즈 업·디저트 추가·예약제처럼 손님 수를 안 늘리고 단가를 올리는 방법이 가장 빠릅니다.';
+    } else {
+      $('actionTicketAmt').textContent = DASH;
+      $('actionTicketText').textContent = '객단가를 입력하면 10% 인상 시 하루 필요 손님 수가 얼마나 줄는지 계산합니다.';
+    }
+
+    // 4) target +1,000,000
+    var tRaw2 = (o.fixed + o.target + 1000000) / o.margin;
+    var t4 = '목표 순이익 ' + fmt(o.target) + ' → ' + fmt(o.target + 1000000) + '이면 월 매출이 ' + fmt(o.targetMonth) + ' → ' + fmt(Math.round(tRaw2)) + ' (+' + fmt(tRaw2 - o.targetRaw) + ')';
+    if (priceOk && daysOk) {
+      var u4 = Math.ceil(Math.ceil(tRaw2 / o.price - 1e-9) / o.days - 1e-9);
+      var dd4 = u4 - o.targetDayUsers;
+      $('actionTargetAmt').textContent = '월 +' + fmt(tRaw2 - o.targetRaw) + ' · 일 +' + dd4 + '명';
+      t4 += ', 하루 필요 손님은 ' + cnt(o.targetDayUsers) + ' → ' + cnt(u4) + ' (+' + dd4 + '명)이 필요합니다.';
+    } else { $('actionTargetAmt').textContent = '월 +' + fmt(tRaw2 - o.targetRaw); t4 += '.'; }
+    $('actionTargetText').textContent = t4;
+  }
+
+  // chips
+  document.querySelectorAll('.chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = $(btn.getAttribute('data-target'));
+      t.value = btn.getAttribute('data-val');
+      render();
+    });
+  });
+
+  // inputs
+  document.querySelectorAll('input[type=number]').forEach(function(inp){
+    inp.addEventListener('input', render);
+    inp.addEventListener('change', render);
+  });
+
+  render();
+  window.__bep = { compute: compute };
+})();
+</script>
+</body>
+</html>
