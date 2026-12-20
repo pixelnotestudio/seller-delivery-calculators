@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Year-End Tax Refund, Salary Take-Home, Freelance Rate, Creator Fee, Tax, Seller &amp; Delivery Calculators — free Single-File Web Apps | PixelNoteStudio</title>
-<meta name="description" content="Seven free, single-file HTML calculators: Korean 2026 year-end tax refund and credit-card golden-ratio calculator (25% threshold, 15/30/40% deduction rates, pension/rent/medical/education/donation credits, December tax-saving actions), Korean salary take-home pay with the 4 major insurances, income tax and severance, freelance hourly rate, project quote and 3-milestone split, creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal, plus Korean VAT (general &amp; simplified), 3.3% freelancer income tax &amp; refund, platform fees, break-even ROAS, delivery-app commission and per-order take-home pay.">
+<title>7 Free Calculators for Freelancers, Creators &amp; Sellers — No Sign-Up | PixelNoteStudio</title>
+<meta name="description" content="Seven free browser calculators for the back office of a one-person business: creator fees &amp; profit (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal), freelance hourly rate &amp; project quote, seller margin, delivery-app fees, VAT &amp; freelancer tax, Korean salary take-home, and 2026 year-end tax refund. No sign-up, no tracking — everything runs in your browser. Launching on Product Hunt today with $0.99–$2.99 Excel &amp; Notion templates.">
 <style>
   :root{
     --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
@@ -16,259 +16,371 @@
   body{margin:0;background:var(--paper);color:var(--text);line-height:1.55;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
     word-break:keep-all;overflow-wrap:anywhere}
-  .wrap{max-width:860px;margin:0 auto;padding:0 18px 48px}
-  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:34px 0 30px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 48px}
+  .phbar{background:var(--gold);color:#102822;text-align:center;font-size:13px;font-weight:800;padding:9px 14px;letter-spacing:.01em}
+  .phbar a{color:#102822;text-decoration:underline}
+  .phbar .ph-tag{display:inline-block;background:#102822;color:#fff;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:30px 0 32px}
   .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--mint);font-weight:700}
   .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
-  .hero h1{font-size:29px;line-height:1.25;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
-  .hero p{margin:0;font-size:15px;color:#cfe2d9;max-width:640px}
+  .hero h1{font-size:34px;line-height:1.18;margin:14px 0 10px;font-weight:800;letter-spacing:-.025em;max-width:720px}
+  .hero p{margin:0;font-size:15.5px;color:#cfe2d9;max-width:680px}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .hbtn{display:inline-block;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:12px;border:1.5px solid var(--gold);color:#fff}
+  .hbtn.gold{background:var(--gold);color:#102822}
+  .hbtn:hover{opacity:.92}
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:30px 2px 10px}
+  /* Launch special pricing */
+  .special{margin-top:24px}
+  .special-head{margin:0 2px 12px}
+  .special-head .k{font-size:11.5px;letter-spacing:.14em;font-weight:800;color:#8a7a52}
+  .special-head h2{font-size:23px;margin:4px 0 4px;color:var(--ink);line-height:1.25;letter-spacing:-.015em}
+  .special-head p{margin:0;font-size:13.5px;color:var(--muted);max-width:760px}
+  .tiers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:760px){.tiers{grid-template-columns:1fr}}
+  .tier{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 18px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,40,34,.04)}
+  .tier.featured{border:2px solid #8a6c2e;background:linear-gradient(180deg,#fffdf6 0%,#ffffff 60%);box-shadow:0 10px 24px rgba(138,108,46,.14)}
+  .tier .price{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1}
+  .tier .price small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:4px}
+  .tier .was{font-size:12.5px;color:var(--muted);text-decoration:line-through;margin-left:6px}
+  .tier .badge-best{position:absolute;top:-11px;right:14px;background:#8a6c2e;color:#fff;font-size:10.5px;letter-spacing:.08em;font-weight:800;padding:3px 9px;border-radius:999px}
+  .tier h3{font-size:16px;margin:10px 0 4px;color:var(--ink);line-height:1.3}
+  .tier .sub{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+  .tier ul{margin:0 0 12px;padding-left:17px;font-size:12.8px;color:#3b4744}
+  .tier li{margin-bottom:3px}
+  .tier .buy{margin-top:auto;display:flex;flex-direction:column;gap:7px}
+  .tier .buy a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:13px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+  .tier .buy a.primary{background:var(--ink);color:#fff}
+  .tier.featured .buy a.primary{background:#8a6c2e;border-color:#8a6c2e}
+  .tier .buy a.alt{font-weight:700;font-size:12px;padding:7px 9px;display:inline-block;flex:1;border-color:var(--line);color:#3b4744}
+  .tier .buy .altrow{display:flex;gap:6px}
+  .tier .buy a:hover{opacity:.9}
+  .tier .note{font-size:11px;color:var(--muted);margin-top:6px}
+  /* Calculator cards */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
   @media(max-width:680px){.grid{grid-template-columns:1fr}}
-  .card.wide{grid-column:1 / -1}
-  @media(max-width:680px){.card.wide{grid-column:auto}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(16,40,34,.04);display:flex;flex-direction:column}
-  .card .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--mint-bg);color:var(--ink);font-size:13px;font-weight:800;margin-bottom:10px}
-  .card h2{font-size:18px;margin:0 0 4px;color:var(--ink);line-height:1.3}
-  .card .ko{font-size:13px;color:var(--muted);margin:0 0 12px}
-  .card ul{margin:0 0 16px;padding-left:18px;font-size:13.5px;color:#3b4744}
-  .card li{margin-bottom:4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(16,40,34,.04);display:flex;flex-direction:column}
+  .card .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--mint-bg);color:var(--ink);font-size:13px;font-weight:800;margin-bottom:8px}
+  .card h2{font-size:17px;margin:0 0 3px;color:var(--ink);line-height:1.3}
+  .card .ko{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .card ul{margin:0 0 12px;padding-left:17px;font-size:13px;color:#3b4744}
+  .card li{margin-bottom:3px}
   .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:11px;border:1.5px solid var(--ink);color:var(--ink);background:#fff}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:13px;padding:9px 13px;border-radius:11px;border:1.5px solid var(--ink);color:var(--ink);background:#fff}
   .btn.primary{background:var(--ink);color:#fff}
   .btn:hover{opacity:.9}
-  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:30px 2px 10px}
+  .card .tpl{font-size:12px;color:var(--muted);margin:10px 0 0}
+  .card .tpl a{color:#8a6c2e;font-weight:700;text-decoration:none}
+  .card .tpl a:hover{text-decoration:underline}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
   th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   th{background:#f0efe7;font-size:12px;letter-spacing:.03em;color:var(--muted)}
   tr:last-child td{border-bottom:0}
   td a{color:var(--green);font-weight:700;text-decoration:none}
   td a:hover{text-decoration:underline}
+  td .sale{color:#8a6c2e;font-weight:800}
+  td .old{color:var(--muted);text-decoration:line-through;font-size:12px}
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:680px){.faq{grid-template-columns:1fr}}
+  .faq div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .faq b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:3px}
+  .faq span{font-size:12.8px;color:var(--muted)}
   footer{margin-top:32px;font-size:12.5px;color:var(--muted);text-align:center}
   .listed-on{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:18px}
   .listed-on .listed-label{font-size:11px;letter-spacing:.12em;font-weight:700;color:#8a7a52}
   .listed-on a{display:inline-flex;align-items:center;text-decoration:none;opacity:.95}
   .listed-on a:hover{opacity:1}
   .listed-on img{display:block;height:40px;width:auto}
-  .starter-banner{margin-top:22px;background:linear-gradient(135deg,#102822 0%,#1e4d45 100%);color:#fff;border-radius:18px;padding:22px 24px;border:1px solid #1e4d45;box-shadow:0 2px 10px rgba(16,40,34,.14)}
-  .starter-banner .sb-kicker{display:inline-block;font-size:11px;letter-spacing:.14em;font-weight:800;color:#102822;background:var(--gold);padding:4px 10px;border-radius:999px;margin-bottom:10px}
-  .starter-banner h2{margin:0 0 6px;font-size:21px;line-height:1.3;color:#fff;letter-spacing:-.01em}
-  .starter-banner p{margin:0 0 14px;font-size:13.5px;color:#cfe2d9;max-width:700px}
-  .starter-banner .sb-btns{display:flex;flex-wrap:wrap;gap:8px}
-  .starter-banner .sb-btn{display:inline-block;text-decoration:none;font-weight:800;font-size:13.5px;padding:10px 14px;border-radius:11px;border:1.5px solid #94c4ae;color:#fff;background:rgba(148,196,174,.14)}
-  .starter-banner .sb-btn.primary{background:var(--gold);border-color:var(--gold);color:#102822}
-  .starter-banner .sb-btn:hover{opacity:.92}
 </style>
 </head>
 <body>
+<div class="phbar"><span class="ph-tag">PRODUCT HUNT</span>Launching on Product Hunt today · Free Launch Special: <b>$0.99–$2.99</b> · <a href="https://www.producthunt.com/products/pixelnotestudio-free-calculators" target="_blank" rel="noopener">See us on Product Hunt →</a></div>
+
 <header class="hero">
   <div class="wrap">
     <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE WEB CALCULATORS</div>
-    <h1>Year-End Tax Refund, Salary Take-Home, Freelance Rate, Creator Fee, Tax, Seller &amp; Delivery Calculators</h1>
-    <p>Seven free, single-file HTML calculators: Korean 2026 year-end tax refund with credit-card golden ratio and December tax-saving actions — salary take-home pay with the 4 major insurances, income tax and severance — freelance hourly rate, project quote and milestone split — creator fees and net profit on Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus VAT, freelancer income tax, seller margin and delivery-app take-home for the Korean market. No sign-up, no tracking — every calculation runs in your browser.</p>
+    <h1>7 free calculators for freelancers, creators &amp; sellers</h1>
+    <p>Know your real take-home before you price, quote, or file. Creator fees &amp; profit, freelance rates &amp; quotes, seller margin, delivery-app fees, VAT &amp; tax, salary, and year-end refund — no sign-up, no email, no tracking. Everything runs in your browser.</p>
     <div class="badges">
-      <span>Single HTML file</span>
-      <span>Zero dependencies</span>
+      <span>No sign-up</span>
+      <span>Runs in your browser</span>
       <span>Works offline</span>
-      <span>Mobile friendly</span>
+      <span>Single HTML file</span>
       <span>MIT License</span>
+    </div>
+    <div class="hero-cta">
+      <a class="hbtn gold" href="#calculators">Try the 7 free calculators ↓</a>
+      <a class="hbtn" href="#launch-special">Launch Special: $0.99–$2.99 →</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="starter-banner" aria-label="Launch Starter Pack — $1.99">
-    <div class="sb-kicker">NEW · LAUNCH STARTER PACK — $1.99</div>
-    <h2>Start in 15 minutes — two $1.99 starter packs</h2>
-    <p>Light Excel workbooks pulled from the full 2027 trackers: a 3-sheet <b>Seller &amp; Freelancer Quick-Start Sheet</b> (profit &amp; margin dashboard · expense log · monthly summary) and a 41-point <b>Tax Prep Quick-Check Bundle</b> with a Q1–Q4 tax estimate. Excel + PDF, instant download — $1.99 each.</p>
-    <div class="sb-btns">
-      <a class="sb-btn primary" href="https://pixelnotestudio.gumroad.com/l/2027quickstart" target="_blank" rel="noopener">Seller Quick-Start — $1.99 →</a>
-      <a class="sb-btn" href="https://pixelnotestudio.gumroad.com/l/2027taxquick" target="_blank" rel="noopener">Tax Prep Quick-Check — $1.99 →</a>
+
+  <section class="special" id="launch-special" aria-label="Product Hunt Launch Special">
+    <div class="special-head">
+      <div class="k">PRODUCT HUNT LAUNCH SPECIAL · THIS WEEK</div>
+      <h2>Free calculators, optional templates — $0.99 to $2.99</h2>
+      <p>The calculators are free forever. If you want to keep your numbers, the Excel &amp; Notion templates below are instant downloads and cost less than a coffee during launch week.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="price">$0.99 <small>instant download</small></div>
+        <h3>2027 E-Commerce Margin &amp; Inventory Tracker</h3>
+        <p class="sub">Excel workbook + 6-page fee guide</p>
+        <ul>
+          <li>Fee stack for 8 marketplaces (Gumroad, Etsy, Payhip, Ko-fi &amp; more)</li>
+          <li>Margin &amp; break-even ROAS for 20 products</li>
+          <li>Daily sales ledger, reorder points, 12-month P&amp;L</li>
+        </ul>
+        <div class="buy">
+          <a class="primary" href="https://pixelnotestudio.gumroad.com/l/2027margin" target="_blank" rel="noopener">Get it on Gumroad — $0.99 →</a>
+        </div>
+        <div class="note">Launch price · no code needed</div>
+      </div>
+
+      <div class="tier featured">
+        <span class="badge-best">MOST POPULAR</span>
+        <div class="price">$1.99 <small>each · instant download</small></div>
+        <h3>Two $1.99 Starter Packs</h3>
+        <p class="sub">Start in 15 minutes — nothing to set up</p>
+        <ul>
+          <li><b>Seller &amp; Freelancer Quick-Start Sheet</b> — 3-sheet Excel: profit &amp; margin dashboard · expense log · monthly summary + 3-page guide</li>
+          <li><b>Tax Prep Quick-Check Bundle</b> — 41-point checklist + Q1–Q4 tax estimate (Excel) + 3-page guide</li>
+        </ul>
+        <div class="buy">
+          <a class="primary" href="https://pixelnotestudio.gumroad.com/l/2027quickstart" target="_blank" rel="noopener">Seller Quick-Start — $1.99 →</a>
+          <a class="primary" href="https://pixelnotestudio.gumroad.com/l/2027taxquick" target="_blank" rel="noopener">Tax Prep Quick-Check — $1.99 →</a>
+          <div class="altrow">
+            <a class="alt" href="https://payhip.com/b/wHqU1" target="_blank" rel="noopener">Payhip · Quick-Start</a>
+            <a class="alt" href="https://ko-fi.com/s/32602e215d" target="_blank" rel="noopener">Ko-fi · Quick-Start</a>
+          </div>
+          <div class="altrow">
+            <a class="alt" href="https://payhip.com/b/ROcpl" target="_blank" rel="noopener">Payhip · Tax Prep</a>
+            <a class="alt" href="https://ko-fi.com/s/3b31b978df" target="_blank" rel="noopener">Ko-fi · Tax Prep</a>
+          </div>
+        </div>
+        <div class="note">Excel 2016+ · Google Sheets · PDF included</div>
+      </div>
+
+      <div class="tier">
+        <div class="price">$2.99 <span class="was">$9</span></div>
+        <h3>3 Core Trackers — launch price</h3>
+        <p class="sub">Full versions, code applied at checkout</p>
+        <ul>
+          <li><b>2027 Freelancer &amp; Solopreneur OS</b> — Notion, 5 linked databases</li>
+          <li><b>2027 Small Business Tax Prep &amp; Expense Tracker</b> — Excel + guide</li>
+          <li><b>2027 Cafe, Restaurant &amp; Small Shop Tracker</b> — daily sales, COGS &amp; inventory</li>
+        </ul>
+        <div class="buy">
+          <a class="primary" href="https://pixelnotestudio.gumroad.com/l/notion-freelancer-os" target="_blank" rel="noopener">Notion Freelancer OS — $2.99 →</a>
+          <a class="primary" href="https://pixelnotestudio.gumroad.com/l/2027tax" target="_blank" rel="noopener">Tax Prep Tracker — $2.99 →</a>
+          <a class="primary" href="https://pixelnotestudio.gumroad.com/l/2027shop" target="_blank" rel="noopener">Cafe &amp; Shop Tracker — $2.99 →</a>
+          <div class="altrow">
+            <a class="alt" href="https://payhip.com/b/lqQZY" target="_blank" rel="noopener">Payhip · Tax</a>
+            <a class="alt" href="https://payhip.com/b/ysvnF" target="_blank" rel="noopener">Payhip · Cafe</a>
+            <a class="alt" href="https://payhip.com/b/2dZAX" target="_blank" rel="noopener">Payhip · Budget</a>
+          </div>
+        </div>
+        <div class="note">Gumroad code STARTER299 applies automatically · ends soon</div>
+      </div>
     </div>
   </section>
 
+  <div class="section-label" id="calculators">THE 7 FREE CALCULATORS — OPEN IN ONE CLICK</div>
   <div class="grid">
     <section class="card">
       <span class="num">1</span>
-      <h2>Seller Margin &amp; Freelancer Take-Home Calculator</h2>
-      <p class="ko">2027 셀러 마진·수수료 &amp; 프리랜서 실수령 계산기</p>
-      <ul>
-        <li>Naver Smart Store / Coupang / own-store platform fees (editable rate)</li>
-        <li>VAT-included price → supply price, shipping, packaging, ad cost</li>
-        <li>Net profit, margin %, break-even ROAS, target-margin price</li>
-        <li>Korean freelancer 3.3% withholding and 10% VAT invoicing</li>
-      </ul>
-      <div class="btns">
-        <a class="btn primary" href="./seller-margin-calculator/">Open calculator →</a>
-        <a class="btn" href="https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator" target="_blank" rel="noopener">itch.io</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <span class="num">2</span>
-      <h2>Delivery App Fee &amp; Owner Take-Home Calculator</h2>
-      <p class="ko">2027 배달앱 수수료 &amp; 사장님 실수령 계산기</p>
-      <ul>
-        <li>Baemin / Coupang Eats / Yogiyo commission plans (Dec 2026 rates)</li>
-        <li>Payment fee, owner-paid delivery fee, discounts, VAT, ad cost</li>
-        <li>Net payout per order, profit margin, break-even order amount</li>
-        <li>Monthly sales target → orders needed per month and per day</li>
-      </ul>
-      <div class="btns">
-        <a class="btn primary" href="./delivery-fee-calculator/">Open calculator →</a>
-        <a class="btn" href="https://pixelnotestudio.itch.io/delivery-app-fee-calculator" target="_blank" rel="noopener">itch.io</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <span class="num">3</span>
-      <h2>VAT &amp; Freelancer Income Tax Estimator</h2>
-      <p class="ko">2027 부가세·종합소득세 예상세액 계산기</p>
-      <ul>
-        <li>General VAT: sales (VAT incl. / excl.) − purchase VAT → payable or refund</li>
-        <li>Simplified VAT: industry value-added rate (15–40%) − 0.5% purchase credit, exemption &amp; conversion checks</li>
-        <li>3.3% freelancer income tax: simplified expense rate presets (18 industries), basic deduction, 6–45% brackets, local income tax</li>
-        <li>Estimated refund or extra payment after 3.3% withholding</li>
-      </ul>
-      <div class="btns">
-        <a class="btn primary" href="./tax-calculator/">Open calculator →</a>
-        <a class="btn" href="https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator" target="_blank" rel="noopener">itch.io</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <span class="num">4</span>
       <h2>Creator Fee &amp; Profit Calculator — Gumroad · Etsy · Payhip · Ko-fi</h2>
       <p class="ko">2027 크리에이터 수수료·순수익 계산기 (해외 결제 플랫폼)</p>
       <ul>
-        <li>Gumroad (10% + $0.50 direct, 30% Discover) and Etsy (6.5% + $0.20 listing + Etsy Payments by country)</li>
-        <li>Payhip Free 5% / Plus 2% / Pro 0% and Ko-fi Shop 5% / one-time tips 0%</li>
-        <li>Stripe 2.9% + $0.30 and PayPal 3.49% + $0.49, with an international +1.5% toggle</li>
+        <li>Gumroad (10% + $0.50 direct, 30% Discover) and Etsy (6.5% + $0.20 listing + payments)</li>
+        <li>Payhip Free 5% / Plus 2% / Pro 0%, Ko-fi Shop 5%, Stripe &amp; PayPal fees</li>
         <li>Net profit per sale, full fee breakdown, price for a target profit, all-platform comparison</li>
       </ul>
       <div class="btns">
         <a class="btn primary" href="./creator-fee-calculator/">Open calculator →</a>
         <a class="btn" href="https://pixelnotestudio.itch.io/creator-fee-profit-calculator" target="_blank" rel="noopener">itch.io</a>
       </div>
+      <p class="tpl">Paid template: <a href="https://pixelnotestudio.gumroad.com/l/2027margin" target="_blank" rel="noopener">E-Commerce Margin &amp; Inventory Tracker — $0.99 →</a></p>
     </section>
 
-    <section class="card wide">
-      <span class="num">5</span>
+    <section class="card">
+      <span class="num">2</span>
       <h2>Freelance Hourly Rate &amp; Project Quote Calculator</h2>
       <p class="ko">2027 프리랜서 시급·견적 계산기 (영문)</p>
       <ul>
-        <li>Target annual take-home + tax % + monthly fixed costs (software, health, office) → minimum hourly rate</li>
-        <li>Billable hours per week, weeks off and project scope buffer % → recommended hourly rate</li>
-        <li>Fixed-price project quote for your estimated hours + 3-milestone split (30% kickoff · 40% mid-project · 30% delivery)</li>
-        <li>Rate comparison at 15–40 billable hours per week, annual revenue breakdown (take-home · tax · fixed costs · buffer) and full formulas</li>
+        <li>Target annual take-home + tax % + monthly fixed costs → minimum hourly rate</li>
+        <li>Billable hours, weeks off, scope buffer → recommended hourly rate</li>
+        <li>Fixed-price project quote + 3-milestone split (30% · 40% · 30%)</li>
       </ul>
       <div class="btns">
         <a class="btn primary" href="./freelance-rate-calculator/">Open calculator →</a>
         <a class="btn" href="https://pixelnotestudio.itch.io/freelance-rate-calculator" target="_blank" rel="noopener">itch.io</a>
       </div>
+      <p class="tpl">Paid template: <a href="https://pixelnotestudio.gumroad.com/l/2027quickstart" target="_blank" rel="noopener">Seller &amp; Freelancer Quick-Start Sheet — $1.99 →</a></p>
     </section>
 
-    <section class="card wide">
+    <section class="card">
+      <span class="num">3</span>
+      <h2>Seller Margin &amp; Freelancer Take-Home Calculator</h2>
+      <p class="ko">2027 셀러 마진·수수료 &amp; 프리랜서 실수령 계산기</p>
+      <ul>
+        <li>Naver Smart Store / Coupang / own-store platform fees (editable rate)</li>
+        <li>VAT-included price → supply price, shipping, packaging, ad cost</li>
+        <li>Net profit, margin %, break-even ROAS, target-margin price</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="./seller-margin-calculator/">Open calculator →</a>
+        <a class="btn" href="https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator" target="_blank" rel="noopener">itch.io</a>
+      </div>
+      <p class="tpl">Paid template: <a href="https://pixelnotestudio.gumroad.com/l/2027quickstart" target="_blank" rel="noopener">Seller &amp; Freelancer Quick-Start Sheet — $1.99 →</a></p>
+    </section>
+
+    <section class="card">
+      <span class="num">4</span>
+      <h2>Delivery App Fee &amp; Owner Take-Home Calculator</h2>
+      <p class="ko">2027 배달앱 수수료 &amp; 사장님 실수령 계산기</p>
+      <ul>
+        <li>Baemin / Coupang Eats / Yogiyo commission plans (Dec 2026 rates)</li>
+        <li>Payment fee, delivery fee, discounts, VAT, ad cost</li>
+        <li>Net payout per order, profit margin, break-even order amount</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="./delivery-fee-calculator/">Open calculator →</a>
+        <a class="btn" href="https://pixelnotestudio.itch.io/delivery-app-fee-calculator" target="_blank" rel="noopener">itch.io</a>
+      </div>
+      <p class="tpl">Paid template: <a href="https://pixelnotestudio.gumroad.com/l/2027shop" target="_blank" rel="noopener">Cafe, Restaurant &amp; Small Shop Tracker — $2.99 →</a></p>
+    </section>
+
+    <section class="card">
+      <span class="num">5</span>
+      <h2>VAT &amp; Freelancer Income Tax Estimator (Korean)</h2>
+      <p class="ko">2027 부가세·종합소득세 예상세액 계산기</p>
+      <ul>
+        <li>General VAT: sales − purchase VAT → payable or refund</li>
+        <li>Simplified VAT: value-added rate (15–40%) − 0.5% purchase credit</li>
+        <li>3.3% freelancer income tax, 6–45% brackets, local income tax</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="./tax-calculator/">Open calculator →</a>
+        <a class="btn" href="https://pixelnotestudio.itch.io/tax-vat-freelancer-calculator" target="_blank" rel="noopener">itch.io</a>
+      </div>
+      <p class="tpl">Paid template: <a href="https://pixelnotestudio.gumroad.com/l/2027taxquick" target="_blank" rel="noopener">Tax Prep Quick-Check Bundle — $1.99 →</a></p>
+    </section>
+
+    <section class="card">
       <span class="num">6</span>
-      <h2>2027 Salary Take-Home, 4 Major Insurances &amp; Severance Calculator (Korean)</h2>
+      <h2>2027 Salary Take-Home, 4 Major Insurances &amp; Severance (Korean)</h2>
       <p class="ko">2027 연봉·월급 실수령액 &amp; 4대보험·퇴직금 계산기 (한국어)</p>
       <ul>
-        <li>Annual or monthly salary, monthly tax-free allowance (meal allowance ₩200,000), dependents 1–11, severance separate or included</li>
-        <li>2027 rates: National Pension 10% (5% employee, cap ₩6.59M), Health 7.19%, Long-term care 13.90% of health premium, Employment 2.0% (1.0% employee; 0.9% current toggle)</li>
-        <li>Work income deduction, basic deduction, earned income tax credit (55% / 30% with caps), standard tax credit, local income tax 10%</li>
-        <li>Monthly take-home, full deduction breakdown, estimated severance and a ₩30M–₩100M salary comparison table</li>
+        <li>2027 rates: Pension 10%, Health 7.19%, Long-term care, Employment 2.0%</li>
+        <li>Work income deduction, earned income tax credit, local income tax 10%</li>
+        <li>Monthly take-home, full deduction breakdown, severance, ₩30M–₩100M comparison</li>
       </ul>
       <div class="btns">
         <a class="btn primary" href="./salary-calculator/">Open calculator →</a>
         <a class="btn" href="https://pixelnotestudio.itch.io/salary-take-home-calculator" target="_blank" rel="noopener">itch.io</a>
       </div>
+      <p class="tpl">Paid template: <a href="https://pixelnotestudio.gumroad.com/l/2027quickstart" target="_blank" rel="noopener">Seller &amp; Freelancer Quick-Start Sheet — $1.99 →</a></p>
     </section>
 
-    <section class="card wide">
+    <section class="card">
       <span class="num">7</span>
-      <h2>2026 Year-End Tax Refund &amp; Credit Card Golden Ratio Calculator (Korean)</h2>
+      <h2>2026 Year-End Tax Refund &amp; Credit Card Golden Ratio (Korean)</h2>
       <p class="ko">2026년 귀속 연말정산 환급 &amp; 카드 황금비율 계산기 (한국어)</p>
       <ul>
-        <li>Gross salary, dependents, children and optional prepaid tax (auto-estimated) → estimated refund or extra payment incl. 10% local income tax</li>
-        <li>Credit card deduction: 25% of gross salary threshold, 15% credit card / 30% debit card &amp; cash receipts / 40% traditional market &amp; transit, base limit with per-child add-on (2026 rule), extra limit for market &amp; transit</li>
-        <li>Tax credits: pension savings &amp; IRP (₩6M / ₩9M cap, 16.5% / 13.2% incl. local tax), monthly rent (17% / 15%, ₩10M cap), medical (3% threshold), education, donations (15% / 30%)</li>
-        <li>Card golden ratio — spend on credit card only up to the 25% threshold, then debit card — and six December 31 tax-saving actions (pension room, debit switch, rent cap, medical threshold, donation, standard credit)</li>
+        <li>Estimated refund or extra payment incl. 10% local income tax</li>
+        <li>Credit card 25% threshold, 15% / 30% / 40% deduction rates, base limit + per-child add-on</li>
+        <li>Pension &amp; IRP, monthly rent, medical, education, donations + 6 December tax-saving actions</li>
       </ul>
       <div class="btns">
         <a class="btn primary" href="./yearend-tax-calculator/">Open calculator →</a>
         <a class="btn" href="https://pixelnotestudio.itch.io/yearend-tax-refund-calculator" target="_blank" rel="noopener">itch.io</a>
       </div>
+      <p class="tpl">Paid template: <a href="https://pixelnotestudio.gumroad.com/l/2027taxquick" target="_blank" rel="noopener">Tax Prep Quick-Check Bundle — $1.99 →</a></p>
     </section>
   </div>
 
-  <div class="section-label">LAUNCH STARTER PACKS — $1.99</div>
+  <div class="section-label">ALL TEMPLATES — INSTANT DOWNLOAD</div>
   <table>
     <thead>
-      <tr><th>Starter pack</th><th>Price</th><th>Get it</th></tr>
+      <tr><th>Template</th><th>Price</th><th>Get it</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td>2027 Seller &amp; Freelancer Quick-Start Sheet — 3-sheet Excel (profit &amp; margin dashboard · expense log · monthly summary) + 3-page guide</td>
-        <td>$1.99</td>
+        <td>2027 E-Commerce Margin &amp; Inventory Tracker — Excel + 6-page fee guide</td>
+        <td><span class="sale">$0.99</span></td>
+        <td><a href="https://pixelnotestudio.gumroad.com/l/2027margin" target="_blank" rel="noopener">Gumroad</a> · <a href="https://ko-fi.com/pixelnotestudio/shop" target="_blank" rel="noopener">Ko-fi Shop</a></td>
+      </tr>
+      <tr>
+        <td>2027 Seller &amp; Freelancer Quick-Start Sheet — 3-sheet Excel + 3-page guide</td>
+        <td><span class="sale">$1.99</span></td>
         <td><a href="https://pixelnotestudio.gumroad.com/l/2027quickstart" target="_blank" rel="noopener">Gumroad</a> · <a href="https://payhip.com/b/wHqU1" target="_blank" rel="noopener">Payhip</a> · <a href="https://ko-fi.com/s/32602e215d" target="_blank" rel="noopener">Ko-fi</a></td>
       </tr>
       <tr>
-        <td>2027 Tax Prep Quick-Check Bundle — 41-point checklist + Q1–Q4 quarterly tax estimate (Excel + PDF Guide)</td>
-        <td>$1.99</td>
+        <td>2027 Tax Prep Quick-Check Bundle — 41-point checklist + Q1–Q4 tax estimate (Excel + PDF)</td>
+        <td><span class="sale">$1.99</span></td>
         <td><a href="https://pixelnotestudio.gumroad.com/l/2027taxquick" target="_blank" rel="noopener">Gumroad</a> · <a href="https://payhip.com/b/ROcpl" target="_blank" rel="noopener">Payhip</a> · <a href="https://ko-fi.com/s/3b31b978df" target="_blank" rel="noopener">Ko-fi</a></td>
       </tr>
-    </tbody>
-  </table>
-
-  <div class="section-label">FULL VERSIONS — EXCEL &amp; NOTION ($5–$9)</div>
-  <table>
-    <thead>
-      <tr><th>Product</th><th>Price</th><th>Get it</th></tr>
-    </thead>
-    <tbody>
       <tr>
-        <td>2027 Freelancer &amp; Solopreneur Notion OS — 5 linked databases, VAT &amp; invoice formulas</td>
-        <td>$9</td>
+        <td>2027 Freelancer &amp; Solopreneur Notion OS — 5 linked databases</td>
+        <td><span class="old">$9</span> <span class="sale">$2.99</span></td>
         <td><a href="https://pixelnotestudio.gumroad.com/l/notion-freelancer-os" target="_blank" rel="noopener">Gumroad</a> · <a href="https://ko-fi.com/s/edc1eb5b24" target="_blank" rel="noopener">Ko-fi</a></td>
       </tr>
       <tr>
-        <td>E-commerce Profit &amp; Inventory Tracker + Seller Margin Pricing Guide (Excel + PDF)</td>
-        <td>$0.99</td>
-        <td><a href="https://pixelnotestudio.gumroad.com/l/2027margin" target="_blank" rel="noopener">Gumroad</a> · <a href="https://ko-fi.com/pixelnotestudio/shop" target="_blank" rel="noopener">Ko-fi Shop ($7 pack)</a></td>
+        <td>2027 Small Business Tax Prep &amp; Expense Deduction Tracker — Excel + PDF</td>
+        <td><span class="old">$9</span> <span class="sale">$2.99</span></td>
+        <td><a href="https://pixelnotestudio.gumroad.com/l/2027tax" target="_blank" rel="noopener">Gumroad</a> · <a href="https://payhip.com/b/lqQZY" target="_blank" rel="noopener">Payhip</a></td>
       </tr>
       <tr>
-        <td>2027 Budget &amp; Expense Tracker (Excel + printable PDF)</td>
-        <td>$7</td>
-        <td><a href="https://pixelnotestudio.gumroad.com/l/2027budget" target="_blank" rel="noopener">Gumroad</a></td>
+        <td>2027 Cafe, Restaurant &amp; Small Shop Daily Sales, COGS &amp; Inventory Tracker</td>
+        <td><span class="old">$9</span> <span class="sale">$2.99</span></td>
+        <td><a href="https://pixelnotestudio.gumroad.com/l/2027shop" target="_blank" rel="noopener">Gumroad</a> · <a href="https://payhip.com/b/ysvnF" target="_blank" rel="noopener">Payhip</a></td>
       </tr>
       <tr>
-        <td>Freelancer Invoice &amp; Payment Tracker (Excel + printable PDF)</td>
+        <td>2027 Minimalist Budget &amp; Expense Tracker — Excel + printable PDF</td>
+        <td><span class="old">$7</span> <span class="sale">$2.99</span></td>
+        <td><a href="https://payhip.com/b/2dZAX" target="_blank" rel="noopener">Payhip</a> · <a href="https://pixelnotestudio.gumroad.com/l/2027budget" target="_blank" rel="noopener">Gumroad ($7)</a></td>
+      </tr>
+      <tr>
+        <td>Freelancer Invoice &amp; Payment Tracker — Excel + printable PDF</td>
         <td>$7</td>
         <td><a href="https://pixelnotestudio.gumroad.com/l/2027invoice" target="_blank" rel="noopener">Gumroad</a></td>
       </tr>
       <tr>
-        <td>2027 Habit &amp; Routine Tracker (Excel + printable PDF)</td>
+        <td>2027 Habit &amp; Routine Tracker — Excel + printable PDF</td>
         <td>$7</td>
         <td><a href="https://pixelnotestudio.gumroad.com/l/2027habit" target="_blank" rel="noopener">Gumroad</a></td>
       </tr>
       <tr>
-        <td>2027 Project &amp; Meeting Notes Dashboard (Excel + printable PDF)</td>
+        <td>2027 Project &amp; Meeting Notes Dashboard — Excel + printable PDF</td>
         <td>$8</td>
         <td><a href="https://pixelnotestudio.gumroad.com/l/2027project" target="_blank" rel="noopener">Gumroad</a></td>
       </tr>
       <tr>
-        <td>2027 Minimalist Planner (102 pages, A4 + US Letter PDF)</td>
+        <td>2027 Minimalist Planner — 102 pages, A4 + US Letter PDF</td>
         <td>$5</td>
         <td><a href="https://pixelnotestudio.gumroad.com/l/2027planner" target="_blank" rel="noopener">Gumroad</a></td>
       </tr>
     </tbody>
   </table>
 
+  <div class="section-label">FAQ</div>
+  <div class="faq">
+    <div><b>Are the calculators really free?</b><span>Yes — all 7 are free and MIT-licensed. No sign-up, no email, no ads. They run entirely in your browser and work offline.</span></div>
+    <div><b>What are the $0.99–$2.99 templates?</b><span>Optional Excel &amp; Notion trackers that save your numbers and do the recurring math — instant download, works in Excel 2016+ and Google Sheets.</span></div>
+    <div><b>Do you collect any data?</b><span>No. Nothing you type leaves your browser — there is no analytics or tracking script on these pages.</span></div>
+    <div><b>Where can I leave feedback?</b><span>On Product Hunt today, or open an issue on GitHub — every calculator is open source.</span></div>
+  </div>
+
   <footer>
     <b>PixelNoteStudio</b> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a> ·
     <a href="https://pixelnotestudio.gumroad.com" target="_blank" rel="noopener">Gumroad</a> ·
-    <a href="https://ko-fi.com/pixelnotestudio/shop" target="_blank" rel="noopener">Ko-fi Shop</a><br>
+    <a href="https://ko-fi.com/pixelnotestudio/shop" target="_blank" rel="noopener">Ko-fi Shop</a> ·
+    <a href="https://github.com/pixelnotestudio/seller-delivery-calculators" target="_blank" rel="noopener">GitHub (MIT)</a><br>
     Reference calculators only — actual fees, taxes and payouts depend on your contract and tax rules. Inputs never leave your browser.
     <div class="listed-on" aria-label="Listed on">
       <span class="listed-label">Listed on</span>
