@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 저축·복리·목돈마련·비상금 목표 계산기 — 목표 금액까지 얼마나? | PixelNoteStudio</title>
+<meta name="description" id="metaDesc" content="월 저축액·초기 자본·연이율(단리/복리)·목표 금액·월 고정지출을 넣으면 목표 달성 기간, 세전·세후 이자, 인플레이션 반영 실질가치, 비상금 3~12개월 부족분, 연도별 차트를 바로 계산하는 무료 웹 계산기.">
+<meta property="og:title" content="2027 저축·복리·목돈마련·비상금 목표 계산기">
+<meta property="og:description" content="목표 금액까지 걸리는 기간, 세전·세후 이자, 실질가치, 비상금 부족분, 연도별 차트 — 무료 계산기.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
+    --mint:#94c4ae; --mint-bg:#e4efea; --mint-line:#c7dfd4;
+    --gold:#debe82;
+    --text:#1f2328; --muted:#5f6b68; --line:#dde8e4;
+    --green:#1e7a58; --red:#c2413b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:22px 0 22px}
+  .hero .wrap{padding-bottom:0}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--mint);font-weight:700}
+  .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
+  .langsw{display:inline-flex;background:rgba(148,196,174,.14);border:1px solid rgba(148,196,174,.38);border-radius:999px;padding:3px;gap:2px}
+  .langsw button{border:0;background:transparent;color:#cfe2d9;font-family:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer;letter-spacing:.01em}
+  .langsw button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+  .hero h1{font-size:26px;line-height:1.28;margin:14px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:14px;color:#cfe2d9}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
+
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:18px 2px 8px}
+  .blocktitle{font-size:13px;font-weight:800;color:var(--ink);margin:16px 2px 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,34,.03)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field .inp{position:relative}
+  .field input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 34px 11px 12px;font-size:16px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .field input[type=number]:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+  .field .hint{font-size:11px;color:#8a9692;line-height:1.35}
+  .hint{font-size:11px;color:#8a9692;line-height:1.4}
+
+  select.sel{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:15px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit}
+  select.sel:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#f7faf8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:active{background:var(--mint-bg)}
+
+  .result{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;scroll-margin-top:78px}
+  .result::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .result .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .result .rbig{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .result .rbig.pos{color:#9fe3c2}
+  .result .rbig.neg{color:#f3b0a8}
+  .result .rsub{font-size:13px;color:#cfe2d9}
+  .result .rbadge{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb}
+  .result.light{background:#fff;border:1px solid var(--line);color:var(--text)}
+  .result.light::after{display:none}
+  .result.light .rlabel{color:var(--muted)}
+  .result.light .rbig{color:var(--ink)}
+  .result.light .rsub{color:var(--muted)}
+  .result.light .rbadge{background:var(--mint-bg);border-color:var(--mint-line);color:#2c6d59}
+  .result.light .rbadge.short{background:#fdecea;border-color:#f3c1bd;color:#8e2f2a}
+  .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
+  .warn.show{display:block}
+  .warn.info{background:#fbf6ea;border-color:#efe2c4;color:#7a5a1f}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3;min-height:15px}
+  .metric .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+  .metric .d{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600;line-height:1.35}
+  .metric.gold{background:#fbf6ea;border-color:#efe2c4}
+  .metric.gold .v{color:#7a5a1f}
+  .metric.first{border-color:#c7dfd4;background:#f3faf6}
+  .metric.first .v{color:var(--green)}
+
+  .rows{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f0;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .rk{color:var(--muted);min-width:0}
+  .row .rk small{display:block;font-size:11px;color:#93a09c}
+  .row .rv{font-weight:800;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .row .rv.g{color:var(--green)}
+  .row .rv.r{color:var(--red)}
+  .row.total .rk{color:var(--text);font-weight:700}
+  .row.total .rv{font-size:17px;color:var(--ink)}
+  .row.total .rv.g{color:var(--green)}
+  .row.total .rv.r{color:var(--red)}
+  .row.sel{background:#fbf6ea;border-radius:8px;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
+  .row.sel .rk{color:#7a5a1f;font-weight:700}
+  .row.sel .rv{color:#7a5a1f}
+
+  .note{font-size:11.5px;color:#8a9692;line-height:1.55;margin:10px 2px 0}
+  details.ref{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+  details.ref summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:13px}
+  details.ref .formula{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap}
+  details.ref p{margin:8px 0 0;font-size:11.5px;color:#8a9692}
+  details.ref ul{margin:8px 0 0;padding-left:18px;font-size:12px}
+  details.ref li{margin-bottom:4px}
+  .tblwrap{overflow-x:auto}
+
+  /* ---- language visibility ---- */
+  html[data-lang="ko"] .en-only,html[data-lang="en"] .ko-only{display:none}
+
+  /* ---- chart ---- */
+  .chart-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;margin-bottom:14px}
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .chart-head h2{font-size:15px;margin:0;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .chart-scale{font-size:11px;color:#8a9692;font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);font-weight:600;margin:8px 0 14px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .legend i.prin{background:var(--mint)}
+  .legend i.int{background:var(--gold)}
+  .legend i.dash{height:0;border-top:2px dashed #8a6c2e;border-radius:0;width:14px;vertical-align:3px}
+  .chart-area{position:relative;height:184px}
+  .chart-cols{display:flex;align-items:flex-end;gap:4px;height:100%}
+  .chart-col{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end}
+  .chart-stack{width:100%;max-width:46px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;border-radius:5px 5px 0 0;overflow:hidden}
+  .seg{width:100%;flex:none}
+  .seg-prin{background:var(--mint)}
+  .seg-int{background:var(--gold)}
+  .chart-labels{display:flex;gap:4px;height:20px;margin-top:4px;border-top:1px solid var(--line)}
+  .chart-label{flex:1 1 0;min-width:0;text-align:center;font-size:10.5px;line-height:20px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden}
+  .chart-target{position:absolute;left:0;right:0;border-top:2px dashed #8a6c2e;z-index:2;pointer-events:none}
+  .chart-target span{position:absolute;right:0;top:-18px;font-size:10px;font-weight:800;color:#7a5a1f;background:#fbf3df;border:1px solid #efdfbd;padding:1px 6px;border-radius:6px;line-height:1.4}
+  table.yeartbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+  table.yeartbl th,table.yeartbl td{padding:6px 8px;border-bottom:1px solid #eef2f0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.yeartbl th:first-child,table.yeartbl td:first-child{text-align:left}
+  table.yeartbl th{color:var(--muted);font-weight:700;background:#f7faf8}
+
+  /* ---- CTA ---- */
+  .cta-title{text-align:center;margin:26px 0 4px}
+  .cta-title .kicker{font-size:12px;letter-spacing:.12em;color:#8a7a52;font-weight:700}
+  .cta-title h2{font-size:20px;margin:4px 0 6px;color:var(--ink);line-height:1.35}
+  .cta-title p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .offer{display:flex;flex-direction:column;gap:12px}
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .offer-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2c6d59;background:var(--mint-bg);border:1px solid var(--mint-line);padding:3px 9px;border-radius:999px}
+  .offer-card.gold .tag{color:#7a5a1f;background:#fbf3df;border-color:#efdfbd}
+  .offer-card h3{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+  .offer-card p{font-size:13px;color:var(--muted);margin:0}
+  .offer-card .go{align-self:flex-start;margin-top:4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
+  .offer-card.gold .go{background:#8a6c2e}
+  .offer-card .go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:8px 13px}
+  .offer-card .go.alt.gold{background:#fbf6ea;color:#7a5a1f;border-color:#8a6c2e}
+  .offer-card .golinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+  .offer-card .golinks .go{margin-top:0}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#93a09c;line-height:1.7}
+  footer b{color:#5f6b68}
+  footer a{color:#5f6b68}
+
+  @media(max-width:420px){.result .rbig{font-size:26px}.hero h1{font-size:23px}.metric .v{font-size:15px}.chart-area{height:160px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE SAVINGS GOAL CALCULATOR</div>
+      <div class="langsw" role="group" aria-label="Language / 언어">
+        <button type="button" id="btnLangKr" aria-pressed="true">한국어</button>
+        <button type="button" id="btnLangEn" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <h1 data-i18n-html="h1">2027 저축·복리·목돈마련·<br>비상금 목표 계산기</h1>
+    <p data-i18n="heroP">월 저축액·초기 자본·연이율(단리/복리)로 목표 금액까지 걸리는 기간, 세전·세후 이자, 인플레이션을 반영한 실질가치, 비상금 3~12개월 부족분, 연도별 잔액 차트까지 한 페이지에서 바로 계산합니다.</p>
+    <div class="badges"><span data-i18n="b1">무료 · 회원가입 없음</span><span data-i18n="b2">입력값은 브라우저 안에서만</span><span data-i18n="b3">모바일 지원</span><span data-i18n="b4">한국어 / English</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= STEP 0 : INTEREST SETTINGS ================= -->
+  <div class="section-label" data-i18n="sec0Label">STEP 0 · 이자 조건</div>
+  <div class="card">
+    <h2><span class="num">0</span><span data-i18n="sec0Title">이자 조건 · 세율 · 물가상승률</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="rate" data-i18n="labRate">연이율 (세전)</label>
+        <div class="inp"><input type="number" id="rate" inputmode="decimal" min="0" max="30" step="0.1" value="4.5"><span class="unit">%</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="rate" data-val="2">2%</button>
+          <button type="button" class="chip" data-target="rate" data-val="3">3%</button>
+          <button type="button" class="chip" data-target="rate" data-val="3.5">3.5%</button>
+          <button type="button" class="chip" data-target="rate" data-val="4">4%</button>
+          <button type="button" class="chip" data-target="rate" data-val="4.5">4.5%</button>
+          <button type="button" class="chip" data-target="rate" data-val="5">5%</button>
+          <button type="button" class="chip" data-target="rate" data-val="6">6%</button>
+        </div>
+        <div class="hint" data-i18n="hintRate">예·적금·채권 등의 세전 명목 연이율. 이자 방식은 옆에서 고릅니다.</div>
+      </div>
+      <div class="field">
+        <label for="mode" data-i18n="labMode">이자 방식</label>
+        <select class="sel" id="mode">
+          <option value="compound" data-i18n="optCompound">복리 (월 복리 · 매월 재투자)</option>
+          <option value="simple" data-i18n="optSimple">단리 (원금에만 이자)</option>
+        </select>
+        <div class="hint" data-i18n="hintMode">단리는 원금(초기 자본)에만 이자가 붙습니다.</div>
+      </div>
+      <div class="field">
+        <label for="taxRate" data-i18n="labTax">이자소득세율</label>
+        <div class="inp"><input type="number" id="taxRate" inputmode="decimal" min="0" max="50" step="0.1" value="15.4"><span class="unit">%</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="taxRate" data-val="15.4" data-i18n="chipTax154">15.4% 일반</button>
+          <button type="button" class="chip" data-target="taxRate" data-val="9.9" data-i18n="chipTax99">9.9% ISA</button>
+          <button type="button" class="chip" data-target="taxRate" data-val="0" data-i18n="chipTax0">0% 비과세</button>
+        </div>
+        <div class="hint" data-i18n="hintTax">일반 과세는 소득세 14% + 지방소득세 1.4% = 15.4%. ISA 분리과세는 9.9%.</div>
+      </div>
+      <div class="field">
+        <label for="inflation" data-i18n="labInfl">인플레이션율 (연)</label>
+        <div class="inp"><input type="number" id="inflation" inputmode="decimal" min="0" max="20" step="0.1" value="2.5"><span class="unit">%</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="inflation" data-val="1.5">1.5%</button>
+          <button type="button" class="chip" data-target="inflation" data-val="2">2%</button>
+          <button type="button" class="chip" data-target="inflation" data-val="2.5">2.5%</button>
+          <button type="button" class="chip" data-target="inflation" data-val="3">3%</button>
+          <button type="button" class="chip" data-target="inflation" data-val="4">4%</button>
+        </div>
+        <div class="hint" data-i18n="hintInfl">실질가치(오늘 돈 기준)를 계산할 때 씁니다.</div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:10px" data-i18n="sec0Hint">연이율은 세전 명목 이율입니다. 복리는 매월 이자가 원금에 더해져 다시 이자가 붙고, 단리는 초기 자본에만 이자가 붙습니다(매월 납입금은 납입 시점부터 단리).</div>
+  </div>
+
+  <!-- ================= STEP 1 : SAVINGS PLAN ================= -->
+  <div class="section-label" data-i18n="sec1Label">STEP 1 · 저축 계획</div>
+  <div class="card">
+    <h2><span class="num">1</span><span data-i18n="sec1Title">초기 자본 · 월 저축액 · 목표 금액</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="initial" data-i18n="labInitial">초기 자본 (지금 있는 돈)</label>
+        <div class="inp"><input type="number" id="initial" inputmode="numeric" min="0" step="100000" value="5000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="initial" data-val="0">0</button>
+          <button type="button" class="chip" data-target="initial" data-val="1000000" data-i18n="chip100m">100만</button>
+          <button type="button" class="chip" data-target="initial" data-val="3000000" data-i18n="chip300m">300만</button>
+          <button type="button" class="chip" data-target="initial" data-val="5000000" data-i18n="chip500m">500만</button>
+          <button type="button" class="chip" data-target="initial" data-val="10000000" data-i18n="chip1000m">1,000만</button>
+          <button type="button" class="chip" data-target="initial" data-val="30000000" data-i18n="chip3000m">3,000만</button>
+        </div>
+        <div class="hint" data-i18n="hintInitial">이미 모아 둔 저축·예금 잔액. 0원이어도 괜찮아요.</div>
+      </div>
+      <div class="field">
+        <label for="monthly" data-i18n="labMonthly">월 저축액</label>
+        <div class="inp"><input type="number" id="monthly" inputmode="numeric" min="0" step="10000" value="500000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="monthly" data-val="200000" data-i18n="chip20m">20만</button>
+          <button type="button" class="chip" data-target="monthly" data-val="300000" data-i18n="chip30m">30만</button>
+          <button type="button" class="chip" data-target="monthly" data-val="500000" data-i18n="chip50m">50만</button>
+          <button type="button" class="chip" data-target="monthly" data-val="700000" data-i18n="chip70m">70만</button>
+          <button type="button" class="chip" data-target="monthly" data-val="1000000" data-i18n="chip100m">100만</button>
+          <button type="button" class="chip" data-target="monthly" data-val="1500000" data-i18n="chip150m">150만</button>
+        </div>
+        <div class="hint" data-i18n="hintMonthly">매월 말에 납입한다고 가정합니다.</div>
+      </div>
+      <div class="field full">
+        <label for="target" data-i18n="labTarget">목표 금액</label>
+        <div class="inp"><input type="number" id="target" inputmode="numeric" min="0" step="1000000" value="30000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="target" data-val="10000000" data-i18n="chip1000m">1,000만</button>
+          <button type="button" class="chip" data-target="target" data-val="20000000" data-i18n="chip2000m">2,000만</button>
+          <button type="button" class="chip" data-target="target" data-val="30000000" data-i18n="chip3000m">3,000만</button>
+          <button type="button" class="chip" data-target="target" data-val="50000000" data-i18n="chip5000m">5,000만</button>
+          <button type="button" class="chip" data-target="target" data-val="100000000" data-i18n="chip1eok">1억</button>
+        </div>
+        <div class="hint" data-i18n="hintTarget">모으고 싶은 금액.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= GOAL RESULT ================= -->
+  <div class="result" id="goalResult">
+    <div class="rlabel" data-i18n="goalLabel">목표 금액까지 걸리는 기간</div>
+    <div class="rbig" id="goalBig">—</div>
+    <div class="rsub" id="goalSub"></div>
+    <span class="rbadge" id="goalBadge"></span>
+  </div>
+  <div class="warn" id="goalWarn"></div>
+
+  <div class="metrics" id="goalMetrics">
+    <div class="metric first">
+      <div class="k" data-i18n="mNetK">세후 잔액</div>
+      <div class="v" id="mNet">—</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="mNetIntK">세후 이자 누적</div>
+      <div class="v" id="mNetInt">—</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="mGrossIntK">세전 이자 누적</div>
+      <div class="v" id="mGrossInt">—</div>
+    </div>
+    <div class="metric gold">
+      <div class="k" data-i18n="mRealK">실질가치 (오늘 돈)</div>
+      <div class="v" id="mReal">—</div>
+      <div class="d" id="mRealD"></div>
+    </div>
+  </div>
+
+  <div class="rows" id="goalRows">
+    <div class="row">
+      <div class="rk"><span data-i18n="rPrincipalK">납입 원금 합계</span><small data-i18n="rPrincipalS">초기 자본 + 월 저축 × 개월</small></div>
+      <div class="rv" id="rPrincipal">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rGrossIntK">세전 이자</span><small data-i18n="rGrossIntS">누적</small></div>
+      <div class="rv" id="rGrossInt">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rTaxK">이자소득세</span><small><span id="rTaxRateTxt">15.4%</span><span data-i18n="rTaxSuffix"> 적용</span></small></div>
+      <div class="rv r" id="rTax">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rNetIntK">세후 이자</span><small data-i18n="rNetIntS">세전 이자 − 세금</small></div>
+      <div class="rv g" id="rNetInt">—</div>
+    </div>
+    <div class="row total">
+      <div class="rk"><span data-i18n="rNetK">세후 잔액</span><small data-i18n="rNetS">원금 + 세후 이자</small></div>
+      <div class="rv" id="rNet">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rTargetK">목표 금액</span><small data-i18n="rTargetS">입력한 목표</small></div>
+      <div class="rv" id="rTarget">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rGapK">목표 대비 차이</span><small data-i18n="rGapS">세후 잔액 − 목표</small></div>
+      <div class="rv" id="rGap">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rRealK">실질가치 (오늘 돈 기준)</span><small data-i18n="rRealS">물가상승률 반영</small></div>
+      <div class="rv" id="rReal">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rRealGapK">실질가치 − 목표</span><small data-i18n="rRealGapS">오늘 돈 기준 부족·여유</small></div>
+      <div class="rv" id="rRealGap">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rRealMonthsK">실질 기준 달성 기간</span><small data-i18n="rRealMonthsS">물가를 반영해 목표에 닿는 기간</small></div>
+      <div class="rv" id="rRealMonths">—</div>
+    </div>
+  </div>
+
+  <p class="note" data-i18n="resultNote">세금은 누적 이자에 세율을 일괄 적용한 단순 추정입니다(만기·해지 시 원천징수 가정). 실제 금융소득종합과세·건강보험료 등은 반영하지 않았습니다.</p>
+
+  <!-- ================= YEAR-BY-YEAR CHART ================= -->
+  <div class="section-label" data-i18n="chartLabel">연도별 잔액 성장</div>
+  <div class="chart-box" id="chartBox">
+    <div class="chart-head">
+      <h2><span class="num">2</span><span data-i18n="chartTitle">연도별 차트</span></h2>
+      <div class="chart-scale" id="chartScale"></div>
+    </div>
+    <div class="legend">
+      <span><i class="prin"></i><span data-i18n="legPrin">납입 원금</span></span>
+      <span><i class="int"></i><span data-i18n="legInt">세후 이자</span></span>
+      <span><i class="dash"></i><span data-i18n="legTarget">목표 금액</span></span>
+    </div>
+    <div class="chart-area" id="chartArea">
+      <div class="chart-target" id="chartTarget"><span data-i18n="chartTargetTag">목표</span></div>
+      <div class="chart-cols" id="chartCols"></div>
+    </div>
+    <div class="chart-labels" id="chartLabels"></div>
+    <div class="tblwrap">
+      <table class="yeartbl" id="yearTable">
+        <thead>
+          <tr>
+            <th data-i18n="thYear">연도</th>
+            <th data-i18n="thPrin">납입 원금</th>
+            <th data-i18n="thInt">세후 이자</th>
+            <th data-i18n="thBal">세후 잔액</th>
+          </tr>
+        </thead>
+        <tbody id="yearRows"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:8px" data-i18n="chartNote">막대 전체 = 세후 잔액(원금 + 세후 이자), 점선 = 목표 금액.</p>
+  </div>
+
+  <!-- ================= STEP 2 : EMERGENCY FUND ================= -->
+  <div class="section-label" data-i18n="sec2Label">STEP 2 · 비상금 목표 (3~12개월)</div>
+  <div class="card">
+    <h2><span class="num">3</span><span data-i18n="sec2Title">월 고정지출 · 비상금 목표 개월 · 현재 비상금</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="expenses" data-i18n="labExpenses">월 고정지출 (생활비)</label>
+        <div class="inp"><input type="number" id="expenses" inputmode="numeric" min="0" step="100000" value="2000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="expenses" data-val="1000000" data-i18n="chip100m">100만</button>
+          <button type="button" class="chip" data-target="expenses" data-val="1500000" data-i18n="chip150m">150만</button>
+          <button type="button" class="chip" data-target="expenses" data-val="2000000" data-i18n="chip200m">200만</button>
+          <button type="button" class="chip" data-target="expenses" data-val="2500000" data-i18n="chip250m">250만</button>
+          <button type="button" class="chip" data-target="expenses" data-val="3000000" data-i18n="chip300m">300만</button>
+        </div>
+        <div class="hint" data-i18n="hintExpenses">집세·식비·공과금·보험·교통비 등 매달 꼭 나가는 돈.</div>
+      </div>
+      <div class="field">
+        <label for="efMonths" data-i18n="labEfMonths">비상금 목표 개월</label>
+        <select class="sel" id="efMonths">
+          <option value="3" data-i18n="efOpt3">3개월</option>
+          <option value="6" selected data-i18n="efOpt6">6개월</option>
+          <option value="9" data-i18n="efOpt9">9개월</option>
+          <option value="12" data-i18n="efOpt12">12개월</option>
+        </select>
+        <div class="hint" data-i18n="hintEfMonths">일반적으로 3~6개월, 소득이 불규칙하면 9~12개월을 권합니다.</div>
+      </div>
+      <div class="field full">
+        <label for="efCurrent" data-i18n="labEfCur">현재 비상금 잔액</label>
+        <div class="inp"><input type="number" id="efCurrent" inputmode="numeric" min="0" step="100000" value="2000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="efCurrent" data-val="0">0</button>
+          <button type="button" class="chip" data-target="efCurrent" data-val="1000000" data-i18n="chip100m">100만</button>
+          <button type="button" class="chip" data-target="efCurrent" data-val="2000000" data-i18n="chip200m">200만</button>
+          <button type="button" class="chip" data-target="efCurrent" data-val="3000000" data-i18n="chip300m">300만</button>
+          <button type="button" class="chip" data-target="efCurrent" data-val="5000000" data-i18n="chip500m">500만</button>
+          <button type="button" class="chip" data-target="efCurrent" data-val="10000000" data-i18n="chip1000m">1,000만</button>
+        </div>
+        <div class="hint" data-i18n="hintEfCur">비상금 통장에 지금 있는 돈.</div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:10px" data-i18n="hintEf">목표 비상금 = 월 고정지출 × 목표 개월. 부족분을 채우는 기간은 월 저축액 전액을 비상금에 넣는다고 가정합니다.</div>
+  </div>
+
+  <div class="result light" id="efResult">
+    <div class="rlabel" data-i18n="efLabel">비상금 목표 금액</div>
+    <div class="rbig" id="efTarget">—</div>
+    <div class="rsub" id="efSub"></div>
+    <span class="rbadge" id="efBadge"></span>
+  </div>
+  <div class="warn" id="efWarn"></div>
+
+  <div class="metrics" id="efMetrics">
+    <div class="metric">
+      <div class="k" data-i18n="efNowK">현재 비상금</div>
+      <div class="v" id="efNow">—</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="efMonthsNowK">현재 몇 개월치</div>
+      <div class="v" id="efMonthsNow">—</div>
+    </div>
+    <div class="metric gold">
+      <div class="k" data-i18n="efShortfallK">부족분</div>
+      <div class="v" id="efShortfall">—</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="efFillMonthsK">월 저축액으로 채우면</div>
+      <div class="v" id="efFillMonths">—</div>
+    </div>
+  </div>
+
+  <div class="rows" id="efRows">
+    <div class="row" id="efRow3">
+      <div class="rk"><span data-i18n="ef3K">3개월 목표</span></div>
+      <div class="rv" id="ef3">—</div>
+    </div>
+    <div class="row" id="efRow6">
+      <div class="rk"><span data-i18n="ef6K">6개월 목표</span></div>
+      <div class="rv" id="ef6">—</div>
+    </div>
+    <div class="row" id="efRow9">
+      <div class="rk"><span data-i18n="ef9K">9개월 목표</span></div>
+      <div class="rv" id="ef9">—</div>
+    </div>
+    <div class="row" id="efRow12">
+      <div class="rk"><span data-i18n="ef12K">12개월 목표</span></div>
+      <div class="rv" id="ef12">—</div>
+    </div>
+  </div>
+
+  <!-- ================= REFERENCE ================= -->
+  <details class="ref">
+    <summary data-i18n="refSummary">계산 공식과 가정 보기</summary>
+    <div data-i18n-html="refBody">
+<p><b>목표 시점 세후 잔액</b>은 매월 말 납입 가정으로 계산합니다.</p>
+<div class="formula">복리(월 복리): FV(n) = P₀ × (1 + i)ⁿ + M × ((1 + i)ⁿ − 1) ÷ i
+단리: FV(n) = P₀ + M × n + P₀ × i × n + M × i × n × (n − 1) ÷ 2
+i = 연이율 ÷ 12 (월 이율), n = 개월 수, P₀ = 초기 자본, M = 월 저축액</div>
+<p>이자 = FV(n) − P₀ − M × n. 이자소득세 = 누적 이자 × 세율(기본 15.4% = 소득세 14% + 지방소득세 1.4%). 세후 잔액 = FV(n) − 세금.</p>
+<p><b>목표 달성 기간</b>은 세후 잔액이 목표 금액 이상이 되는 가장 빠른 개월 n입니다. 100년(1,200개월) 안에 닿지 않으면 '100년+'로 표시합니다.</p>
+<div class="formula">실질가치 = 세후 잔액 ÷ (1 + f)^(n/12), f = 인플레이션율
+실질 기준 달성 기간 = 세후 잔액 ≥ 목표 × (1 + f)^(n/12) 이 되는 가장 빠른 n</div>
+<p><b>비상금</b> 목표 = 월 고정지출 × 목표 개월(3·6·9·12). 부족분 = max(0, 목표 − 현재 비상금). 월 저축액이 0보다 크면 부족분을 월 저축액 전액으로 채우는 기간(올림)을 표시합니다.</p>
+<ul>
+<li>이자소득세는 평가 시점의 누적 이자에 일괄 적용한 단순 추정입니다. 실제로는 만기·해지 시 원천징수되며 금융소득종합과세(연 2,000만 원 초과)·건강보험료 등은 반영하지 않았습니다.</li>
+<li>예금자보호 한도, 특판 금리·세금 우대 조건 등은 반영하지 않았습니다. 실제 상품 약관과 국세청·금융회사 안내를 확인하세요.</li>
+<li>참고용 추정이며 투자·세무·법률 조언이 아닙니다.</li>
+</ul>
+    </div>
+  </details>
+
+  <p class="note" data-i18n="notePrivacy">입력한 금액은 어디에도 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta-title">
+    <div class="kicker">MORE FROM PIXELNOTESTUDIO</div>
+    <h2 data-i18n="ctaH2">저축 목표를 세웠으면, 비상금·순자산·고정비까지 엑셀 한 장에 정리하세요</h2>
+    <p data-i18n="ctaP">목표 12개월 적립·비상금 3~12개월 계산·순자산·포트폴리오·고정비 절감까지 자동계산하는 9시트 트래커 + 10쪽 가이드.</p>
+  </div>
+  <div class="offer">
+    <div class="offer-card gold">
+      <span class="tag" data-i18n="offer17Tag">17호 · $1.99 · 영문판 (9시트 Excel + 가이드 PDF 10쪽)</span>
+      <h3 data-i18n="offer17H3">2027 Savings, Emergency Fund &amp; Net Worth Tracker</h3>
+      <p data-i18n="offer17P">저축 목표 12개·비상금 계산기·순자산 20/10·포트폴리오 리밸런싱·고정비 절감 시뮬레이터·40개 체크리스트까지 9시트 자동계산.</p>
+      <div class="golinks">
+        <a class="go gold" href="https://pixelnotestudio.gumroad.com/l/2027wealth" target="_blank" rel="noopener">Gumroad — $1.99 →</a>
+        <a class="go alt gold" href="https://payhip.com/b/F8pGP" target="_blank" rel="noopener">Payhip — $1.99 →</a>
+        <a class="go alt gold" href="https://ko-fi.com/s/9aee947701" target="_blank" rel="noopener">Ko-fi — $1.99 →</a>
+      </div>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag" data-i18n="offer18Tag">크몽 18호 · 12,000원 (승인 심사 중)</span>
+      <h3 data-i18n="offer18H3">2027 저축·비상금·자산배분 올인원 트래커 (국문판)</h3>
+      <p data-i18n="offer18P">같은 9시트 워크북의 한국어·원화 버전. 국문 가이드 PDF 10쪽과 세트로 제공합니다.</p>
+      <a class="go gold" href="https://kmong.com/gig/967769" target="_blank" rel="noopener" data-i18n="offer18Btn">크몽 18호 보기 →</a>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag" data-i18n="offer9Tag">크몽 9호 · 30,000원~</span>
+      <h3 data-i18n="offer9H3">맞춤형 엑셀 자동화·노션 업무시스템 1:1 제작</h3>
+      <p data-i18n="offer9P">저축·비상금·가계부 등 원하는 양식을 1:1로 제작해 드립니다.</p>
+      <a class="go gold" href="https://kmong.com/gig/943437" target="_blank" rel="noopener" data-i18n="offer9Btn">크몽 9호 보기 →</a>
+    </div>
+    <div class="offer-card">
+      <span class="tag" data-i18n="offerStoreTag">스마트스토어 · 국문판 엑셀 템플릿</span>
+      <h3 data-i18n="offerStoreH3">네이버 스마트스토어 — PixelNoteStudio 국문 템플릿</h3>
+      <p data-i18n="offerStoreP">저축·비상금 트래커를 포함한 국문 엑셀 템플릿을 스마트스토어에서도 만나볼 수 있습니다.</p>
+      <a class="go" href="https://smartstore.naver.com/pixelnotestudio" target="_blank" rel="noopener" data-i18n="offerStoreBtn">스마트스토어 보기 →</a>
+    </div>
+    <div class="offer-card">
+      <span class="tag" data-i18n="offerFreeTag">무료 계산기 모음</span>
+      <h3 data-i18n="offerFreeH3">셀러 마진·배달 수수료·연봉 실수령·연말정산 등 무료 웹 계산기 모음</h3>
+      <p data-i18n="offerFreeP">회원가입·서버 없이 브라우저에서만 계산하는 단일 HTML 무료 툴 모음입니다.</p>
+      <a class="go" href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener" data-i18n="offerFreeBtn">무료 계산기 랜딩 보기 →</a>
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n-html="footer1"><b>PixelNoteStudio</b> · 2027 저축·복리·목돈마련·비상금 목표 계산기 (무료)<br>
+    무료 계산기 모음: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a></span><br>
+    <span data-i18n="footerDisclaimer">참고용 추정입니다 — 투자·세무·법률 조언이 아닙니다.</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var raw = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  var rd = function(x){ return Math.floor(x + 0.5); };
+
+  // ---------- i18n ----------
+  var lang = 'ko';
+  var KR = {};   // captured from the DOM on load
+  var EN = {
+    h1: '2027 Savings &amp; Compound<br>Goal Calculator',
+    heroP: "Enter your starting capital, monthly savings and annual rate (simple or compound) to see how long it takes to reach your target, pre-tax and after-tax interest, inflation-adjusted real value, your emergency-fund gap for 3–12 months of expenses, and a year-by-year balance chart.",
+    b1: 'Free · No sign-up',
+    b2: "Runs only in your browser",
+    b3: 'Mobile friendly',
+    b4: 'KR / EN',
+
+    sec0Label: 'STEP 0 · INTEREST SETTINGS',
+    sec0Title: 'Interest, tax rate and inflation',
+    sec0Hint: "The annual rate is a pre-tax nominal rate. Compound interest adds each month's interest back to the balance; simple interest pays on the starting capital only (monthly deposits earn simple interest from the month they are added).",
+    labRate: 'Annual interest rate (pre-tax)',
+    hintRate: 'Nominal annual rate before tax; pick compound or simple next to it.',
+    labMode: 'Interest type',
+    optCompound: 'Compound (monthly compounding)',
+    optSimple: 'Simple (on principal only)',
+    hintMode: 'Simple pays interest on the starting capital only.',
+    labTax: 'Interest income tax rate',
+    hintTax: 'Standard Korean withholding is 14% income tax + 1.4% local surtax = 15.4%. ISA separate taxation is 9.9%.',
+    chipTax154: '15.4% standard',
+    chipTax99: '9.9% ISA',
+    chipTax0: '0% tax-free',
+    labInfl: 'Annual inflation',
+    hintInfl: "Used to convert future balances into today's money.",
+
+    sec1Label: 'STEP 1 · SAVINGS PLAN',
+    sec1Title: 'Starting capital, monthly savings and target',
+    labInitial: 'Starting capital (already saved)',
+    hintInitial: 'What you already have saved. Zero is fine.',
+    labMonthly: 'Monthly savings',
+    hintMonthly: 'Assumes deposits go in at the end of each month.',
+    labTarget: 'Target amount',
+    hintTarget: 'The amount you want to reach.',
+
+    chip100m: '1M', chip150m: '1.5M', chip200m: '2M', chip250m: '2.5M', chip300m: '3M',
+    chip500m: '5M', chip1000m: '10M', chip3000m: '30M', chip2000m: '20M', chip5000m: '50M',
+    chip1eok: '100M', chip20m: '200K', chip30m: '300K', chip50m: '500K', chip70m: '700K',
+
+    goalLabel: 'TIME TO REACH YOUR TARGET',
+    mNetK: 'After-tax balance',
+    mNetIntK: 'After-tax interest',
+    mGrossIntK: 'Pre-tax interest',
+    mRealK: "Real value (today's ₩)",
+
+    rPrincipalK: 'Total contributed',
+    rPrincipalS: 'starting capital + monthly savings × months',
+    rGrossIntK: 'Pre-tax interest',
+    rGrossIntS: 'cumulative',
+    rTaxK: 'Interest income tax',
+    rTaxSuffix: ' applied',
+    rNetIntK: 'After-tax interest',
+    rNetIntS: 'pre-tax interest − tax',
+    rNetK: 'After-tax balance',
+    rNetS: 'principal + after-tax interest',
+    rTargetK: 'Target',
+    rTargetS: 'your goal',
+    rGapK: 'vs target',
+    rGapS: 'after-tax balance − target',
+    rRealK: "Real value (today's money)",
+    rRealS: 'inflation-adjusted',
+    rRealGapK: 'Real value − target',
+    rRealGapS: "shortfall / surplus in today's money",
+    rRealMonthsK: 'Real-terms target date',
+    rRealMonthsS: 'months to hit the target after inflation',
+
+    resultNote: 'Tax is a simple estimate applied to cumulative interest (as if withheld at maturity). Aggregate financial-income tax and health-insurance effects are not included.',
+
+    chartLabel: 'YEAR-BY-YEAR BALANCE',
+    chartTitle: 'Year-by-year chart',
+    legPrin: 'Principal',
+    legInt: 'After-tax interest',
+    legTarget: 'Target',
+    chartTargetTag: 'Target',
+    thYear: 'Year',
+    thPrin: 'Principal',
+    thInt: 'After-tax int.',
+    thBal: 'After-tax balance',
+    chartNote: 'Full bar = after-tax balance (principal + after-tax interest); dashed line = target.',
+
+    sec2Label: 'STEP 2 · EMERGENCY FUND (3–12 MONTHS)',
+    sec2Title: 'Monthly expenses, months of cover and current savings',
+    labExpenses: 'Monthly fixed expenses',
+    hintExpenses: 'Rent, food, utilities, insurance, transport — what you must pay every month.',
+    labEfMonths: 'Months of cover',
+    efOpt3: '3 months', efOpt6: '6 months', efOpt9: '9 months', efOpt12: '12 months',
+    hintEfMonths: 'Usually 3–6 months; 9–12 months if your income is irregular.',
+    labEfCur: 'Current emergency fund',
+    hintEfCur: 'What is in your emergency fund today.',
+    hintEf: 'Target = monthly expenses × months of cover. Time to fill assumes your whole monthly savings goes to the emergency fund.',
+    efLabel: 'EMERGENCY FUND TARGET',
+    efNowK: 'Current fund',
+    efMonthsNowK: 'Months covered today',
+    efShortfallK: 'Shortfall',
+    efFillMonthsK: 'Time to fill at your monthly savings',
+    ef3K: '3-month target', ef6K: '6-month target', ef9K: '9-month target', ef12K: '12-month target',
+
+    refSummary: 'See the formulas and assumptions',
+    refBody: `<p>The after-tax balance is computed assuming deposits at the end of each month.</p>
+<div class="formula">Compound (monthly): FV(n) = P₀ × (1 + i)ⁿ + M × ((1 + i)ⁿ − 1) ÷ i
+Simple: FV(n) = P₀ + M × n + P₀ × i × n + M × i × n × (n − 1) ÷ 2
+i = annual rate ÷ 12, n = months, P₀ = starting capital, M = monthly savings</div>
+<p>Interest = FV(n) − P₀ − M × n. Interest income tax = accrued interest × tax rate (default 15.4% = 14% income tax + 1.4% local surtax). After-tax balance = FV(n) − tax.</p>
+<p><b>Time to target</b> is the first month n where the after-tax balance reaches the target. If it is not reached within 100 years (1,200 months), it shows "100+ years".</p>
+<div class="formula">Real value = after-tax balance ÷ (1 + f)^(n/12), f = inflation rate
+Real-terms target date = first n where after-tax balance ≥ target × (1 + f)^(n/12)</div>
+<p><b>Emergency fund</b> target = monthly fixed expenses × months of cover (3·6·9·12). Shortfall = max(0, target − current fund). If monthly savings is positive, it shows how many months (rounded up) it takes to fill the shortfall with the full monthly amount.</p>
+<ul>
+<li>Tax is a simple estimate applied to cumulative interest at the evaluation month. In practice it is withheld at maturity or withdrawal, and aggregate financial income tax (over ₩20M a year) and health-insurance effects are not included.</li>
+<li>Deposit-insurance limits, promotional rates and tax-preference conditions are not included. Check the product terms and official guidance.</li>
+<li>For reference only — not investment, tax or legal advice.</li>
+</ul>`,
+
+    notePrivacy: "Nothing you type leaves this browser — every calculation runs locally.",
+
+    ctaH2: 'Set your savings goal, then organize the emergency fund, net worth and fixed costs in one workbook',
+    ctaP: 'A 9-sheet tracker + 10-page guide: 12 savings goals, emergency fund calculator, net worth, portfolio drift and fixed-cost cut simulator.',
+    offer17Tag: '#17 · $1.99 · English (9-sheet Excel + 10-page PDF guide)',
+    offer17H3: '2027 Savings, Emergency Fund &amp; Net Worth Tracker',
+    offer17P: '9 auto-calculating sheets: 12 savings goals, emergency fund calculator, 20 assets &amp; 10 debts, portfolio rebalancing, fixed-cost cut simulator and a 40-point checklist.',
+    offer18Tag: 'Kmong #18 · ₩12,000 (pending review)',
+    offer18H3: '2027 Savings, Emergency Fund & Allocation Tracker (Korean)',
+    offer18P: 'Korean won version of the same 9-sheet workbook, bundled with a 10-page Korean PDF guide.',
+    offer18Btn: 'View Kmong #18 →',
+    offer9Tag: 'Kmong #9 · from ₩30,000',
+    offer9H3: 'Custom Excel automation & Notion workspace — 1:1 build',
+    offer9P: 'A savings, budget or home-finance template built to your spec, one on one.',
+    offer9Btn: 'View Kmong #9 →',
+    offerStoreTag: 'Naver Smart Store · Korean Excel templates',
+    offerStoreH3: 'Naver Smart Store — PixelNoteStudio Korean templates',
+    offerStoreP: 'Korean Excel templates, including the savings and emergency fund tracker, are also on Naver Smart Store.',
+    offerStoreBtn: 'View Smart Store →',
+    offerFreeTag: 'Free calculators',
+    offerFreeH3: 'Free web calculators for seller fees, delivery, salary, year-end tax and more',
+    offerFreeP: 'Single-file HTML tools that run only in your browser — no sign-up, no server.',
+    offerFreeBtn: 'Open the calculator hub →',
+    footer1: `<b>PixelNoteStudio</b> · 2027 Savings &amp; Compound Goal Calculator (free)<br>
+    Free calculator hub: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a>`,
+    footerDisclaimer: 'For reference only — not investment, tax or legal advice.'
+  };
+  var TITLES = {
+    ko: '2027 저축·복리·목돈마련·비상금 목표 계산기 — 목표 금액까지 얼마나? | PixelNoteStudio',
+    en: '2027 Savings & Compound Goal Calculator — Time to your savings goal | PixelNoteStudio'
+  };
+  var DESCS = {
+    ko: '월 저축액·초기 자본·연이율(단리/복리)·목표 금액·월 고정지출을 넣으면 목표 달성 기간, 세전·세후 이자, 인플레이션 반영 실질가치, 비상금 3~12개월 부족분, 연도별 차트를 바로 계산하는 무료 웹 계산기.',
+    en: 'Enter starting capital, monthly savings, an annual rate (simple or compound) and a target to get the months to goal, pre-tax and after-tax interest, inflation-adjusted value, an emergency-fund gap and a year-by-year chart. Free, no sign-up.'
+  };
+  var i18nMissing = [];
+
+  function captureKr(){
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (!(k in KR)) KR[k] = nodes[i].textContent;
+    }
+    var hnodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < hnodes.length; j++) {
+      var hk = hnodes[j].getAttribute('data-i18n-html');
+      if (!(hk in KR)) KR[hk] = hnodes[j].innerHTML;
+    }
+  }
+
+  function applyDict(map, missing){
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (k in map) nodes[i].textContent = map[k];
+      else if (missing) missing.push(k);
+    }
+    var hnodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < hnodes.length; j++) {
+      var hk = hnodes[j].getAttribute('data-i18n-html');
+      if (hk in map) hnodes[j].innerHTML = map[hk];
+      else if (missing) missing.push(hk);
+    }
+  }
+
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = (l === 'en') ? 'en' : 'ko';
+    document.documentElement.setAttribute('data-lang', l);
+    document.title = TITLES[l];
+    $('metaDesc').setAttribute('content', DESCS[l]);
+    $('btnLangKr').setAttribute('aria-pressed', l === 'ko' ? 'true' : 'false');
+    $('btnLangEn').setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+    if (l === 'en') { i18nMissing = []; applyDict(EN, i18nMissing); }
+    else { i18nMissing = []; applyDict(KR, null); }
+    window.__i18nMissing = i18nMissing;
+    renderAll();
+  }
+
+  // ---------- formatting ----------
+  function L(kr, en){ return lang === 'en' ? en : kr; }
+  function fmtI(n){
+    if (lang === 'en') return '₩' + n.toLocaleString('en-US');
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function fmt(n){ return fmtI(rd(n)); }
+  function fmtS(n){ var r = rd(n); return (r < 0 ? '−' : '') + fmtI(Math.abs(r)); }
+  function pct(r){ return (Math.round(r * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+  function monthsBig(n){ return lang === 'en' ? (n + (n === 1 ? ' month' : ' months')) : (n + '개월'); }
+  function durStr(n){
+    if (n < 12) return monthsBig(n);
+    var y = Math.floor(n / 12), m = n % 12;
+    if (lang === 'en') return y + ' yr' + (m ? ' ' + m + ' mo' : '');
+    return y + '년' + (m ? ' ' + m + '개월' : '');
+  }
+  function gapText(g){
+    if (g >= 0) return L('+' + fmtI(g) + ' 초과', '+' + fmtI(g) + ' over');
+    return L(fmtI(-g) + ' 부족', fmtI(-g) + ' short');
+  }
+  function setWarn(id, text){
+    var el = $(id);
+    if (text) { el.textContent = text; el.className = 'warn show'; }
+    else { el.textContent = ''; el.className = 'warn'; }
+  }
+
+  // ---------- inputs ----------
+  function readInputs(){
+    var rateRaw = raw('rate'), taxRaw = raw('taxRate'), inflRaw = raw('inflation');
+    var initRaw = raw('initial'), monRaw = raw('monthly'), tgtRaw = raw('target');
+    var expRaw = raw('expenses'), curRaw = raw('efCurrent');
+    var efm = parseInt($('efMonths').value, 10);
+    if (!(efm === 3 || efm === 6 || efm === 9 || efm === 12)) efm = 6;
+    return {
+      rate: Math.min(30, Math.max(0, rateRaw)),
+      compound: $('mode').value !== 'simple',
+      taxRate: Math.min(50, Math.max(0, taxRaw)),
+      inflation: Math.min(20, Math.max(0, inflRaw)),
+      initial: Math.max(0, initRaw),
+      monthly: Math.max(0, monRaw),
+      target: Math.max(0, tgtRaw),
+      expenses: Math.max(0, expRaw),
+      efMonths: efm,
+      efCurrent: Math.max(0, curRaw),
+      neg: initRaw < 0 || monRaw < 0 || tgtRaw < 0 || expRaw < 0 || curRaw < 0,
+      oor: rateRaw < 0 || rateRaw > 30 || taxRaw < 0 || taxRaw > 50 || inflRaw < 0 || inflRaw > 20
+    };
+  }
+
+  // ---------- math ----------
+  function bal(n, s){
+    var i = s.rate / 100 / 12;
+    var P = s.initial, M = s.monthly;
+    var gross;
+    if (s.compound) {
+      if (i === 0) { gross = P + M * n; }
+      else { var f = Math.pow(1 + i, n); gross = P * f + M * (f - 1) / i; }
+    } else {
+      gross = P + M * n + P * i * n + M * i * n * (n - 1) / 2;
+    }
+    var principal = P + M * n;
+    var interest = gross - principal;
+    var tax = interest * s.taxRate / 100;
+    var net = gross - tax;
+    return { gross: gross, principal: principal, interest: interest, tax: tax, net: net };
+  }
+
+  function findGoal(s, real){
+    if (s.target <= 0) return null;
+    if (s.initial >= s.target) return 0;
+    for (var n = 1; n <= 1200; n++) {
+      var b = bal(n, s);
+      var need = real ? s.target * Math.pow(1 + s.inflation / 100, n / 12) : s.target;
+      if (b.net >= need) return n;
+    }
+    return null;
+  }
+
+  function disp(n, s){
+    var b = bal(n, s);
+    var principalI = rd(b.principal);
+    var grossI = rd(b.gross);
+    var intI = grossI - principalI;
+    var taxI = rd(b.tax);
+    var netIntI = intI - taxI;
+    var netI = principalI + netIntI;
+    var realRaw = b.net / Math.pow(1 + s.inflation / 100, n / 12);
+    var realI = rd(realRaw);
+    return { principal: principalI, gross: grossI, interest: intI, tax: taxI, netInt: netIntI, net: netI, real: realI };
+  }
+
+  // ---------- render goal ----------
+  function renderGoal(s){
+    var goalM = findGoal(s, false);
+    var realM = findGoal(s, true);
+    var state, nDisp;
+    if (s.target <= 0) { state = 'invalid'; nDisp = 0; }
+    else if (s.initial >= s.target) { state = 'already'; nDisp = 0; }
+    else if (goalM === null) { state = 'unreachable'; nDisp = 1200; }
+    else { state = 'reached'; nDisp = goalM; }
+
+    var d = disp(nDisp, s);
+    var targetI = rd(s.target);
+
+    // big / badge / sub
+    var big, badge, sub;
+    var bigEl = $('goalBig');
+    if (state === 'invalid') {
+      big = '—';
+      badge = L('목표 금액을 입력하세요', 'Enter a target');
+      sub = L('목표 금액을 입력하면 달성 기간을 계산해요.', 'Enter a target amount to see how long it takes.');
+      bigEl.className = 'rbig';
+    } else if (state === 'already') {
+      big = L('이미 달성', 'Already reached');
+      badge = L('목표 달성', 'Target reached');
+      sub = L('현재 자본 ' + fmtI(d.net) + ' ≥ 목표 ' + fmtI(targetI), 'Current capital ' + fmtI(d.net) + ' ≥ target ' + fmtI(targetI));
+      bigEl.className = 'rbig pos';
+    } else if (state === 'unreachable') {
+      big = L('100년+', '100+ yr');
+      badge = L('100년 안에 미달성', 'Not within 100 years');
+      sub = L('100년(1,200개월) 안에 목표 ' + fmtI(targetI) + '에 닿지 않아요 — 아래는 100년 시점 수치',
+               'The target ' + fmtI(targetI) + ' is not reached within 100 years (1,200 months) — figures below are at 100 years');
+      bigEl.className = 'rbig neg';
+    } else {
+      big = monthsBig(goalM);
+      badge = (s.compound ? L('월 복리', 'Monthly compound') : L('단리', 'Simple')) + ' · ' + L('연 ', '') + pct(s.rate);
+      sub = durStr(goalM) + ' · ' + L('세후 잔액 ', 'after-tax balance ') + fmtI(d.net) + ' (' + L('목표 ', 'target ') + fmtI(targetI) + ')';
+      bigEl.className = 'rbig pos';
+    }
+    bigEl.textContent = big;
+    $('goalBadge').textContent = badge;
+    $('goalSub').textContent = sub;
+
+    // warning
+    var msgs = [];
+    if (s.neg) msgs.push(L('음수 금액은 0으로 계산했어요.', 'Negative amounts are treated as 0.'));
+    if (s.oor) msgs.push(L('범위를 벗어난 값은 한도로 조정했어요 (연이율 0~30%, 세율 0~50%, 물가 0~20%).', 'Out-of-range values were clamped (rate 0–30%, tax 0–50%, inflation 0–20%).'));
+    if (state === 'unreachable') {
+      if (s.monthly === 0 && s.rate === 0) msgs.push(L('월 저축액과 이율이 모두 0이면 잔액이 늘지 않아요.', 'With zero monthly savings and a zero rate, the balance never grows.'));
+      else msgs.push(L('100년 안에 목표에 닿지 않아요. 월 저축액이나 이율을 올려 보세요.', 'The target is not reached within 100 years. Try a higher monthly savings amount or rate.'));
+    }
+    setWarn('goalWarn', msgs.join(' '));
+
+    // metrics
+    $('mNet').textContent = fmtI(d.net);
+    $('mNetInt').textContent = fmtI(d.netInt);
+    $('mGrossInt').textContent = fmtI(d.interest);
+    $('mReal').textContent = fmtI(d.real);
+    $('mRealD').textContent = L('물가상승률 ' + pct(s.inflation) + ' 반영', 'at ' + pct(s.inflation) + ' inflation');
+
+    // rows
+    $('rPrincipal').textContent = fmtI(d.principal);
+    $('rGrossInt').textContent = fmtI(d.interest);
+    $('rTax').textContent = fmtI(d.tax);
+    $('rTaxRateTxt').textContent = pct(s.taxRate);
+    $('rNetInt').textContent = fmtI(d.netInt);
+    $('rNet').textContent = fmtI(d.net);
+    $('rTarget').textContent = fmtI(targetI);
+    if (state === 'invalid') {
+      $('rGap').textContent = '—';
+      $('rGap').className = 'rv';
+      $('rRealGap').textContent = '—';
+      $('rRealGap').className = 'rv';
+    } else {
+      var gapI = d.net - targetI;
+      $('rGap').textContent = gapText(gapI);
+      $('rGap').className = 'rv ' + (gapI >= 0 ? 'g' : 'r');
+      var realGapI = d.real - targetI;
+      $('rRealGap').textContent = gapText(realGapI);
+      $('rRealGap').className = 'rv ' + (realGapI >= 0 ? 'g' : 'r');
+    }
+    $('rReal').textContent = fmtI(d.real);
+    if (state === 'invalid') {
+      $('rRealMonths').textContent = '—';
+    } else if (realM === null) {
+      $('rRealMonths').textContent = L('100년+', '100+ yr');
+    } else {
+      $('rRealMonths').textContent = durStr(realM);
+    }
+
+    renderChart(s, state, goalM);
+    return { state: state, goalM: goalM, realM: realM, d: d };
+  }
+
+  // ---------- render chart ----------
+  function renderChart(s, state, goalM){
+    var years;
+    if (state === 'reached') years = Math.min(30, Math.max(1, Math.ceil(goalM / 12)));
+    else if (state === 'already') years = 1;
+    else years = 10;
+
+    var rows = [];
+    var maxNet = 0;
+    for (var y = 1; y <= years; y++) {
+      var dd = disp(12 * y, s);
+      rows.push({ y: y, d: dd });
+      if (dd.net > maxNet) maxNet = dd.net;
+    }
+    var targetI = rd(s.target);
+    var scale = Math.max(targetI, maxNet, 1);
+
+    var cols = '', labels = '', trs = '';
+    var step = years <= 12 ? 1 : Math.ceil(years / 8);
+    for (var k = 0; k < rows.length; k++) {
+      var r = rows[k], netI = r.d.net, prinI = r.d.principal, intI = r.d.netInt;
+      var totalPct = netI / scale * 100;
+      var prinPct = netI > 0 ? prinI / netI * 100 : 0;
+      var intPct = netI > 0 ? Math.max(0, intI) / netI * 100 : 0;
+      if (totalPct < 0) totalPct = 0;
+      cols += '<div class="chart-col" data-year="' + r.y + '" data-net="' + netI + '" data-prin="' + prinI + '" data-int="' + intI + '">' +
+        '<div class="chart-stack" style="height:' + totalPct.toFixed(2) + '%">' +
+        '<div class="seg seg-int" style="height:' + intPct.toFixed(2) + '%"></div>' +
+        '<div class="seg seg-prin" style="height:' + prinPct.toFixed(2) + '%"></div>' +
+        '</div></div>';
+      var show = (r.y === 1 || r.y === years || (r.y % step === 0));
+      labels += '<div class="chart-label" data-year="' + r.y + '">' + (show ? (lang === 'en' ? r.y + 'y' : r.y + '년') : '') + '</div>';
+      trs += '<tr data-year="' + r.y + '"><td>' + (lang === 'en' ? r.y + 'y' : r.y + '년') + '</td><td>' + fmtI(prinI) + '</td><td>' + fmtI(intI) + '</td><td>' + fmtI(netI) + '</td></tr>';
+    }
+    $('chartCols').innerHTML = cols;
+    $('chartLabels').innerHTML = labels;
+    $('yearRows').innerHTML = trs;
+
+    var t = $('chartTarget');
+    if (targetI > 0) {
+      t.style.display = 'block';
+      t.style.bottom = (targetI / scale * 100).toFixed(2) + '%';
+    } else {
+      t.style.display = 'none';
+      t.style.bottom = '0%';
+    }
+    $('chartScale').textContent = L('세로축 최대 ' + fmtI(scale), 'Axis max ' + fmtI(scale));
+    $('chartBox').setAttribute('data-years', String(years));
+  }
+
+  // ---------- render emergency fund ----------
+  function renderEf(s){
+    var E = s.expenses, m = s.efMonths, cur = s.efCurrent;
+    var targetRaw = E * m;
+    var targetI = rd(targetRaw);
+    var shortRaw = Math.max(0, targetRaw - cur);
+    var shortI = rd(shortRaw);
+    var hasExp = E > 0;
+    var covered = hasExp && shortRaw <= 0;
+
+    $('efTarget').textContent = hasExp ? fmtI(targetI) : '—';
+    $('efNow').textContent = fmtI(rd(cur));
+    if (hasExp) {
+      var mNow = cur / E;
+      $('efMonthsNow').textContent = L((Math.round(mNow * 10) / 10).toFixed(1) + '개월치', (Math.round(mNow * 10) / 10).toFixed(1) + ' months');
+    } else {
+      $('efMonthsNow').textContent = '—';
+    }
+    $('efShortfall').textContent = hasExp ? fmtI(shortI) : '—';
+
+    var fillTxt;
+    if (!hasExp) fillTxt = '—';
+    else if (shortRaw <= 0) fillTxt = L('이미 충분', 'Covered');
+    else if (s.monthly <= 0) fillTxt = L('월 저축 필요', 'Add monthly savings');
+    else {
+      var fm = Math.ceil(shortRaw / s.monthly - 1e-9);
+      fillTxt = monthsBig(fm);
+    }
+    $('efFillMonths').textContent = fillTxt;
+
+    var badge = $('efBadge');
+    if (!hasExp) {
+      badge.textContent = L('지출 입력 필요', 'Enter expenses');
+      badge.className = 'rbadge';
+      $('efSub').textContent = L('월 고정지출을 입력하면 3~12개월 목표 비상금을 계산해요.', 'Enter your monthly fixed expenses to size a 3–12 month emergency fund.');
+    } else if (covered) {
+      badge.textContent = L('충분', 'Covered');
+      badge.className = 'rbadge';
+      $('efSub').textContent = L('현재 비상금 ' + fmtI(rd(cur)) + '으로 목표 ' + m + '개월치를 확보했어요.', 'Your ' + fmtI(rd(cur)) + ' already covers ' + m + ' months of expenses.');
+    } else {
+      badge.textContent = L('부족', 'Short');
+      badge.className = 'rbadge short';
+      var sub = L('목표 ' + fmtI(targetI) + '까지 ' + fmtI(shortI) + ' 부족', fmtI(shortI) + ' short of the ' + fmtI(targetI) + ' target');
+      if (s.monthly > 0) {
+        var fm2 = Math.ceil(shortRaw / s.monthly - 1e-9);
+        sub += L(' · 월 ' + fmtI(rd(s.monthly)) + '씩 모으면 ' + monthsBig(fm2), ' · ' + monthsBig(fm2) + ' at ' + fmtI(rd(s.monthly)) + ' a month');
+      } else {
+        sub += L(' · 월 저축액을 넣으면 채우는 기간을 계산해요', ' · add a monthly savings amount to see how long it takes');
+      }
+      $('efSub').textContent = sub;
+    }
+
+    $('ef3').textContent = hasExp ? fmtI(rd(E * 3)) : '—';
+    $('ef6').textContent = hasExp ? fmtI(rd(E * 6)) : '—';
+    $('ef9').textContent = hasExp ? fmtI(rd(E * 9)) : '—';
+    $('ef12').textContent = hasExp ? fmtI(rd(E * 12)) : '—';
+    var selMap = { 3: 'efRow3', 6: 'efRow6', 9: 'efRow9', 12: 'efRow12' };
+    ['efRow3', 'efRow6', 'efRow9', 'efRow12'].forEach(function(id){
+      $(id).className = 'row' + (selMap[m] === id ? ' sel' : '');
+    });
+
+    var msgs = [];
+    if (!hasExp) msgs.push(L('월 고정지출을 입력하면 목표 비상금을 계산해요.', 'Enter monthly fixed expenses to size the emergency fund.'));
+    if (s.neg) msgs.push(L('음수 금액은 0으로 계산했어요.', 'Negative amounts are treated as 0.'));
+    setWarn('efWarn', msgs.join(' '));
+  }
+
+  function renderAll(){
+    var s = readInputs();
+    renderGoal(s);
+    renderEf(s);
+  }
+
+  // ---------- events ----------
+  $('btnLangKr').addEventListener('click', function(){ applyLang('ko'); });
+  $('btnLangEn').addEventListener('click', function(){ applyLang('en'); });
+
+  var chipNodes = document.querySelectorAll('.chip');
+  for (var c = 0; c < chipNodes.length; c++) {
+    chipNodes[c].addEventListener('click', function(){
+      var t = $(this.getAttribute('data-target'));
+      if (!t) return;
+      t.value = this.getAttribute('data-val');
+      renderAll();
+    });
+  }
+  var numNodes = document.querySelectorAll('input[type=number]');
+  for (var q = 0; q < numNodes.length; q++) {
+    numNodes[q].addEventListener('input', renderAll);
+    numNodes[q].addEventListener('change', renderAll);
+  }
+  $('mode').addEventListener('change', renderAll);
+  $('efMonths').addEventListener('change', renderAll);
+
+  captureKr();
+  applyLang('ko');
+  window.__savings = { readInputs: readInputs, bal: bal, findGoal: findGoal, disp: disp, renderAll: renderAll };
+})();
+</script>
+</body>
+</html>
