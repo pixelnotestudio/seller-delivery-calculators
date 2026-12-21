@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 전월세·주담대 갈아타기·월세 세액공제 계산기 — 전세 vs 월세 vs 매매 | PixelNoteStudio</title>
+<meta name="description" content="전세·월세·매매 월 실질 주거비 비교, 주담대 대환(갈아타기) 손익분기점, 2026년 귀속 연말정산 월세 세액공제(총급여 5,500만 이하 17% / 8,000만 이하 15%, 한도 1,000만 원) 자동 판정까지 한 페이지에서 계산하는 무료 웹 계산기.">
+<meta property="og:title" content="2027 전월세·주담대 갈아타기·월세 세액공제 계산기">
+<meta property="og:description" content="전세 vs 월세 vs 매매 월 실질 주거비, 주담대 갈아타기 손익분기 개월, 2026 귀속 월세 세액공제 판정 — 무료 계산기.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
+    --mint:#94c4ae; --mint-bg:#e4efea; --mint-line:#c7dfd4;
+    --gold:#debe82;
+    --text:#1f2328; --muted:#5f6b68; --line:#dde8e4;
+    --green:#1e7a58; --red:#c2413b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:26px 0 22px}
+  .hero .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--mint);font-weight:700}
+  .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
+  .hero h1{font-size:26px;line-height:1.28;margin:12px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:14px;color:#cfe2d9}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
+
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:18px 2px 8px}
+  .blocktitle{font-size:13px;font-weight:800;color:var(--ink);margin:16px 2px 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,34,.03)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field .inp{position:relative}
+  .field input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 34px 11px 12px;font-size:16px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .field input[type=number]:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+  .field .hint{font-size:11px;color:#8a9692;line-height:1.35}
+
+  select.sel{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:15px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit}
+  select.sel:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#f7faf8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:active{background:var(--mint-bg)}
+
+  .result{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;scroll-margin-top:78px}
+  .result::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .result .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .result .rbig{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .result .rbig.pos{color:#9fe3c2}
+  .result .rbig.neg{color:#f3b0a8}
+  .result .rsub{font-size:13px;color:#cfe2d9}
+  .result .rbadge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb;vertical-align:middle}
+  .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
+  .warn.show{display:block}
+  .warn.info{background:#fbf6ea;border-color:#efe2c4;color:#7a5a1f}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:600px){.metrics.three{grid-template-columns:repeat(3,1fr)}.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3;min-height:15px}
+  .metric .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+  .metric .v small{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px}
+  .metric .d{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600;line-height:1.35}
+  .metric.gold{background:#fbf6ea;border-color:#efe2c4}
+  .metric.gold .v{color:#7a5a1f}
+  .metric.first{border-color:#c7dfd4;background:#f3faf6}
+  .metric.first .v{color:var(--green)}
+
+  .rows{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f0;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .rk{color:var(--muted);min-width:0}
+  .row .rk small{display:block;font-size:11px;color:#93a09c}
+  .row .rv{font-weight:800;color:var(--text);white-space:nowrap}
+  .row .rv.g{color:var(--green)}
+  .row .rv.r{color:var(--red)}
+  .row.total .rk{color:var(--text);font-weight:700}
+  .row.total .rv{font-size:17px;color:var(--ink)}
+  .row.total .rv.g{color:var(--green)}
+  .row.total .rv.r{color:var(--red)}
+  .row.step .rk{padding-left:8px}
+  .row.step .rv{font-weight:700}
+
+  .note{font-size:11.5px;color:#8a9692;line-height:1.55;margin:10px 2px 0}
+  details.ref{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+  details.ref summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:13px}
+  details.ref .formula{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap}
+  details.ref p{margin:8px 0 0;font-size:11.5px;color:#8a9692}
+  details.ref ul{margin:8px 0 0;padding-left:18px;font-size:12px}
+  details.ref li{margin-bottom:4px}
+  details.ref table{width:100%;border-collapse:collapse;margin:10px 0 2px;font-size:12px}
+  details.ref th,details.ref td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  details.ref th{background:#f0efe7;color:var(--muted);font-weight:700}
+  details.ref td:last-child,details.ref th:last-child{text-align:right;white-space:nowrap}
+  .tblwrap{overflow-x:auto}
+
+  /* ---- tabs ---- */
+  .tabs{display:flex;gap:6px;margin:16px 0 14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(16,40,34,.05)}
+  .tab-btn{flex:1;border:0;background:transparent;border-radius:10px;padding:10px 4px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;line-height:1.3}
+  .tab-btn b{display:block;font-size:14px;color:var(--ink)}
+  .tab-btn[aria-selected="true"]{background:var(--ink);color:#cfe2d9}
+  .tab-btn[aria-selected="true"] b{color:#fff}
+  .panel{display:none}
+  .panel.active{display:block}
+
+  /* ---- shared checkboxes ---- */
+  .checkrows{display:flex;flex-direction:column;gap:8px}
+  label.chk{display:flex;align-items:flex-start;gap:9px;background:#f7faf8;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;line-height:1.45}
+  label.chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;margin-top:1px;border:1.5px solid #b9cbc4;border-radius:5px;background:#fff;position:relative;cursor:pointer}
+  label.chk input:checked{background:var(--ink);border-color:var(--ink)}
+  label.chk input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  label.chk small{display:block;font-weight:500;color:#8a9692;font-size:11px}
+
+  /* ---- checklist (tab 3) ---- */
+  .checks{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .check-item{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 13px;font-size:13px}
+  .check-item .mark{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--mint-bg);color:var(--green)}
+  .check-item.bad .mark{background:#fdecea;color:var(--red)}
+  .check-item b{color:var(--ink)}
+  .check-item small{display:block;font-size:11.5px;color:#8a9692;font-weight:500;line-height:1.4}
+
+  /* ---- bars (tab 1) ---- */
+  .bars{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+  .brow{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:9px;padding:5px 0;font-size:12.5px}
+  .brow .bk{font-weight:800;color:var(--ink)}
+  .brow .btrack{height:10px;background:#eef4f1;border-radius:999px;overflow:hidden}
+  .brow .bfill{height:100%;width:0%;background:var(--mint);border-radius:999px;transition:width .2s}
+  .brow.first .bfill{background:var(--green)}
+  .brow .bv{font-weight:800;color:var(--ink);white-space:nowrap;font-size:12px}
+
+  /* ---- CTA ---- */
+  .cta-title{text-align:center;margin:26px 0 4px}
+  .cta-title .kicker{font-size:12px;letter-spacing:.12em;color:#8a7a52;font-weight:700}
+  .cta-title h2{font-size:20px;margin:4px 0 6px;color:var(--ink);line-height:1.35}
+  .cta-title p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .offer{display:flex;flex-direction:column;gap:12px}
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .offer-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2c6d59;background:var(--mint-bg);border:1px solid var(--mint-line);padding:3px 9px;border-radius:999px}
+  .offer-card.gold .tag{color:#7a5a1f;background:#fbf3df;border-color:#efdfbd}
+  .offer-card h3{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+  .offer-card p{font-size:13px;color:var(--muted);margin:0}
+  .offer-card .go{align-self:flex-start;margin-top:4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
+  .offer-card.gold .go{background:#8a6c2e}
+  .offer-card .go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:8px 13px}
+  .offer-card .go.alt.gold{background:#fbf6ea;color:#7a5a1f;border-color:#8a6c2e}
+  .offer-card .golinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+  .offer-card .golinks .go{margin-top:0}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#93a09c;line-height:1.7}
+  footer b{color:#5f6b68}
+  footer a{color:#5f6b68}
+
+  .goldbox{background:linear-gradient(160deg,#173a30,#1f4b3e);color:#fff;border-radius:20px;padding:18px 20px;margin-bottom:14px;position:relative;overflow:hidden;border:1px solid #2b5a4a}
+  .goldbox .g-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--gold)}
+  .goldbox .g-big{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:7px 0 6px;color:#fff}
+  .goldbox .g-sub{font-size:12.5px;color:#cfe2d9;line-height:1.6}
+  .goldbox .rows{background:rgba(255,255,255,.06);border-color:rgba(148,196,174,.25);margin:12px 0 0}
+  .goldbox .row{border-bottom-color:rgba(148,196,174,.18)}
+  .goldbox .row .rk{color:#cfe2d9}
+  .goldbox .row .rk small{color:#9db9ad}
+  .goldbox .row .rv{color:#fff}
+  .goldbox .row.total .rk{color:#fff}
+  .goldbox .row.total .rv{color:#9fe3c2;font-size:17px}
+  .goldbox .row .rv.r{color:#f3b0a8}
+  .goldbox .row .rv.g{color:#9fe3c2}
+  @media(max-width:420px){.goldbox .g-big{font-size:18px}.result .rbig{font-size:26px}.tab-btn{font-size:11px}.tab-btn b{font-size:12.5px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE HOUSING COST CALCULATOR</div>
+    <h1>2027 전월세·주담대 갈아타기·<br>월세 세액공제 계산기</h1>
+    <p>전세 vs 월세 vs 매매 월 실질 주거비 비교, 주담대 대환(갈아타기) 손익분기점, 2026년 귀속 연말정산 월세 세액공제(17% / 15%, 한도 1,000만 원) 자동 판정까지 한 페이지에서 계산합니다.</p>
+    <div class="badges"><span>무료 · 회원가입 없음</span><span>입력값은 브라우저 안에서만</span><span>모바일 지원</span><span>2026년 귀속 세법 기준</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= SHARED ASSUMPTIONS ================= -->
+  <div class="section-label">공통 가정 · 세 계산에 함께 쓰여요</div>
+  <div class="card">
+    <h2><span class="num">0</span>내 조건 (총급여 · 기대수익률 · 월세 세액공제 자격)</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="grossSalary">연간 총급여 (비과세 제외)</label>
+        <div class="inp"><input type="number" id="grossSalary" inputmode="numeric" min="0" step="1000000" value="50000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="grossSalary" data-val="30000000">3,000만</button>
+          <button type="button" class="chip" data-target="grossSalary" data-val="40000000">4,000만</button>
+          <button type="button" class="chip" data-target="grossSalary" data-val="50000000">5,000만</button>
+          <button type="button" class="chip" data-target="grossSalary" data-val="55000000">5,500만</button>
+          <button type="button" class="chip" data-target="grossSalary" data-val="65000000">6,500만</button>
+          <button type="button" class="chip" data-target="grossSalary" data-val="80000000">8,000만</button>
+          <button type="button" class="chip" data-target="grossSalary" data-val="90000000">9,000만</button>
+        </div>
+        <div class="hint">월세 세액공제 공제율 구간(5,500만 / 8,000만) 판정에 쓰여요.</div>
+      </div>
+      <div class="field">
+        <label for="oppRate">예금·투자 기대수익률 (연)</label>
+        <div class="inp"><input type="number" id="oppRate" inputmode="decimal" min="0" max="100" step="0.1" value="3.5"><span class="unit">%</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="oppRate" data-val="2">2%</button>
+          <button type="button" class="chip" data-target="oppRate" data-val="3">3%</button>
+          <button type="button" class="chip" data-target="oppRate" data-val="3.5">3.5%</button>
+          <button type="button" class="chip" data-target="oppRate" data-val="4">4%</button>
+          <button type="button" class="chip" data-target="oppRate" data-val="5">5%</button>
+        </div>
+        <div class="hint">보증금·자기자본을 묶어 두는 기회비용. 전세·월세·매매에 똑같이 적용합니다.</div>
+      </div>
+    </div>
+    <div class="checkrows" style="margin-top:12px">
+      <label class="chk"><input type="checkbox" id="chkHousehold" checked><span>무주택 세대주예요 <small>세대주가 주택 관련 공제를 받지 않으면 세대원도 가능. 배우자·동일 세대원 포함 세대 전체 무주택.</small></span></label>
+      <label class="chk"><input type="checkbox" id="chkHousing" checked><span>임차 주택이 국민주택규모(전용 85㎡) 이하 또는 기준시가 4억 원 이하 <small>주거용 오피스텔·고시원 포함. 기준시가는 계약 체결일 기준.</small></span></label>
+      <label class="chk"><input type="checkbox" id="chkContract" checked><span>본인(또는 기본공제대상자) 명의 계약 · 전입신고로 주민등록 주소지와 계약서 주소지 일치 <small>계좌이체 등 월세 지급 증빙도 필요합니다.</small></span></label>
+    </div>
+  </div>
+
+  <!-- ================= TABS ================= -->
+  <div class="tabs" role="tablist" aria-label="계산기 탭">
+    <button type="button" class="tab-btn" role="tab" id="tabBtn1" aria-selected="true" aria-controls="panel1" data-tab="panel1"><b>1. 주거비 비교</b>전세 vs 월세 vs 매매</button>
+    <button type="button" class="tab-btn" role="tab" id="tabBtn2" aria-selected="false" aria-controls="panel2" data-tab="panel2"><b>2. 대환 손익분기</b>주담대 갈아타기</button>
+    <button type="button" class="tab-btn" role="tab" id="tabBtn3" aria-selected="false" aria-controls="panel3" data-tab="panel3"><b>3. 월세 세액공제</b>2026 귀속 자동 판정</button>
+  </div>
+
+  <!-- ================= TAB 1 ================= -->
+  <section class="panel active" id="panel1" role="tabpanel" aria-labelledby="tabBtn1">
+    <div class="warn" id="warn1"></div>
+
+    <div class="section-label">STEP 1 · 전세 조건</div>
+    <div class="card">
+      <h2><span class="num">1</span>전세 보증금 · 전세자금대출</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="jDeposit">전세 보증금</label>
+          <div class="inp"><input type="number" id="jDeposit" inputmode="numeric" min="0" step="1000000" value="250000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="jDeposit" data-val="150000000">1.5억</button>
+            <button type="button" class="chip" data-target="jDeposit" data-val="200000000">2억</button>
+            <button type="button" class="chip" data-target="jDeposit" data-val="250000000">2.5억</button>
+            <button type="button" class="chip" data-target="jDeposit" data-val="300000000">3억</button>
+            <button type="button" class="chip" data-target="jDeposit" data-val="400000000">4억</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="jLoan">전세자금대출</label>
+          <div class="inp"><input type="number" id="jLoan" inputmode="numeric" min="0" step="1000000" value="200000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="jLoan" data-val="0">0</button>
+            <button type="button" class="chip" data-target="jLoan" data-val="100000000">1억</button>
+            <button type="button" class="chip" data-target="jLoan" data-val="150000000">1.5억</button>
+            <button type="button" class="chip" data-target="jLoan" data-val="200000000">2억</button>
+            <button type="button" class="chip" data-target="jLoan" data-val="250000000">2.5억</button>
+          </div>
+          <div class="hint">보증금을 넘으면 보증금 한도로 계산합니다.</div>
+        </div>
+        <div class="field">
+          <label for="jRate">전세대출 금리 (연)</label>
+          <div class="inp"><input type="number" id="jRate" inputmode="decimal" min="0" max="30" step="0.1" value="3.5"><span class="unit">%</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="jRate" data-val="3">3%</button>
+            <button type="button" class="chip" data-target="jRate" data-val="3.5">3.5%</button>
+            <button type="button" class="chip" data-target="jRate" data-val="4">4%</button>
+            <button type="button" class="chip" data-target="jRate" data-val="4.5">4.5%</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="jMaint">월 관리비</label>
+          <div class="inp"><input type="number" id="jMaint" inputmode="numeric" min="0" step="10000" value="150000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="jMaint" data-val="100000">10만</button>
+            <button type="button" class="chip" data-target="jMaint" data-val="150000">15만</button>
+            <button type="button" class="chip" data-target="jMaint" data-val="200000">20만</button>
+            <button type="button" class="chip" data-target="jMaint" data-val="300000">30만</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">STEP 2 · 월세 조건</div>
+    <div class="card">
+      <h2><span class="num">2</span>월세 보증금 · 월세</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="rDeposit">월세 보증금</label>
+          <div class="inp"><input type="number" id="rDeposit" inputmode="numeric" min="0" step="1000000" value="50000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="rDeposit" data-val="0">0</button>
+            <button type="button" class="chip" data-target="rDeposit" data-val="10000000">1,000만</button>
+            <button type="button" class="chip" data-target="rDeposit" data-val="30000000">3,000만</button>
+            <button type="button" class="chip" data-target="rDeposit" data-val="50000000">5,000만</button>
+            <button type="button" class="chip" data-target="rDeposit" data-val="100000000">1억</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rRent">월세 (월)</label>
+          <div class="inp"><input type="number" id="rRent" inputmode="numeric" min="0" step="10000" value="1000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="rRent" data-val="500000">50만</button>
+            <button type="button" class="chip" data-target="rRent" data-val="700000">70만</button>
+            <button type="button" class="chip" data-target="rRent" data-val="1000000">100만</button>
+            <button type="button" class="chip" data-target="rRent" data-val="1500000">150만</button>
+            <button type="button" class="chip" data-target="rRent" data-val="2000000">200만</button>
+          </div>
+          <div class="hint">연간 월세 = 월세 × 12. 세액공제는 연 1,000만 원 한도.</div>
+        </div>
+        <div class="field full">
+          <label for="rMaint">월 관리비</label>
+          <div class="inp"><input type="number" id="rMaint" inputmode="numeric" min="0" step="10000" value="150000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="rMaint" data-val="100000">10만</button>
+            <button type="button" class="chip" data-target="rMaint" data-val="150000">15만</button>
+            <button type="button" class="chip" data-target="rMaint" data-val="200000">20만</button>
+            <button type="button" class="chip" data-target="rMaint" data-val="300000">30만</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">STEP 3 · 매매 조건</div>
+    <div class="card">
+      <h2><span class="num">3</span>매매가 · 주담대 · 보유비용</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="bPrice">매매가</label>
+          <div class="inp"><input type="number" id="bPrice" inputmode="numeric" min="0" step="1000000" value="400000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="bPrice" data-val="300000000">3억</button>
+            <button type="button" class="chip" data-target="bPrice" data-val="400000000">4억</button>
+            <button type="button" class="chip" data-target="bPrice" data-val="500000000">5억</button>
+            <button type="button" class="chip" data-target="bPrice" data-val="600000000">6억</button>
+            <button type="button" class="chip" data-target="bPrice" data-val="800000000">8억</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bLoan">주담대 (주택담보대출)</label>
+          <div class="inp"><input type="number" id="bLoan" inputmode="numeric" min="0" step="1000000" value="280000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="bLoan" data-val="0">0</button>
+            <button type="button" class="chip" data-target="bLoan" data-val="200000000">2억</button>
+            <button type="button" class="chip" data-target="bLoan" data-val="250000000">2.5억</button>
+            <button type="button" class="chip" data-target="bLoan" data-val="280000000">2.8억</button>
+            <button type="button" class="chip" data-target="bLoan" data-val="350000000">3.5억</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bRate">주담대 금리 (연)</label>
+          <div class="inp"><input type="number" id="bRate" inputmode="decimal" min="0" max="30" step="0.1" value="4.2"><span class="unit">%</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="bRate" data-val="3.5">3.5%</button>
+            <button type="button" class="chip" data-target="bRate" data-val="4">4%</button>
+            <button type="button" class="chip" data-target="bRate" data-val="4.2">4.2%</button>
+            <button type="button" class="chip" data-target="bRate" data-val="4.5">4.5%</button>
+            <button type="button" class="chip" data-target="bRate" data-val="5">5%</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bTerm">대출 기간 (년)</label>
+          <div class="inp"><input type="number" id="bTerm" inputmode="numeric" min="0" max="50" step="1" value="30"><span class="unit">년</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="bTerm" data-val="20">20년</button>
+            <button type="button" class="chip" data-target="bTerm" data-val="30">30년</button>
+            <button type="button" class="chip" data-target="bTerm" data-val="40">40년</button>
+          </div>
+          <div class="hint">월 원리금(참고) 계산에만 쓰습니다.</div>
+        </div>
+        <div class="field">
+          <label for="bMaint">월 관리비</label>
+          <div class="inp"><input type="number" id="bMaint" inputmode="numeric" min="0" step="10000" value="150000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="bMaint" data-val="100000">10만</button>
+            <button type="button" class="chip" data-target="bMaint" data-val="150000">15만</button>
+            <button type="button" class="chip" data-target="bMaint" data-val="200000">20만</button>
+            <button type="button" class="chip" data-target="bMaint" data-val="300000">30만</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bHold">연 재산세·보험·수선 등</label>
+          <div class="inp"><input type="number" id="bHold" inputmode="numeric" min="0" step="100000" value="2000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="bHold" data-val="0">0</button>
+            <button type="button" class="chip" data-target="bHold" data-val="1000000">100만</button>
+            <button type="button" class="chip" data-target="bHold" data-val="2000000">200만</button>
+            <button type="button" class="chip" data-target="bHold" data-val="3000000">300만</button>
+          </div>
+          <div class="hint">재산세·화재보험·수리비 등 1년에 한 번 나가는 보유비용.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="t1Result">
+      <div class="rlabel">월 실질 주거비가 가장 낮은 선택</div>
+      <div class="rbig pos"><span id="t1BigName">전세</span> <span id="t1BigNum">0원</span><span class="rbadge" id="t1Badge">월 실질 주거비 1위</span></div>
+      <div class="rsub" id="t1Sub"></div>
+    </div>
+
+    <div class="metrics three">
+      <div class="metric" id="t1CardJ"><div class="k">전세 · 월 실질 주거비</div><div class="v" id="t1Jeonse">0원</div><div class="d" id="t1JeonseSub">—</div></div>
+      <div class="metric" id="t1CardW"><div class="k">월세 · 월 실질 주거비</div><div class="v" id="t1Wolse">0원</div><div class="d" id="t1WolseSub">—</div></div>
+      <div class="metric" id="t1CardB"><div class="k">매매 · 월 실질 주거비</div><div class="v" id="t1Buy">0원</div><div class="d" id="t1BuySub">—</div></div>
+    </div>
+
+    <div class="bars">
+      <div class="brow" id="barRowJ"><div class="bk">전세</div><div class="btrack"><div class="bfill" id="barJeonse"></div></div><div class="bv" id="barJeonseV">0원</div></div>
+      <div class="brow" id="barRowW"><div class="bk">월세</div><div class="btrack"><div class="bfill" id="barWolse"></div></div><div class="bv" id="barWolseV">0원</div></div>
+      <div class="brow" id="barRowB"><div class="bk">매매</div><div class="btrack"><div class="bfill" id="barBuy"></div></div><div class="bv" id="barBuyV">0원</div></div>
+      <p class="note" style="margin-top:8px">막대가 길수록 매달 나가는 실질 주거비가 큽니다. (전세·월세·매매 중 최댓값 = 100%)</p>
+    </div>
+
+    <div class="blocktitle">전세 — 월 실질 주거비 내역</div>
+    <div class="rows">
+      <div class="row"><div class="rk">자기자본 기회비용 <small id="rJOppSub"></small></div><div class="rv" id="rJOpp">0원</div></div>
+      <div class="row"><div class="rk">+ 전세자금대출 이자 <small id="rJIntSub"></small></div><div class="rv" id="rJInt">0원</div></div>
+      <div class="row"><div class="rk">+ 월 관리비</div><div class="rv" id="rJMaint">0원</div></div>
+      <div class="row total"><div class="rk">= 전세 월 실질 주거비</div><div class="rv" id="rJTotal">0원</div></div>
+    </div>
+
+    <div class="blocktitle">월세 — 월 실질 주거비 내역</div>
+    <div class="rows">
+      <div class="row"><div class="rk">보증금 기회비용 <small id="rWOppSub"></small></div><div class="rv" id="rWOpp">0원</div></div>
+      <div class="row"><div class="rk">+ 월세</div><div class="rv" id="rWRent">0원</div></div>
+      <div class="row"><div class="rk">+ 월 관리비</div><div class="rv" id="rWMaint">0원</div></div>
+      <div class="row"><div class="rk">− 월세 세액공제 (지방소득세 포함) <small id="rWCreditSub"></small></div><div class="rv g" id="rWCredit">0원</div></div>
+      <div class="row total"><div class="rk">= 월세 월 실질 주거비</div><div class="rv" id="rWTotal">0원</div></div>
+    </div>
+
+    <div class="blocktitle">매매 — 월 실질 주거비 내역</div>
+    <div class="rows">
+      <div class="row"><div class="rk">자기자본 기회비용 <small id="rBOppSub"></small></div><div class="rv" id="rBOpp">0원</div></div>
+      <div class="row"><div class="rk">+ 주담대 이자 <small id="rBIntSub"></small></div><div class="rv" id="rBInt">0원</div></div>
+      <div class="row"><div class="rk">+ 월 관리비</div><div class="rv" id="rBMaint">0원</div></div>
+      <div class="row"><div class="rk">+ 연 재산세·보험·수선 등 ÷ 12</div><div class="rv" id="rBHold">0원</div></div>
+      <div class="row total"><div class="rk">= 매매 월 실질 주거비</div><div class="rv" id="rBTotal">0원</div></div>
+    </div>
+    <p class="note" id="t1BuyNote"></p>
+    <p class="note" id="t1Note"></p>
+
+    <details class="ref">
+      <summary>계산 공식 · 가정 · 세 가지 선택 비교에서 빠진 것</summary>
+      <div class="formula">전세 월 주거비 = 자기자본(보증금 − 전세대출) × 기대수익률 ÷ 12 + 전세대출 × 금리 ÷ 12 + 월 관리비
+월세 월 주거비 = 보증금 × 기대수익률 ÷ 12 + 월세 + 월 관리비 − 월세 세액공제 월 환산
+매매 월 주거비 = 자기자본(매매가 − 주담대) × 기대수익률 ÷ 12 + 주담대 × 금리 ÷ 12 + 월 관리비 + 연 보유비용 ÷ 12
+월세 세액공제 월 환산 = min(연간 월세, 1,000만 원) × 공제율(17% 또는 15%) × 1.1(지방소득세 포함) ÷ 12</div>
+      <ul>
+        <li><strong>실질 주거비</strong>는 매달 '없어지는' 돈(기회비용·이자·월세·관리비·보유비)에서 세액공제 환급을 뺀 금액입니다. 내 집을 사면 매달 갚는 원금은 내 자산으로 남으므로 비용에서 뺐습니다 — 아래 '월 원리금 참고'를 함께 보세요.</li>
+        <li><strong>기회비용</strong>은 보증금·자기자본을 예금·투자에 넣었다면 받았을 수익(연 기대수익률 ÷ 12)입니다. 세 선택에 같은 수익률을 적용했습니다.</li>
+        <li><strong>전세대출 이자 소득공제</strong>(주택임차차입금 원리금 40%, 청약과 합산 400만 원 한도)는 반영하지 않았습니다. 월세 세액공제와 주택자금 공제는 중복 적용되지 않으므로 실제로는 유리한 쪽을 선택하세요.</li>
+        <li><strong>매매</strong>에는 취득세·중개보수 같은 1회성 비용과 시세 상승·하락(자본차익), 대출 원금 상환을 반영하지 않았습니다. 재산세·보험·수선 등 연간 보유비용만 입력값으로 넣었습니다.</li>
+        <li><strong>주담대 이자</strong>는 대출 잔액 전체에 금리를 곱한 첫 달 기준(또는 원리금균등 첫 달 이자와 같음) 단순 계산입니다.</li>
+        <li>참고용 추정이며 세무·법률·투자 조언이 아닙니다. 금리·세법·시세는 바뀔 수 있습니다.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section class="panel" id="panel2" role="tabpanel" aria-labelledby="tabBtn2">
+    <div class="warn" id="warn2"></div>
+
+    <div class="section-label">STEP 1 · 지금 대출과 새 대출</div>
+    <div class="card">
+      <h2><span class="num">1</span>대출 잔액 · 금리 · 남은 기간</h2>
+      <div class="grid">
+        <div class="field full">
+          <label for="refiBalance">대출 잔액</label>
+          <div class="inp"><input type="number" id="refiBalance" inputmode="numeric" min="0" step="1000000" value="300000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="refiBalance" data-val="100000000">1억</button>
+            <button type="button" class="chip" data-target="refiBalance" data-val="200000000">2억</button>
+            <button type="button" class="chip" data-target="refiBalance" data-val="300000000">3억</button>
+            <button type="button" class="chip" data-target="refiBalance" data-val="400000000">4억</button>
+            <button type="button" class="chip" data-target="refiBalance" data-val="500000000">5억</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="refiOldRate">기존 금리 (연)</label>
+          <div class="inp"><input type="number" id="refiOldRate" inputmode="decimal" min="0" max="30" step="0.1" value="4.5"><span class="unit">%</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="refiOldRate" data-val="4">4%</button>
+            <button type="button" class="chip" data-target="refiOldRate" data-val="4.2">4.2%</button>
+            <button type="button" class="chip" data-target="refiOldRate" data-val="4.5">4.5%</button>
+            <button type="button" class="chip" data-target="refiOldRate" data-val="5">5%</button>
+            <button type="button" class="chip" data-target="refiOldRate" data-val="5.5">5.5%</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="refiNewRate">신규 금리 (연)</label>
+          <div class="inp"><input type="number" id="refiNewRate" inputmode="decimal" min="0" max="30" step="0.1" value="3.6"><span class="unit">%</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="refiNewRate" data-val="3.2">3.2%</button>
+            <button type="button" class="chip" data-target="refiNewRate" data-val="3.5">3.5%</button>
+            <button type="button" class="chip" data-target="refiNewRate" data-val="3.6">3.6%</button>
+            <button type="button" class="chip" data-target="refiNewRate" data-val="4">4%</button>
+            <button type="button" class="chip" data-target="refiNewRate" data-val="4.5">4.5%</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="refiYears">남은 상환기간 (년)</label>
+          <div class="inp"><input type="number" id="refiYears" inputmode="numeric" min="0" max="50" step="1" value="25"><span class="unit">년</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="refiYears" data-val="10">10년</button>
+            <button type="button" class="chip" data-target="refiYears" data-val="15">15년</button>
+            <button type="button" class="chip" data-target="refiYears" data-val="20">20년</button>
+            <button type="button" class="chip" data-target="refiYears" data-val="25">25년</button>
+            <button type="button" class="chip" data-target="refiYears" data-val="30">30년</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label for="refiMethod">상환 방식</label>
+          <select class="sel" id="refiMethod">
+            <option value="annuity" selected>원리금균등분할상환 (매달 원금 + 이자)</option>
+            <option value="bullet">만기일시상환 (매달 이자만, 만기에 원금)</option>
+          </select>
+          <div class="hint">은행 대출 조건과 같게 고르세요. 대환 후 같은 방식으로 갚는다고 가정합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">STEP 2 · 갈아탈 때 드는 비용</div>
+    <div class="card">
+      <h2><span class="num">2</span>중도상환수수료 · 부대비용</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="refiFeeRate">중도상환수수료율</label>
+          <div class="inp"><input type="number" id="refiFeeRate" inputmode="decimal" min="0" max="10" step="0.1" value="0.7"><span class="unit">%</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="refiFeeRate" data-val="0">0%</button>
+            <button type="button" class="chip" data-target="refiFeeRate" data-val="0.5">0.5%</button>
+            <button type="button" class="chip" data-target="refiFeeRate" data-val="0.7">0.7%</button>
+            <button type="button" class="chip" data-target="refiFeeRate" data-val="1">1%</button>
+            <button type="button" class="chip" data-target="refiFeeRate" data-val="1.5">1.5%</button>
+          </div>
+          <div class="hint">보통 잔액 × 수수료율 (최대 1.2% 안팎, 남은 기간에 비례해 줄어듦). 실제 은행 고지액이 다르면 직접 조정하세요.</div>
+        </div>
+        <div class="field">
+          <label for="refiExtra">부대비용 (인지세·채권매각·설정비용 등)</label>
+          <div class="inp"><input type="number" id="refiExtra" inputmode="numeric" min="0" step="10000" value="500000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="refiExtra" data-val="0">0</button>
+            <button type="button" class="chip" data-target="refiExtra" data-val="300000">30만</button>
+            <button type="button" class="chip" data-target="refiExtra" data-val="500000">50만</button>
+            <button type="button" class="chip" data-target="refiExtra" data-val="1000000">100만</button>
+            <button type="button" class="chip" data-target="refiExtra" data-val="2000000">200만</button>
+          </div>
+          <div class="hint">근저당 말소·설정 등기, 감정평가(필요 시), 인지세(5천만 원 초과분) 등.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="t2Result">
+      <div class="rlabel">손익분기점 · 초기 비용을 회수하는 개월 수</div>
+      <div class="rbig pos"><span id="t2BigNum">0개월</span><span class="rbadge" id="t2Badge">갈아타기 이득</span></div>
+      <div class="rsub" id="t2Sub"></div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="k">월 이자 절감액 (첫 달)</div><div class="v" id="m2Monthly">0원</div></div>
+      <div class="metric gold"><div class="k">초기 비용 합계</div><div class="v" id="m2Cost">0원</div></div>
+      <div class="metric"><div class="k">남은 기간 총 이자 절감</div><div class="v" id="m2IntDiff">0원</div></div>
+      <div class="metric first"><div class="k">비용 차감 후 순절감</div><div class="v" id="m2Net">0원</div></div>
+    </div>
+
+    <div class="rows">
+      <div class="row"><div class="rk">기존 금리 월 이자 (첫 달) <small id="rOldFirstSub"></small></div><div class="rv" id="rOldFirst">0원</div></div>
+      <div class="row"><div class="rk">신규 금리 월 이자 (첫 달) <small id="rNewFirstSub"></small></div><div class="rv" id="rNewFirst">0원</div></div>
+      <div class="row"><div class="rk">월 이자 절감액 (첫 달) <small>대출 잔액 × (기존 금리 − 신규 금리) ÷ 12</small></div><div class="rv g" id="rMonthlySave">0원</div></div>
+      <div class="row"><div class="rk">기존 월 상환액 (원리금) <small id="rOldPmtSub"></small></div><div class="rv" id="rOldPmt">0원</div></div>
+      <div class="row"><div class="rk">신규 월 상환액 (원리금) <small id="rNewPmtSub"></small></div><div class="rv" id="rNewPmt">0원</div></div>
+      <div class="row"><div class="rk">월 상환액 차이</div><div class="rv g" id="rPmtDiff">0원</div></div>
+      <div class="row total"><div class="rk">기존 금리 — 남은 기간 총 이자</div><div class="rv" id="rOldInt">0원</div></div>
+      <div class="row total"><div class="rk">신규 금리 — 남은 기간 총 이자</div><div class="rv" id="rNewInt">0원</div></div>
+      <div class="row"><div class="rk">총 이자 절감액 <small>기존 총 이자 − 신규 총 이자</small></div><div class="rv g" id="rIntDiff">0원</div></div>
+      <div class="row step"><div class="rk">중도상환수수료 <small id="rFeeSub"></small></div><div class="rv r" id="rFee">0원</div></div>
+      <div class="row step"><div class="rk">부대비용 (인지세·채권매각·설정비용 등)</div><div class="rv r" id="rExtra">0원</div></div>
+      <div class="row total"><div class="rk">= 초기 비용 합계</div><div class="rv r" id="rCost">0원</div></div>
+      <div class="row total"><div class="rk">= 손익분기 개월 <small id="rBeSub"></small></div><div class="rv" id="rBe">0개월</div></div>
+      <div class="row total"><div class="rk">= 비용 차감 후 순절감 (남은 기간)</div><div class="rv g" id="rNet">0원</div></div>
+    </div>
+    <p class="note" id="t2Note"></p>
+
+    <details class="ref">
+      <summary>계산 공식 · 원리금균등 vs 만기일시 · 금리차별 손익분기 표</summary>
+      <div class="formula">월 이자 = 대출 잔액 × 연 금리 ÷ 12
+원리금균등 월 상환액 = 잔액 × r ÷ (1 − (1 + r)^−n)   (r = 월 금리, n = 남은 개월)
+남은 기간 총 이자 = 월 상환액 × n − 잔액
+손익분기 개월 = 매달 (기존 이자 − 신규 이자)를 누적해 초기 비용을 처음 넘는 달
+중도상환수수료 = 대출 잔액 × 수수료율
+초기 비용 = 중도상환수수료 + 부대비용
+순절감 = 총 이자 절감액 − 초기 비용</div>
+      <div class="tblwrap">
+        <table>
+          <tr><th>대출 3억 · 원리금균등 · 남은 25년</th><th>월 절감(첫 달)</th><th>손익분기</th><th>총 이자 절감</th><th>순절감 (수수료 0.7% + 50만)</th></tr>
+          <tr><td>4.5% → 4.0% (0.5%p)</td><td>125,000원</td><td>21개월</td><td>25,196,074원</td><td>22,596,074원</td></tr>
+          <tr><td>4.5% → 3.6% (0.9%p)</td><td>225,000원</td><td>12개월</td><td>44,846,789원</td><td>42,246,789원</td></tr>
+          <tr><td>4.5% → 3.0% (1.5%p)</td><td>375,000원</td><td>7개월</td><td>73,459,048원</td><td>70,859,048원</td></tr>
+          <tr><td>4.5% → 2.5% (2.0%p)</td><td>500,000원</td><td>6개월</td><td>96,494,169원</td><td>93,894,169원</td></tr>
+        </table>
+      </div>
+      <ul>
+        <li><strong>원리금균등</strong>은 매달 원금+이자 합계가 같아서, 갈수록 이자 비중이 줄고 원금 비중이 늘어납니다. 그래서 매달 절감액이 조금씩 줄어들며 손익분기 개월은 단순 나눗셈(초기 비용 ÷ 첫 달 절감액)보다 1~2개월 길어질 수 있습니다.</li>
+        <li><strong>만기일시상환</strong>은 원금이 그대로라 매달 절감액이 일정합니다: 손익분기 = 올림(초기 비용 ÷ 월 절감액).</li>
+        <li><strong>중도상환수수료</strong>는 은행·상품마다 다릅니다(통상 최대 1.2% 안팎, 남은 기간 비례). 실제 고지 금액이 있으면 부대비용에 더해 입력하세요.</li>
+        <li><strong>변동금리·5년 고정 후 변동</strong> 등 금리 구조 차이, 신용점수·DSR 심사, 우대금리 조건은 반영하지 않았습니다. 갈아탈 때는 우대금리 조건(급여이체·자동이체·카드 사용)까지 확인하세요.</li>
+        <li>참고용 추정이며 금융 조언이 아닙니다.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ================= TAB 3 ================= -->
+  <section class="panel" id="panel3" role="tabpanel" aria-labelledby="tabBtn3">
+    <div class="warn" id="warn3"></div>
+
+    <div class="section-label">STEP 1 · 월세액 · 공통 가정의 총급여와 자격</div>
+    <div class="card">
+      <h2><span class="num">1</span>2026년에 낸 월세</h2>
+      <div class="grid">
+        <div class="field full">
+          <label for="rentMonthly">월세액 (월)</label>
+          <div class="inp"><input type="number" id="rentMonthly" inputmode="numeric" min="0" step="10000" value="1000000"><span class="unit">원</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-target="rentMonthly" data-val="300000">30만</button>
+            <button type="button" class="chip" data-target="rentMonthly" data-val="500000">50만</button>
+            <button type="button" class="chip" data-target="rentMonthly" data-val="700000">70만</button>
+            <button type="button" class="chip" data-target="rentMonthly" data-val="1000000">100만</button>
+            <button type="button" class="chip" data-target="rentMonthly" data-val="1500000">150만</button>
+          </div>
+          <div class="hint">월세액은 2026년 1월 1일~12월 31일 지급분. 여기서는 12개월로 단순 계산합니다(월세 × 12). 총급여·자격은 맨 위 “공통 가정”에서 바꿉니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="t3Result">
+      <div class="rlabel">2026년 귀속 월세 세액공제 예상 절세액 (지방소득세 포함)</div>
+      <div class="rbig pos"><span id="t3BigNum">0원</span><span class="rbadge" id="t3Badge">대상 · 17% 구간</span></div>
+      <div class="rsub" id="t3Sub"></div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="k">공제율</div><div class="v" id="m3Rate">17%</div></div>
+      <div class="metric"><div class="k">공제대상 월세액 (한도 적용)</div><div class="v" id="m3Base">0원</div></div>
+      <div class="metric"><div class="k">연간 세액공제 (국세)</div><div class="v" id="m3Credit">0원</div></div>
+      <div class="metric gold"><div class="k">이 구간 최대 절세액 (지방세 포함)</div><div class="v" id="m3Max">0원</div></div>
+    </div>
+
+    <div class="checks">
+      <div class="check-item" id="ckSalary"><span class="mark">✓</span><div><b>총급여 8,000만 원 이하</b><small id="ckSalaryD">현재 5,000만 원 · 17% 구간</small></div></div>
+      <div class="check-item" id="ckHousehold"><span class="mark">✓</span><div><b>무주택 세대주 (또는 자격 있는 세대원)</b><small id="ckHouseholdD">세대 전체 무주택 · 세대주 또는 세대주가 공제를 받지 않는 세대원</small></div></div>
+      <div class="check-item" id="ckHousing"><span class="mark">✓</span><div><b>국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하</b><small id="ckHousingD">주거용 오피스텔·고시원 포함 · 기준시가는 계약 체결일 기준</small></div></div>
+      <div class="check-item" id="ckContract"><span class="mark">✓</span><div><b>계약자 명의 · 전입신고로 주민등록 주소지와 계약서 주소지 일치</b><small id="ckContractD">본인 또는 기본공제대상자 명의 계약 · 계좌이체 등 지급 증빙 필요</small></div></div>
+    </div>
+
+    <div class="rows">
+      <div class="row"><div class="rk">연간 월세액 <small>월세 × 12개월</small></div><div class="rv" id="rAnnualRent">0원</div></div>
+      <div class="row"><div class="rk">공제 한도 (세대주·배우자 합산)</div><div class="rv" id="rCap">10,000,000원</div></div>
+      <div class="row"><div class="rk">한도 적용 후 공제대상 월세액 <small>min(연간 월세, 1,000만 원)</small></div><div class="rv" id="rBase">0원</div></div>
+      <div class="row"><div class="rk">공제율 <small id="rRateRowSub"></small></div><div class="rv" id="rRateRow">0%</div></div>
+      <div class="row total"><div class="rk">= 세액공제 (국세)</div><div class="rv" id="rCredit">0원</div></div>
+      <div class="row step"><div class="rk">+ 지방소득세 (세액공제액 × 10%)</div><div class="rv" id="rLocal">0원</div></div>
+      <div class="row total"><div class="rk">= 합계 절세액 (지방소득세 포함)</div><div class="rv g" id="rTotal">0원</div></div>
+      <div class="row step"><div class="rk">월 환산 절세액 <small>합계 ÷ 12</small></div><div class="rv" id="rMonthly">0원</div></div>
+    </div>
+    <p class="note" id="t3Note"></p>
+
+    <details class="ref">
+      <summary>2026년 귀속 월세 세액공제 요건 · 구간별 표 · 준비 서류</summary>
+      <div class="tblwrap">
+        <table>
+          <tr><th>총급여 (비과세 제외)</th><th>공제율</th><th>월세 1,000만 원 세액공제(국세)</th><th>지방소득세 포함</th></tr>
+          <tr><td>5,500만 원 이하</td><td>17%</td><td>1,700,000원</td><td>1,870,000원</td></tr>
+          <tr><td>5,500만 원 초과 ~ 8,000만 원 이하</td><td>15%</td><td>1,500,000원</td><td>1,650,000원</td></tr>
+          <tr><td>8,000만 원 초과</td><td>대상 아님</td><td>0원</td><td>0원</td></tr>
+        </table>
+      </div>
+      <div class="formula">공제대상 월세액 = min(2026년에 지급한 월세액 합계, 10,000,000원)
+세액공제 (국세) = 공제대상 월세액 × 공제율 (총급여 5,500만 이하 17% / 8,000만 이하 15%)
+지방소득세 절감 = 세액공제 × 10%  →  합계 = 세액공제 × 1.1
+월 환산 = 합계 ÷ 12</div>
+      <ul>
+        <li><strong>총급여 기준</strong>: 8,000만 원 이하(종합소득금액 7,000만 원 이하) 근로자. 5,500만 원 이하(종합소득금액 4,500만 원 이하)는 17%, 초과~8,000만 원 이하는 15%.</li>
+        <li><strong>한도</strong>: 연 1,000만 원 (세대주·배우자 월세액 합산). 한도를 다 채우면 최대 170만 원(17%) / 150만 원(15%) 세액공제 + 지방소득세 10%.</li>
+        <li><strong>대상 주택</strong>: 국민주택규모(전용 85㎡, 수도권·도시지역 외 100㎡) 이하 또는 기준시가 4억 원 이하(계약 체결일 기준) 주택. 주거용 오피스텔·고시원 포함. 2026년부터 기본공제대상 자녀가 3명 이상이면 면적 기준 100㎡.</li>
+        <li><strong>자격</strong>: 과세기간 종료일(12월 31일) 현재 무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원도 가능). 2026년 1월 1일 지급분부터 세대주와 다른 시·군·구에 사는 배우자도 요건을 갖추면 각자 공제(부부 합산 1,000만 원 한도).</li>
+        <li><strong>주소 일치</strong>: 임대차계약서 주소지와 주민등록표(전입신고) 주소지가 같아야 하고, 본인 또는 기본공제대상자 명의 계약이어야 합니다. 확정일자는 없어도 됩니다.</li>
+        <li><strong>준비 서류</strong>: 주민등록표등본, 임대차계약서 사본, 계좌이체 영수증·무통장입금증 등 월세 지급 증빙.</li>
+        <li><strong>중복 주의</strong>: 월세 세액공제를 받은 월세액은 신용카드 등 사용금액 소득공제(현금영수증) 대상에서 빠집니다. 반대로 공제를 못 받는 경우에는 홈택스에서 주택임차료 현금영수증을 받아 소득공제를 받을 수 있습니다.</li>
+        <li>참고용 추정이며 세무 조언이 아닙니다. 종합소득금액 4,500만 / 7,000만 원 초과 여부, 실제 지급 월수(중도 입주·이사)는 반영하지 않았으니 국세청 안내와 홈택스로 확인하세요.</li>
+      </ul>
+    </details>
+  </section>
+
+  <p class="note">입력한 금액은 어디에도 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta-title">
+    <div class="kicker">MORE FROM PIXELNOTESTUDIO</div>
+    <h2>주거비 비교 끝냈으면, 전월세·대출·절세를 엑셀 한 장에 정리하세요</h2>
+    <p>전세·월세·매매 비교, 주담대 대환 손익분기, 2026 연말정산 공제 판정을 자동계산하는 8시트 트래커 + 10쪽 가이드.</p>
+  </div>
+  <div class="offer">
+    <div class="offer-card gold">
+      <span class="tag">16호 · $1.99 · 영문판 (8시트 Excel + 가이드 PDF 10쪽)</span>
+      <h3>2027 Rent vs Buy, Housing Cost &amp; Mortgage Tracker</h3>
+      <p>전월세·매매 월 실질 주거비 비교, 주담대 4종·대환 손익분기, 2026 연말정산 공제 판정, 24개월 주거비·관리비 기록, 입주 체크리스트 40개까지 8시트 자동계산.</p>
+      <div class="golinks">
+        <a class="go gold" href="https://pixelnotestudio.gumroad.com/l/2027housing" target="_blank" rel="noopener">Gumroad — $1.99 →</a>
+        <a class="go alt gold" href="https://payhip.com/b/H06Uz" target="_blank" rel="noopener">Payhip — $1.99 →</a>
+        <a class="go alt gold" href="https://ko-fi.com/s/cef366d96b" target="_blank" rel="noopener">Ko-fi — $1.99 →</a>
+      </div>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag">크몽 17호 · 12,000원 (승인 심사 중)</span>
+      <h3>2027 전월세·주담대·주거비 절세 올인원 트래커 (국문판)</h3>
+      <p>같은 8시트 워크북의 한국어·원화 버전. 국문 가이드 PDF 10쪽과 세트로 제공합니다.</p>
+      <a class="go gold" href="https://kmong.com/gig/961007" target="_blank" rel="noopener">크몽 17호 보기 →</a>
+    </div>
+    <div class="offer-card">
+      <span class="tag">스마트스토어 · 국문판 엑셀 템플릿</span>
+      <h3>네이버 스마트스토어 — PixelNoteStudio 국문 템플릿</h3>
+      <p>전월세·주담대 트래커를 포함한 국문 엑셀 템플릿을 스마트스토어에서도 만나볼 수 있습니다.</p>
+      <a class="go" href="https://smartstore.naver.com/pixelnotestudio" target="_blank" rel="noopener">스마트스토어 보기 →</a>
+    </div>
+    <div class="offer-card">
+      <span class="tag">무료 계산기 모음</span>
+      <h3>셀러 마진·배달 수수료·연봉 실수령·연말정산 등 무료 웹 계산기 9종</h3>
+      <p>회원가입·서버 없이 브라우저에서만 계산하는 단일 HTML 무료 툴 모음입니다.</p>
+      <a class="go" href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">무료 계산기 랜딩 보기 →</a>
+    </div>
+  </div>
+
+  <footer>
+    <b>PixelNoteStudio</b> · 2027 전월세·주담대 갈아타기·월세 세액공제 계산기 (무료)<br>
+    무료 계산기 모음: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a><br>
+    참고용 추정입니다 — 세무·법률·금융 조언이 아닙니다.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var raw = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  var nn = function(id){ return Math.max(0, raw(id)); };
+  var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var fmtS = function(n){ var r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('ko-KR') + '원'; };
+  var pct = function(r){ return (Math.round(r * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
+
+  var CAP = 10000000;
+
+  // ---------- shared assumptions ----------
+  function shared(){
+    var gross = nn('grossSalary');
+    var opp = Math.min(100, Math.max(0, raw('oppRate')));
+    return {
+      gross: gross, opp: opp,
+      household: $('chkHousehold').checked,
+      housing: $('chkHousing').checked,
+      contract: $('chkContract').checked,
+      salaryInputOk: gross >= 1,
+      salaryInRange: gross >= 1 && gross <= 80000000
+    };
+  }
+
+  function salaryBracket(gross){
+    if (gross >= 1 && gross <= 55000000) return 17;
+    if (gross > 55000000 && gross <= 80000000) return 15;
+    return 0;
+  }
+
+  function rentCredit(monthlyRent, s){
+    var annual = monthlyRent * 12;
+    var base = Math.min(annual, CAP);
+    var rate = salaryBracket(s.gross);
+    var salaryOk = s.salaryInRange;
+    var eligible = salaryOk && s.household && s.housing && s.contract;
+    var credit = eligible ? Math.round(base * rate / 100) : 0;
+    var local = Math.round(credit * 0.1);
+    var total = credit + local;
+    var monthly = Math.round(total / 12);
+    return {annual:annual, base:base, rate:rate, eligible:eligible, salaryOk:salaryOk,
+            credit:credit, local:local, total:total, monthly:monthly,
+            capMax: eligible ? Math.round(CAP * rate / 100 * 1.1) : 0};
+  }
+
+  // ---------- tab 1 : rent vs jeonse vs buy ----------
+  function computeTab1(s){
+    var jDep = nn('jDeposit'), jLoanIn = nn('jLoan'), jRate = Math.min(30, Math.max(0, raw('jRate'))), jMaint = nn('jMaint');
+    var jLoan = Math.min(jLoanIn, jDep);
+    var jEquity = jDep - jLoan;
+    var jOpp = Math.round(jEquity * s.opp / 100 / 12);
+    var jInt = Math.round(jLoan * jRate / 100 / 12);
+    var jeonse = jOpp + jInt + jMaint;
+
+    var rDep = nn('rDeposit'), rRent = nn('rRent'), rMaint = nn('rMaint');
+    var wOpp = Math.round(rDep * s.opp / 100 / 12);
+    var rc = rentCredit(rRent, s);
+    var wolse = wOpp + rRent + rMaint - rc.monthly;
+
+    var bPrice = nn('bPrice'), bLoanIn = nn('bLoan'), bRate = Math.min(30, Math.max(0, raw('bRate')));
+    var bTerm = Math.max(0, Math.round(raw('bTerm'))), bMaint = nn('bMaint'), bHold = nn('bHold');
+    var bLoan = Math.min(bLoanIn, bPrice);
+    var bEquity = bPrice - bLoan;
+    var bOpp = Math.round(bEquity * s.opp / 100 / 12);
+    var bInt = Math.round(bLoan * bRate / 100 / 12);
+    var bHoldM = Math.round(bHold / 12);
+    var buy = bOpp + bInt + bMaint + bHoldM;
+    var bPmt = 0, bPrincipal = 0;
+    if (bLoan >= 1 && bTerm >= 1) {
+      var mr = bRate / 100 / 12, n = bTerm * 12;
+      bPmt = mr > 0 ? (bLoan * mr / (1 - Math.pow(1 + mr, -n))) : (bLoan / n);
+      bPrincipal = Math.max(0, bPmt - bLoan * mr);
+    }
+
+    var o = {jDep:jDep, jLoanIn:jLoanIn, jLoan:jLoan, jRate:jRate, jMaint:jMaint, jEquity:jEquity,
+             jOpp:jOpp, jInt:jInt, jeonse:jeonse,
+             rDep:rDep, rRent:rRent, rMaint:rMaint, wOpp:wOpp, rc:rc, wolse:wolse,
+             bPrice:bPrice, bLoanIn:bLoanIn, bLoan:bLoan, bRate:bRate, bTerm:bTerm, bMaint:bMaint, bHold:bHold,
+             bEquity:bEquity, bOpp:bOpp, bInt:bInt, bHoldM:bHoldM, buy:buy, bPmt:bPmt, bPrincipal:bPrincipal};
+    var arr = [
+      {key:'jeonse', name:'전세', cost:jeonse},
+      {key:'wolse', name:'월세', cost:wolse},
+      {key:'buy', name:'매매', cost:buy}
+    ];
+    arr.sort(function(a, b){ return a.cost - b.cost; });
+    o.ranked = arr;
+    o.lowest = arr[0];
+    return o;
+  }
+
+  function setWarn(id, html, info){
+    var w = $(id);
+    if (!html){ w.className = 'warn'; w.innerHTML = ''; return; }
+    w.className = 'warn show' + (info ? ' info' : '');
+    w.innerHTML = html;
+  }
+
+  function renderTab1(s){
+    var o = computeTab1(s);
+    var warns = [];
+    if (o.jLoanIn > o.jDep) warns.push('전세자금대출이 전세 보증금보다 커서 <b>보증금 한도</b>로 계산했어요.');
+    if (o.bLoanIn > o.bPrice) warns.push('주담대가 매매가보다 커서 <b>매매가 한도</b>로 계산했어요.');
+    setWarn('warn1', warns.join(' '), true);
+
+    var lowest = o.lowest;
+    $('t1BigName').textContent = lowest.name;
+    $('t1BigNum').textContent = fmt(lowest.cost);
+    var second = o.ranked[1], third = o.ranked[2];
+    if (second.cost - lowest.cost === 0 && third.cost - lowest.cost === 0) {
+      $('t1Sub').innerHTML = lowest.cost <= 0
+        ? '금액을 입력하면 세 가지 선택의 월 실질 주거비를 비교합니다.'
+        : ('세 가지 선택이 월 <b>' + fmt(lowest.cost) + '</b>으로 같아요.');
+    } else {
+      $('t1Sub').innerHTML = lowest.name + '가 ' + second.name + '보다 월 <b>' + fmt(second.cost - lowest.cost) + '</b>, ' + third.name + '보다 월 <b>' + fmt(third.cost - lowest.cost) + '</b> 적어요. · 연간 ' + fmt(lowest.cost * 12) + ' 절약';
+    }
+
+    // metric cards
+    var cards = {jeonse:['t1CardJ','t1Jeonse','t1JeonseSub'], wolse:['t1CardW','t1Wolse','t1WolseSub'], buy:['t1CardB','t1Buy','t1BuySub']};
+    ['jeonse','wolse','buy'].forEach(function(k){
+      var idx = 0; for (var i = 0; i < o.ranked.length; i++){ if (o.ranked[i].key === k) idx = i; }
+      var c = cards[k];
+      $(c[0]).className = 'metric' + (idx === 0 ? ' first' : '');
+      $(c[1]).textContent = fmt(o[k]);
+      $(c[2]).textContent = (idx === 0 ? '1위 · 가장 저렴' : (idx + 1) + '위 · 1위보다 +' + fmt(o[k] - lowest.cost) + '');
+    });
+
+    // bars
+    var maxCost = Math.max(o.jeonse, o.wolse, o.buy, 1);
+    var barKeys = [['jeonse','barRowJ','barJeonse','barJeonseV'],['wolse','barRowW','barWolse','barWolseV'],['buy','barRowB','barBuy','barBuyV']];
+    barKeys.forEach(function(b){
+      $(b[2]).style.width = Math.max(0, Math.min(100, o[b[0]] / maxCost * 100)) + '%';
+      $(b[3]).textContent = fmt(o[b[0]]);
+      $(b[1]).className = 'brow' + (o[b[0]] === lowest.cost ? ' first' : '');
+    });
+
+    // jeonse breakdown
+    $('rJOppSub').textContent = '자기자본 ' + fmt(o.jEquity) + ' × ' + pct(s.opp) + ' ÷ 12';
+    $('rJOpp').textContent = fmt(o.jOpp);
+    $('rJIntSub').textContent = o.jLoan > 0 ? (fmt(o.jLoan) + ' × ' + pct(o.jRate) + ' ÷ 12') : '대출 없음';
+    $('rJInt').textContent = fmt(o.jInt);
+    $('rJMaint').textContent = fmt(o.jMaint);
+    $('rJTotal').textContent = fmt(o.jeonse);
+
+    // wolse breakdown
+    $('rWOppSub').textContent = '보증금 ' + fmt(o.rDep) + ' × ' + pct(s.opp) + ' ÷ 12';
+    $('rWOpp').textContent = fmt(o.wOpp);
+    $('rWRent').textContent = fmt(o.rRent);
+    $('rWMaint').textContent = fmt(o.rMaint);
+    if (o.rc.monthly > 0) {
+      $('rWCredit').textContent = '−' + fmt(o.rc.monthly);
+      $('rWCredit').className = 'rv g';
+      $('rWCreditSub').textContent = '연 ' + fmt(o.rc.total) + ' ÷ 12 (총급여 ' + pct(o.rc.rate) + ' 구간 · 지방세 포함)';
+    } else {
+      $('rWCredit').textContent = '0원';
+      $('rWCredit').className = 'rv';
+      $('rWCreditSub').textContent = (s.salaryInRange && s.household && s.housing && s.contract)
+        ? '월세가 없어 공제액이 0원' : '요건 미충족 — 3번 탭에서 확인';
+    }
+    $('rWTotal').textContent = fmt(o.wolse);
+
+    // buy breakdown
+    $('rBOppSub').textContent = '자기자본 ' + fmt(o.bEquity) + ' × ' + pct(s.opp) + ' ÷ 12';
+    $('rBOpp').textContent = fmt(o.bOpp);
+    $('rBIntSub').textContent = o.bLoan > 0 ? (fmt(o.bLoan) + ' × ' + pct(o.bRate) + ' ÷ 12') : '대출 없음';
+    $('rBInt').textContent = fmt(o.bInt);
+    $('rBMaint').textContent = fmt(o.bMaint);
+    $('rBHold').textContent = fmt(o.bHoldM);
+    $('rBTotal').textContent = fmt(o.buy);
+
+    if (o.bPmt > 0) {
+      $('t1BuyNote').innerHTML = '참고 · 주담대 ' + fmt(o.bLoan) + ' · ' + pct(o.bRate) + ' · ' + o.bTerm + '년 원리금균등이면 월 <b>' + fmt(o.bPmt) + '</b>, 그중 첫 달 원금 <b>' + fmt(o.bPrincipal) + '</b>은 내 자산이 됩니다(비용에서 제외). 갚는 원금까지 포함하면 월 ' + fmt(o.buy + o.bPrincipal) + '이 나가는 셈이에요.';
+    } else if (o.bLoan > 0) {
+      $('t1BuyNote').textContent = '대출 기간(년)을 1 이상 입력하면 월 원리금(참고)을 계산합니다.';
+    } else {
+      $('t1BuyNote').textContent = '주담대가 없으면 자기자본 기회비용 + 관리비 + 보유비용만 계산합니다.';
+    }
+    $('t1Note').textContent = '기준: 월 단위, 기대수익률 ' + pct(s.opp) + ' · 세액공제는 지방소득세 포함 월 환산 · 원금 상환·시세차익·취득세는 제외한 참고용 추정입니다.';
+
+    return o;
+  }
+
+  // ---------- tab 2 : mortgage refinance ----------
+  function annuity(P, r, n){
+    var m = r > 0 ? (P * r / (1 - Math.pow(1 + r, -n))) : (P / n);
+    var bal = P, cum = 0, ints = [];
+    for (var k = 0; k < n; k++){
+      var i = bal * r;
+      ints.push(i);
+      bal -= (m - i);
+      cum += i;
+    }
+    return {pmt:m, totalInt:cum, ints:ints};
+  }
+
+  function computeTab2(){
+    var P = nn('refiBalance');
+    var oldRate = Math.min(30, Math.max(0, raw('refiOldRate')));
+    var newRate = Math.min(30, Math.max(0, raw('refiNewRate')));
+    var years = Math.max(0, Math.round(raw('refiYears')));
+    var n = years * 12;
+    var method = $('refiMethod').value;
+    var feeRate = Math.min(10, Math.max(0, raw('refiFeeRate')));
+    var extra = nn('refiExtra');
+    var fee = Math.round(P * feeRate / 100);
+    var cost = fee + extra;
+    var o = {P:P, oldRate:oldRate, newRate:newRate, years:years, n:n, method:method,
+             feeRate:feeRate, fee:fee, extra:extra, cost:cost,
+             valid: P >= 1 && n >= 1};
+    if (!o.valid) return o;
+    var mo = oldRate / 100 / 12, mn = newRate / 100 / 12;
+    var oldInt, newInt, monthlySaveFirst, totalIntDiff, be = null, oldPmt = 0, newPmt = 0;
+    if (method === 'bullet') {
+      oldInt = P * mo * n;
+      newInt = P * mn * n;
+      monthlySaveFirst = P * (mo - mn);
+      totalIntDiff = oldInt - newInt;
+      if (monthlySaveFirst > 1e-6) be = (cost <= 0) ? 0 : Math.ceil(cost / monthlySaveFirst - 1e-9);
+    } else {
+      var A = annuity(P, mo, n), B = annuity(P, mn, n);
+      oldPmt = A.pmt; newPmt = B.pmt;
+      oldInt = A.totalInt; newInt = B.totalInt;
+      monthlySaveFirst = A.ints[0] - B.ints[0];
+      totalIntDiff = oldInt - newInt;
+      if (totalIntDiff > 1e-6) {
+        if (cost <= 0) be = 0;
+        else {
+          var cum = 0;
+          for (var k = 0; k < n; k++){
+            cum += A.ints[k] - B.ints[k];
+            if (cum >= cost - 1e-6){ be = k + 1; break; }
+          }
+        }
+      }
+    }
+    o.oldPmt = oldPmt; o.newPmt = newPmt;
+    o.oldInt = oldInt; o.newInt = newInt;
+    o.monthlySaveFirst = monthlySaveFirst;
+    o.totalIntDiff = totalIntDiff;
+    o.be = be;
+    o.net = totalIntDiff - cost;
+    o.oldFirst = P * mo; o.newFirst = P * mn;
+    return o;
+  }
+
+  function renderTab2(){
+    var o = computeTab2();
+    var DASH = '—';
+    if (!o.valid) {
+      setWarn('warn2', '대출 잔액(1원 이상)과 남은 상환기간(1년 이상)을 입력하세요.', false);
+      $('t2BigNum').textContent = '계산 불가';
+      $('t2Result').querySelector('.rbig').className = 'rbig neg';
+      $('t2Badge').textContent = '입력 필요';
+      $('t2Sub').textContent = '대출 잔액과 남은 기간을 입력하면 손익분기 개월을 계산합니다.';
+      ['m2Monthly','m2Cost','m2IntDiff','m2Net','rOldFirst','rNewFirst','rMonthlySave','rOldPmt','rNewPmt','rPmtDiff','rOldInt','rNewInt','rIntDiff','rFee','rExtra','rCost','rNet'].forEach(function(id){ $(id).textContent = DASH; });
+      $('rBe').textContent = DASH;
+      $('rOldFirstSub').textContent = ''; $('rNewFirstSub').textContent = '';
+      $('rOldPmtSub').textContent = ''; $('rNewPmtSub').textContent = '';
+      $('rFeeSub').textContent = ''; $('rBeSub').textContent = '';
+      $('t2Note').textContent = '';
+      return;
+    }
+    var n = o.n;
+    var yr = Math.floor(n / 12), moLeft = n % 12;
+    var termTxt = (yr > 0 ? yr + '년' : '') + (moLeft > 0 ? ' ' + moLeft + '개월' : '');
+    var costZero = o.cost <= 0;
+
+    if (o.totalIntDiff <= 1e-6) {
+      setWarn('warn2', '신규 금리가 기존 금리보다 낮지 않아 이자 절감이 없습니다. 초기 비용 ' + fmt(o.cost) + '만 나갑니다.', false);
+      $('t2BigNum').textContent = '절감 없음';
+      $('t2Result').querySelector('.rbig').className = 'rbig neg';
+      $('t2Badge').textContent = '금리 역전 · 갈아타면 손해';
+      $('t2Sub').textContent = '기존 ' + pct(o.oldRate) + ' → 신규 ' + pct(o.newRate) + '. 금리가 더 낮을 때만 갈아타는 것이 유리합니다.';
+    } else if (costZero || o.be === 0) {
+      setWarn('warn2', '', true);
+      $('t2BigNum').textContent = '즉시 본전';
+      $('t2Result').querySelector('.rbig').className = 'rbig pos';
+      $('t2Badge').textContent = '갈아타기 이득';
+      $('t2Sub').innerHTML = '초기 비용 0원 — 첫 달부터 매달 <b>' + fmt(o.monthlySaveFirst) + '</b>씩 절약돼요. 남은 ' + termTxt + ' 총 순절감 <b>' + fmt(o.net) + '</b>.';
+    } else if (o.be === null) {
+      setWarn('warn2', '남은 기간 총 이자 절감액(' + fmt(o.totalIntDiff) + ')이 초기 비용(' + fmt(o.cost) + ')보다 적어 남은 기간 안에 회수하지 못합니다.', false);
+      $('t2BigNum').textContent = '회수 불가';
+      $('t2Result').querySelector('.rbig').className = 'rbig neg';
+      $('t2Badge').textContent = '손해';
+      $('t2Sub').textContent = '남은 ' + termTxt + ' 동안 총 절감 ' + fmt(o.totalIntDiff) + ' < 초기 비용 ' + fmt(o.cost) + '. 금리차가 더 크거나 남은 기간이 길어야 본전을 뽑습니다.';
+    } else {
+      setWarn('warn2', '', true);
+      $('t2BigNum').textContent = o.be + '개월';
+      $('t2Result').querySelector('.rbig').className = 'rbig pos';
+      var beYr = Math.floor(o.be / 12), beMo = o.be % 12;
+      var beTxt = beYr > 0 ? (beYr + '년 ' + (beMo > 0 ? beMo + '개월' : '')) : (o.be + '개월');
+      $('t2Badge').textContent = (o.be <= n ? '갈아타기 이득' : '기간 초과');
+      $('t2Sub').innerHTML = '<b>' + o.be + '개월</b>(' + beTxt + ') 뒤 본전 · 이후 매달 약 <b>' + fmt(o.monthlySaveFirst) + '</b> 절약 · 남은 ' + termTxt + ' 총 순절감 <b>' + fmt(o.net) + '</b>';
+    }
+    if (o.totalIntDiff <= 1e-6) setWarn('warn2', '신규 금리가 기존 금리보다 낮지 않아 이자 절감이 없습니다. 초기 비용 ' + fmt(o.cost) + '만 나갑니다.', false);
+
+    // metrics
+    $('m2Monthly').textContent = fmtS(o.monthlySaveFirst);
+    $('m2Cost').textContent = fmt(o.cost);
+    $('m2IntDiff').textContent = fmtS(o.totalIntDiff);
+    $('m2Net').textContent = fmtS(o.net);
+    $('m2Net').style.color = o.net < 0 ? 'var(--red)' : '';
+    $('m2IntDiff').style.color = o.totalIntDiff < 0 ? 'var(--red)' : '';
+
+    // rows
+    $('rOldFirstSub').textContent = fmt(o.P) + ' × ' + pct(o.oldRate) + ' ÷ 12';
+    $('rOldFirst').textContent = fmt(o.oldFirst);
+    $('rNewFirstSub').textContent = fmt(o.P) + ' × ' + pct(o.newRate) + ' ÷ 12';
+    $('rNewFirst').textContent = fmt(o.newFirst);
+    $('rMonthlySave').textContent = fmtS(o.monthlySaveFirst);
+    $('rMonthlySave').className = 'rv ' + (o.monthlySaveFirst < 0 ? 'r' : 'g');
+
+    if (o.method === 'annuity') {
+      $('rOldPmtSub').textContent = '원리금균등 · 월 금리 ' + pct(o.oldRate) + ' · ' + n + '개월';
+      $('rNewPmtSub').textContent = '원리금균등 · 월 금리 ' + pct(o.newRate) + ' · ' + n + '개월';
+      $('rOldPmt').textContent = fmt(o.oldPmt);
+      $('rNewPmt').textContent = fmt(o.newPmt);
+      $('rPmtDiff').textContent = fmtS(o.oldPmt - o.newPmt);
+    } else {
+      $('rOldPmtSub').textContent = '만기일시 — 매달 이자만 납부, 만기에 원금';
+      $('rNewPmtSub').textContent = '만기일시 — 매달 이자만 납부, 만기에 원금';
+      $('rOldPmt').textContent = fmt(o.oldFirst);
+      $('rNewPmt').textContent = fmt(o.newFirst);
+      $('rPmtDiff').textContent = fmtS(o.monthlySaveFirst);
+    }
+    $('rOldInt').textContent = fmt(o.oldInt);
+    $('rNewInt').textContent = fmt(o.newInt);
+    $('rIntDiff').textContent = fmtS(o.totalIntDiff);
+    $('rIntDiff').className = 'rv ' + (o.totalIntDiff < 0 ? 'r' : 'g');
+    $('rFeeSub').textContent = '잔액 ' + fmt(o.P) + ' × ' + pct(o.feeRate);
+    $('rFee').textContent = fmt(o.fee);
+    $('rExtra').textContent = fmt(o.extra);
+    $('rCost').textContent = fmt(o.cost);
+    if (o.be === null) {
+      $('rBe').textContent = '회수 불가';
+      $('rBe').className = 'rv r';
+      $('rBeSub').textContent = '남은 기간 ' + n + '개월 안에 초기 비용을 넘지 못함';
+    } else {
+      $('rBe').textContent = o.be + '개월' + (o.be > 0 ? ' (' + (o.be / 12 >= 1 ? (Math.round(o.be / 12 * 10) / 10) + '년' : o.be + '개월') + ')' : '');
+      $('rBe').className = 'rv ' + (o.totalIntDiff > 0 ? 'g' : 'r');
+      $('rBeSub').textContent = o.be === 0 ? '초기 비용 0원 — 즉시 본전' : '초기 비용 ' + fmt(o.cost) + ' ÷ 누적 월 절감액';
+    }
+    $('rNet').textContent = fmtS(o.net);
+    $('rNet').className = 'rv ' + (o.net < 0 ? 'r' : 'g');
+
+    var methodTxt = o.method === 'annuity' ? '원리금균등분할상환' : '만기일시상환';
+    $('t2Note').textContent = '기준: 대출 잔액 ' + fmt(o.P) + ' · ' + pct(o.oldRate) + ' → ' + pct(o.newRate) + ' · 남은 ' + termTxt + ' · ' + methodTxt + ' · 수수료율 ' + pct(o.feeRate) + ' + 부대비용 ' + fmt(o.extra) + '. 실제 수수료·우대금리·변동금리 구조는 은행에서 확인하세요.';
+    return o;
+  }
+
+  // ---------- tab 3 : monthly rent tax credit ----------
+  function renderTab3(s){
+    var rent = nn('rentMonthly');
+    var rc = rentCredit(rent, s);
+    var markOf = function(el, ok){ el.className = 'check-item' + (ok ? '' : ' bad'); el.querySelector('.mark').textContent = ok ? '✓' : '✗'; };
+
+    // checklist
+    var salaryOk = s.salaryInRange;
+    markOf($('ckSalary'), salaryOk);
+    $('ckSalaryD').textContent = !s.salaryInputOk ? '총급여를 입력하세요.' :
+      (salaryOk ? ('현재 ' + fmt(s.gross) + ' · ' + rc.rate + '% 구간') : ('현재 ' + fmt(s.gross) + ' · 8,000만 원 초과 — 대상 아님'));
+    markOf($('ckHousehold'), s.household);
+    $('ckHouseholdD').textContent = s.household ? '세대 전체 무주택 · 세대주 또는 세대주가 공제를 받지 않는 세대원' : '무주택 세대주 요건을 충족해야 합니다.';
+    markOf($('ckHousing'), s.housing);
+    $('ckHousingD').textContent = s.housing ? '주거용 오피스텔·고시원 포함 · 기준시가는 계약 체결일 기준' : '국민주택규모 초과이면서 기준시가 4억 원을 넘으면 대상이 아닙니다.';
+    markOf($('ckContract'), s.contract);
+    $('ckContractD').textContent = s.contract ? '본인 또는 기본공제대상자 명의 계약 · 계좌이체 등 지급 증빙 필요' : '계약자 명의와 전입신고 주소가 맞아야 합니다. 전입신고하면 해결됩니다.';
+
+    // warnings
+    if (!s.salaryInputOk) {
+      setWarn('warn3', '맨 위 공통 가정의 <b>연간 총급여</b>를 입력하세요.', false);
+    } else if (!rc.eligible) {
+      var why = [];
+      if (!s.salaryInRange) why.push('총급여 8,000만 원 초과');
+      if (!s.household) why.push('무주택 세대주 요건 미충족');
+      if (!s.housing) why.push('주택 요건(국민주택규모 또는 기준시가 4억 원 이하) 미충족');
+      if (!s.contract) why.push('계약자 명의·전입신고 주소 불일치');
+      setWarn('warn3', '월세 세액공제 대상이 아닙니다: <b>' + why.join(' · ') + '</b>', false);
+    } else {
+      setWarn('warn3', '', true);
+    }
+
+    // result banner
+    var rbig = $('t3Result').querySelector('.rbig');
+    if (rc.eligible) {
+      $('t3BigNum').textContent = fmt(rc.total);
+      rbig.className = 'rbig pos';
+      $('t3Badge').textContent = '대상 · ' + rc.rate + '% 구간';
+      $('t3Sub').innerHTML = '국세 세액공제 <b>' + fmt(rc.credit) + '</b> + 지방소득세 <b>' + fmt(rc.local) + '</b> · 월 환산 약 <b>' + fmt(rc.monthly) + '</b> · 최대 절세액 ' + fmt(rc.capMax);
+    } else {
+      $('t3BigNum').textContent = fmt(0);
+      rbig.className = 'rbig neg';
+      $('t3Badge').textContent = '대상 아님';
+      $('t3Sub').textContent = !s.salaryInputOk ? '연간 총급여를 입력하면 공제 구간을 판정합니다.' : '아래 체크리스트의 ✗ 항목을 보완해도 요건에 따라 대상 여부가 달라집니다.';
+    }
+
+    // metrics
+    $('m3Rate').textContent = rc.eligible ? (rc.rate + '%') : (rc.rate > 0 ? rc.rate + '% (요건 미충족)' : '대상 아님');
+    $('m3Base').textContent = fmt(rc.base);
+    $('m3Credit').textContent = fmt(rc.credit);
+    $('m3Max').textContent = fmt(rc.capMax);
+    $('m3Credit').style.color = rc.eligible ? '' : 'var(--muted)';
+
+    // rows
+    $('rAnnualRent').textContent = fmt(rc.annual);
+    $('rCap').textContent = fmt(CAP);
+    $('rBase').textContent = fmt(rc.base);
+    $('rRateRow').textContent = rc.rate > 0 ? (rc.rate + '%') : '대상 아님';
+    $('rRateRowSub').textContent = !s.salaryInputOk ? '총급여 입력 필요' : (rc.rate === 17 ? '총급여 5,500만 원 이하' : (rc.rate === 15 ? '총급여 5,500만 ~ 8,000만 원' : '총급여 8,000만 원 초과'));
+    $('rCredit').textContent = fmt(rc.credit);
+    $('rLocal').textContent = fmt(rc.local);
+    $('rTotal').textContent = fmt(rc.total);
+    $('rMonthly').textContent = fmt(rc.monthly);
+
+    if (!rc.eligible) {
+      $('t3Note').textContent = '요건을 모두 충족하면 공제 대상 월세액 ' + fmt(rc.base) + ' × ' + (rc.rate || 15) + '% = 연 ' + fmt(Math.round(rc.base * (rc.rate || 15) / 100)) + ' (지방소득세 별도)까지 받을 수 있습니다.';
+    } else if (rc.annual > CAP) {
+      $('t3Note').textContent = '연간 월세 ' + fmt(rc.annual) + ' 중 한도 초과 ' + fmt(rc.annual - CAP) + '은 공제 대상에서 빠집니다. 공제 대상은 연 ' + fmt(CAP) + '까지입니다.';
+    } else {
+      $('t3Note').textContent = '한도 ' + fmt(CAP) + '까지 연 ' + fmt(CAP - rc.annual) + ' 여유가 있어요 (월 약 ' + fmt(Math.round((CAP - rc.annual) / 12)) + '을 더 내도 한도 안).';
+    }
+    return rc;
+  }
+
+  // ---------- tabs ----------
+  function activate(panelId){
+    ['panel1','panel2','panel3'].forEach(function(pid){
+      var on = pid === panelId;
+      $(pid).className = 'panel' + (on ? ' active' : '');
+      $('tabBtn' + pid.slice(-1)).setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ activate(btn.getAttribute('data-tab')); });
+  });
+
+  // ---------- chips & inputs ----------
+  document.querySelectorAll('.chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = $(btn.getAttribute('data-target'));
+      t.value = btn.getAttribute('data-val');
+      renderAll();
+    });
+  });
+  document.querySelectorAll('input[type=number]').forEach(function(inp){
+    inp.addEventListener('input', renderAll);
+    inp.addEventListener('change', renderAll);
+  });
+  document.querySelectorAll('input[type=checkbox]').forEach(function(inp){
+    inp.addEventListener('change', renderAll);
+  });
+  $('refiMethod').addEventListener('change', renderAll);
+
+  function renderAll(){
+    var s = shared();
+    renderTab1(s);
+    renderTab2();
+    renderTab3(s);
+  }
+
+  renderAll();
+  window.__housing = { shared: shared, rentCredit: rentCredit, computeTab1: computeTab1, computeTab2: computeTab2 };
+})();
+</script>
+</body>
+</html>
