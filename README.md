@@ -1,4 +1,4 @@
-# Salary Take-Home, Freelance Rate, Creator Fee, Tax, Seller & Delivery Calculators
+# 10 Free Browser Calculators + 8 Excel Trackers ($1.99) — PixelNoteStudio
 
 [![Live demo — GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-1e7a58?style=for-the-badge)](https://pixelnotestudio.github.io/seller-delivery-calculators/)
 [![itch.io — Calculator #1](https://img.shields.io/badge/itch.io-Seller%20%26%20Freelancer%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator)
@@ -8,10 +8,15 @@
 [![itch.io — Calculator #5](https://img.shields.io/badge/itch.io-Freelance%20Rate%20%26%20Quote%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/freelance-rate-calculator)
 [![itch.io — Calculator #6](https://img.shields.io/badge/itch.io-Salary%20Take--Home%20%26%20Severance%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/salary-take-home-calculator)
 [![itch.io — Calculator #7](https://img.shields.io/badge/itch.io-Year--End%20Tax%20Refund%20%26%20Card%20Golden%20Ratio%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/yearend-tax-refund-calculator)
-[![Gumroad — Excel & Notion $7–$9](https://img.shields.io/badge/Gumroad-Excel%20%26%20Notion%20%247--%249-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
-[![Ko-fi Shop — $4.99–$9](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%244.99--%249-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
+[![itch.io — Calculator #8](https://img.shields.io/badge/itch.io-Break--Even%20%28BEP%29%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/bep-calculator)
+[![itch.io — Calculator #9](https://img.shields.io/badge/itch.io-Housing%20Cost%20%26%20Mortgage%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/housing-mortgage-tax-calculator)
+[![itch.io — Calculator #10](https://img.shields.io/badge/itch.io-Savings%20%26%20Emergency%20Fund%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/savings-goal-calculator)
+[![Gumroad — 8 Excel Trackers at $1.99](https://img.shields.io/badge/Gumroad-8%20Excel%20Trackers%20at%20%241.99-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
+[![Ko-fi Shop — templates $1.99–$2.99](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%241.99--%242.99-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
 
-Seven free, single-file HTML calculators: Korean 2026 year-end tax refund with credit-card golden ratio and December tax-saving actions — Korean salary take-home pay with the 4 major insurances, income tax and severance — freelance hourly rate, project quote and 3-milestone split — creator fees and net profit for Gumroad, Etsy, Payhip, Ko-fi, Stripe and PayPal — plus Korean VAT (general & simplified), 3.3% freelancer income tax and estimated refund, platform fees, withholding tax, delivery-app commissions and break-even math. No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
+Ten free, single-file HTML calculators for the back office of a one-person business: **seller margin, delivery-app fees, VAT & 3.3% freelancer income tax, creator fees (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal), freelance hourly rate & project quote, Korean salary take-home with 4 insurances & severance, 2026 year-end tax refund & credit-card golden ratio, fixed-cost break-even (BEP) sales, Korean housing cost (jeonse vs rent vs buy, mortgage refinance break-even, monthly-rent tax credit), and 2027 savings goal, compound growth & emergency fund** (KR/EN). No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
+
+If you want to keep your numbers, **8 Excel trackers are $1.99 each** (launch specials from $0.99 to $2.99) on [Gumroad](https://pixelnotestudio.gumroad.com), [Payhip](https://payhip.com/PixelNoteStudio) and [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop).
 
 ## ▶ Live calculators
 
@@ -24,8 +29,11 @@ Seven free, single-file HTML calculators: Korean 2026 year-end tax refund with c
 | 5 | **2027 Freelance Hourly Rate & Project Quote Calculator** (English) — target annual take-home, tax rate, monthly fixed costs (software, health, office), billable hours per week, weeks off, project scope buffer %; minimum hourly rate, recommended rate, fixed-price project quote and 3-milestone split (30% / 40% / 30%), rate comparison at 15–40 billable hours/week | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/freelance-rate-calculator/) | [itch.io](https://pixelnotestudio.itch.io/freelance-rate-calculator) | [`freelance-rate-calculator/index.html`](freelance-rate-calculator/index.html) |
 | 6 | **2027 연봉·월급 실수령액 & 4대보험·퇴직금 계산기** (Korean) — annual or monthly salary, monthly tax-free allowance (₩200,000 meal allowance), dependents 1–11, severance separate/included; National Pension 10% (5% employee, cap ₩6.59M), Health 7.19%, Long-term care 13.90% of health premium, Employment 2.0% (1.0% employee; 0.9% current toggle); work income deduction, basic deduction, earned income tax credit (55% / 30% + caps), standard credit ₩130,000, local income tax 10%; monthly take-home, deduction breakdown, estimated severance, ₩30M–₩100M comparison table | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/salary-calculator/) | [itch.io](https://pixelnotestudio.itch.io/salary-take-home-calculator) | [`salary-calculator/index.html`](salary-calculator/index.html) |
 | 7 | **2026년 귀속 연말정산 환급 & 카드 황금비율 계산기** (Korean) — gross salary, dependents, children, optional prepaid tax (auto-estimated); credit-card deduction: 25% threshold, 15% credit / 30% debit &amp; cash receipt / 40% traditional market &amp; transit, base limit 300/250만 with per-child add-on (₩50만/25만 each, max ₩100만/50만, 2026 rule), extra limit 300/200만; tax credits: pension savings &amp; IRP (₩6M/₩9M cap, 16.5%/13.2% incl. local tax), monthly rent (17%/15%, ₩10M cap), medical (3% threshold), education 15%, donations 15%/30%, earned income credit, standard credit; card golden ratio (credit card to the threshold, then debit), six December 31 tax-saving actions; estimated refund or extra payment incl. 10% local income tax | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/yearend-tax-calculator/) | [itch.io](https://pixelnotestudio.itch.io/yearend-tax-refund-calculator) | [`yearend-tax-calculator/index.html`](yearend-tax-calculator/index.html) |
+| 8 | **2027 고정비·손익분기점(BEP) & 목표매출 계산기** (Korean) — monthly fixed costs (rent, maintenance, labor, subscriptions) + variable cost % + average ticket + business days; contribution margin, monthly & daily break-even sales, customers or orders per month and day, target-profit sales, current-sales gap, and 4 what-if levers (fixed −10%, variable −5%p, ticket +10%, target +₩1M) | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/bep-calculator/) | [itch.io](https://pixelnotestudio.itch.io/bep-calculator) | [`bep-calculator/index.html`](bep-calculator/index.html) |
+| 9 | **전월세·주담대 갈아타기·월세 세액공제 계산기** (Korean) — monthly real housing cost for jeonse, monthly rent and buying (deposit opportunity cost + loan interest + maintenance − rent tax credit), mortgage refinance break-even (old vs new rate, prepayment fee, closing costs → break-even month, total interest saved), 2026 monthly-rent tax credit (17% / 15%, ₩10M cap) with a 4-point eligibility check | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/housing-calculator/) | [itch.io](https://pixelnotestudio.itch.io/housing-mortgage-tax-calculator) | [`housing-calculator/index.html`](housing-calculator/index.html) |
+| 10 | **2027 Savings, Compound & Emergency Fund Calculator** (Korean / English) — months to a savings goal from initial deposit + monthly saving × annual rate (monthly compounding or simple interest), 15.4% interest tax / 9.9% ISA / 0% tax-free, after-tax balance and interest, inflation-adjusted real value and real-goal month, emergency fund target for 3 / 6 / 9 / 12 months of essentials with gap and months to fill, yearly chart & table | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/savings-calculator/) | [itch.io](https://pixelnotestudio.itch.io/savings-goal-calculator) | [`savings-calculator/index.html`](savings-calculator/index.html) |
 
-> Calculators 1–3, 6 and 7 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT, 3.3% withholding and 2027 salary withholding). Calculators 4–5 are in English for global creator platforms and freelancers. The code is plain HTML/CSS/JS and easy to translate.
+> Calculators 1–3 and 6–9 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT, 3.3% withholding, Korean salary withholding, BEP, Korean housing and annual tax rules). Calculators 4–5 are in English for global creator platforms and freelancers; calculator 10 is in both Korean and English. The code is plain HTML/CSS/JS and easy to translate.
 
 ## What the calculators do
 
@@ -95,7 +103,6 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - Default example: ₩50,000,000 annual, ₩200,000 tax-free, 1 dependent, severance separate, 3 years → monthly ₩4,166,667; 4 insurances ₩400,411 (pension ₩198,330 · health ₩142,601 · long-term care ₩19,820 · employment ₩39,660); monthly tax ₩246,446; **monthly take-home ₩3,519,810 (84.5%)**; severance ₩12,500,000
 - ₩30,000,000 → ₩2,236,862/mo (89.5%) · ₩40,000,000 → ₩2,888,138 (86.6%) · ₩60,000,000 → ₩4,145,264 (82.9%) · ₩80,000,000 → ₩5,310,660 (79.7%) · ₩100,000,000 → ₩6,469,868 (77.6%)
 
-
 ### 7. 2026년 귀속 연말정산 환급 & 카드 황금비율 계산기 (Korean)
 
 - Inputs: gross salary (annual, excluding tax-free), dependents 1–11, children 0 / 1 / 2+ (card limit add-on), optional prepaid tax (blank → auto-estimated); credit card, debit card & cash receipts, traditional market, transit spending; pension savings, IRP / retirement pension extra, monthly rent (no-home householder), medical, education, donations
@@ -103,26 +110,52 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - 2026 rules: credit card deduction threshold = 25% of gross salary; rates 15% credit card, 30% debit card / cash receipt, 40% traditional market & transit; base limit ₩3M (≤₩70M) / ₩2.5M (>₩70M) plus ₩500k per child (≤₩70M) or ₩250k (>₩70M), max ₩1M / ₩500k for 2+ children (2026 amendment); extra limit ₩3M / ₩2M for market & transit; pension credit 15% / 12% (16.5% / 13.2% incl. local tax) on min(pension savings ₩6M + IRP, ₩9M); rent credit 17% (≤₩55M) / 15% (≤₩80M) up to ₩10M; medical 15% over 3% of gross salary; education 15%; donations 15% / 30% over ₩10M; earned income credit 55% / 30% with cap ₩740k → ₩200k; standard credit ₩130,000; local income tax 10%
 - Math: `card deduction = threshold-excess × rate`, threshold consumed in order credit card → debit/cash → market/transit; `base deduction = min(general, base limit)`, `extra = min(general − base limit, market/transit credit, extra limit)`; `tax base = gross − work deduction − basic deduction (₩1.5M × dependents) − employee pension deduction (estimated gross ÷ 12 × 5% × 12) − card deduction`; `output tax = base × 6–45% − progressive deduction`; `final tax = max(0, output tax − earned income credit − special credits − pension credit − rent credit)`; `refund = prepaid − (final tax + 10% local tax)`
 - Default example: gross ₩50,000,000, 1 dependent, credit ₩18,000,000, debit ₩4,000,000, market ₩1,000,000, transit ₩1,200,000, pension savings ₩3,000,000 → card deduction ₩2,905,000, tax credits ₩1,240,000, final tax ₩2,339,431, auto prepaid ₩3,313,756 → **estimated refund ₩974,325**; golden ratio "credit ₩12,500,000 + debit ₩9,500,000" → card deduction ₩3,730,000 (+₩825,000); pension room ₩6,000,000 → +₩990,000
-## Full versions (paid — Excel & Notion, $7–$9)
 
-The free web calculators are the funnel; the repeat-use workbooks and Notion templates live on Gumroad and Ko-fi:
+### 8. 2027 고정비·손익분기점(BEP) & 목표매출 계산기 (Korean)
 
-| Product | Price | Gumroad | Ko-fi |
-|---|---|---|---|
-| **2027 Freelancer & Solopreneur Notion OS** — 5 linked databases (clients, projects, tasks, revenue & expenses, meeting notes), VAT & invoice formulas | $9 | [Gumroad](https://pixelnotestudio.gumroad.com/l/notion-freelancer-os) | [Ko-fi](https://ko-fi.com/s/edc1eb5b24) |
-| **E-commerce Profit & Inventory Tracker + Seller Margin Pricing Guide** — Excel + printable PDF | $9 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027margin) | [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop) |
-| **2027 Budget & Expense Tracker** — Excel + printable PDF | $7 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027budget) | — |
-| **Freelancer Invoice & Payment Tracker** — Excel + printable PDF | $7 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027invoice) | — |
-| **2027 Habit & Routine Tracker** — Excel + printable PDF | $7 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027habit) | — |
-| **2027 Project & Meeting Notes Dashboard** — Excel + printable PDF | $8 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027project) | — |
-| **2027 Minimalist Planner** — 102 pages, A4 + US Letter PDF | $5 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027planner) | — |
-| **Minimal UI & HUD Icon Pack — 72 line icons** (free 16-icon starter on GitHub) | $4.99 | — | [Ko-fi](https://ko-fi.com/s/22220f5e75) · [itch.io](https://pixelnotestudio.itch.io/minimal-ui-hud-icon-pack) |
+- Inputs: monthly rent, maintenance, labor, other fixed costs (POS, insurance, subscriptions, loan interest), variable cost % (ingredients, delivery/card fees, packaging), average ticket, target net profit, business days per month, optional current monthly sales
+- Outputs: contribution margin, monthly & daily break-even sales, customers/orders needed per month and per day, target-profit sales and customers, current-sales profit or loss and the gap to break-even, and 4 what-if levers (fixed costs −10%, variable rate −5%p, average ticket +10%, target profit +₩1M)
+- Math: `contribution margin = 1 − variable %`; `monthly BEP = fixed costs ÷ contribution margin`; `daily BEP = monthly BEP ÷ business days`; `customers/day = ceil(monthly BEP ÷ average ticket ÷ business days)`; `target sales = (fixed costs + target profit) ÷ contribution margin`; `current profit = current sales × contribution margin − fixed costs`
+- Default example (neighborhood café): fixed ₩4,500,000, variable 35%, ticket ₩8,000, 26 days → **monthly BEP ₩6,923,077 · daily ₩266,272 · 34 customers/day**; target ₩2,000,000 → **₩10,000,000/month · ₩384,615/day · 49 customers/day**; current sales ₩5,000,000 → −₩1,250,000 (loss), 10 more customers/day to break even
+- Other examples: 1-person photo studio ₩1,235,294/month (2 customers/day) · nail shop ₩4,133,333 (5/day) · delivery-heavy restaurant ₩17,758,621 (53/day)
+
+### 9. 전월세·주담대 갈아타기·월세 세액공제 계산기 (Korean)
+
+- **Tab 1 — Jeonse vs monthly rent vs buying**: monthly real housing cost = deposit opportunity cost (equity × expected return ÷ 12) + loan interest + maintenance − rent tax credit; buying also includes annual holding costs (property tax, insurance, repairs); shows the monthly principal & interest payment and first-month principal separately
+- **Tab 2 — Mortgage refinance break-even**: loan balance, old rate, new rate, remaining years, repayment method (equal P&I / interest-only), prepayment fee %, closing costs → monthly interest saved, upfront cost, break-even month, total interest saved and net savings
+- **Tab 3 — 2026 monthly-rent tax credit**: 17% up to ₩55M gross salary / 15% up to ₩80M, ₩10M annual cap, national tax + 10% local income tax, monthly equivalent, and a 4-point eligibility check
+- Default example: jeonse ₩879,166 · monthly rent ₩1,140,000 · buying ₩1,646,667 a month (jeonse is ₩260,834 cheaper than rent and ₩767,501 cheaper than buying, ₩10,549,992 a year); refinance ₩300M 4.5% → 3.6%, 25 years, 0.7% fee + ₩500,000 → **break-even 12 months**, total interest saved ₩44,846,789, net ₩42,246,789; rent tax credit on ₩55M salary and ₩1,000,000 monthly rent → **₩1,870,000/year (₩155,833/month)**
+
+### 10. 2027 Savings, Compound & Emergency Fund Calculator (Korean / English)
+
+- Inputs: annual interest rate (default 4.5%), interest mode (monthly compounding / simple), interest income tax (15.4% standard / 9.9% ISA / 0% tax-free), inflation rate (default 2.5%); initial deposit (₩5,000,000), monthly saving (₩500,000), goal amount (₩30,000,000); emergency fund: monthly essentials (₩2,000,000), current emergency fund (₩2,000,000), target months (3 / 6 / 9 / 12)
+- Outputs: **months to goal** (year + month), after-tax balance, pre-tax and after-tax interest, tax paid, principal paid in, surplus over goal; inflation-adjusted **real value** in today's money and the month the goal is reached in real terms; yearly bar chart + table (year, principal, after-tax interest, after-tax balance); emergency fund target, months covered now, gap and months to fill
+- Math: monthly compounding `FV(n) = P₀ × (1+i)ⁿ + M × ((1+i)ⁿ − 1) ÷ i` (i = annual rate ÷ 12); simple `FV(n) = P₀ + M×n + P₀×i×n + M×i×n×(n−1)÷2`; `tax = interest × tax rate`; `after-tax = FV − tax`; `real value = after-tax ÷ (1 + inflation)^(n/12)`; `goal month = first n where after-tax ≥ goal` (1–1200 months, else "100+ years"); `emergency target = monthly essentials × months`
+- Default example (KR): ₩5,000,000 + ₩500,000/month at 4.5% monthly compounding, 15.4% tax, 2.5% inflation → **46 months (3 yr 10 mo)**, after-tax ₩30,530,592 (pre-tax interest ₩2,991,244 − tax ₩460,652 = after-tax interest ₩2,530,592), real value ₩27,773,274; reached in real terms in **51 months (4 yr 3 mo)**; emergency fund ₩12,000,000 for 6 months, currently 1.0 month covered, gap ₩10,000,000 → 20 months at ₩500,000/month
+- Other examples: simple 4.5% → 46 months / ₩30,371,444 · 0% → 50 months / ₩30,000,000 · tax 0% → 45 months / ₩30,377,329 · ISA 9.9% → 45 months / ₩30,092,473 · inflation 4% → real ₩26,268,832, real goal 4 yr 7 mo · no initial deposit → 55 months / ₩30,019,547 · ₩3M/month at 6% to ₩1B → 202 months (16 yr 10 mo) / ₩1,000,597,564 · simple 8%, ₩1M/month to ₩100M → 72 months / ₩100,476,640
+
+## Full versions — 8 Excel trackers at $1.99 (launch specials $0.99–$2.99)
+
+The free web calculators are the funnel; the repeat-use workbooks live on Gumroad, Payhip and Ko-fi:
+
+| Tracker | Price | Buy |
+|---|---|---|
+| **2027 Savings, Emergency Fund & Net Worth Tracker** — 9-sheet Excel: monthly savings & emergency fund log · 12 savings goals · emergency fund calculator · net worth (20 assets & 10 debts) · investment drift & rebalancing · deposits & maturity · fixed-cost cut simulator · 40-point checklist + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027wealth) · [Payhip](https://payhip.com/b/F8pGP) · [Ko-fi](https://ko-fi.com/s/9aee947701) |
+| **2027 Rent vs Buy, Housing Cost & Mortgage Tracker** — 8-sheet Excel: rent vs jeonse vs buy · 4-loan refinance break-even · 2026 Korean housing tax deductions · 24-month logs · 40-point move-in checklist + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027housing) · [Payhip](https://payhip.com/b/H06Uz) · [Ko-fi](https://ko-fi.com/s/cef366d96b) |
+| **2027 Job Search, Offer Comparison & Salary Negotiation Tracker** — 8-sheet Excel: application pipeline · interview tracker · total comp & offer comparison · counter-offer math · 20 negotiation scripts · networking · weekly goals + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027jobsearch) · [Payhip](https://payhip.com/b/SWrph) · [Ko-fi](https://ko-fi.com/s/73f79ce355) |
+| **2027 Creator Content Calendar & Social ROI Tracker** — 8-sheet Excel: content calendar · YouTube/Instagram/TikTok/Blog performance · views-to-ROI calculator · sponsorships · idea bank · hooks + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027content) · [Payhip](https://payhip.com/b/8FqBG) · [Ko-fi](https://ko-fi.com/s/d72f0173a9) |
+| **2027 Subscription Cancel & Monthly Budget Tracker** — 8-sheet Excel: 60-row subscription list · cancel priority · leak calculator · 12-month budget · savings goals + 8-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027sub) · [Payhip](https://payhip.com/b/dMr1x) · [Ko-fi](https://ko-fi.com/s/addbb57e77) |
+| **2027 Freelancer & Small Studio Client Pack** — 9-sheet Excel: quote · invoice · receivables & aging · milestones · dashboard + contract, SOW & receipt templates (14-page guide + DOCX) | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027clientpack) · [Payhip](https://payhip.com/b/tFabY) · [Ko-fi](https://ko-fi.com/s/5041af9413) |
+| **2027 Seller & Freelancer Quick-Start Sheet** — 3-sheet Excel: profit & margin dashboard · expense log · monthly summary + 3-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027quickstart) · [Payhip](https://payhip.com/b/wHqU1) · [Ko-fi](https://ko-fi.com/s/32602e215d) |
+| **2027 Tax Prep Quick-Check Bundle** — 41-point checklist + Q1–Q4 tax estimate (Excel) + 3-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027taxquick) · [Payhip](https://payhip.com/b/ROcpl) · [Ko-fi](https://ko-fi.com/s/3b31b978df) |
+
+**Launch specials ($0.99–$2.99):** 2027 E-Commerce Margin & Inventory Tracker **$0.99** ([Gumroad](https://pixelnotestudio.gumroad.com/l/2027margin)) · 2027 Freelancer & Solopreneur Notion OS **$2.99** ([Gumroad](https://pixelnotestudio.gumroad.com/l/notion-freelancer-os) · [Ko-fi](https://ko-fi.com/s/edc1eb5b24)) · 2027 Small Business Tax Prep & Expense Tracker **$2.99** ([Gumroad](https://pixelnotestudio.gumroad.com/l/2027tax) · [Payhip](https://payhip.com/b/lqQZY)) · 2027 Cafe, Restaurant & Small Shop Tracker **$2.99** ([Gumroad](https://pixelnotestudio.gumroad.com/l/2027shop) · [Payhip](https://payhip.com/b/ysvnF)) · 2027 Minimalist Budget & Expense Tracker **$2.99** ([Payhip](https://payhip.com/b/2dZAX)).
 
 More from PixelNoteStudio: [itch.io](https://pixelnotestudio.itch.io) · [Gumroad](https://pixelnotestudio.gumroad.com) · [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop) · [Payhip](https://payhip.com/PixelNoteStudio)
 
 ## Run locally
 
-No build step. Download or clone the repo and open either file:
+No build step. Download or clone the repo and open any file:
 
 ```
 seller-margin-calculator/index.html
@@ -132,18 +165,21 @@ creator-fee-calculator/index.html
 freelance-rate-calculator/index.html
 salary-calculator/index.html
 yearend-tax-calculator/index.html
+bep-calculator/index.html
+housing-calculator/index.html
+savings-calculator/index.html
 ```
 
 Or embed one in an iframe:
 
 ```html
-<iframe src="https://pixelnotestudio.github.io/seller-delivery-calculators/tax-calculator/" width="800" height="720" style="border:0" loading="lazy"></iframe>
+<iframe src="https://pixelnotestudio.github.io/seller-delivery-calculators/savings-calculator/" width="800" height="720" style="border:0" loading="lazy"></iframe>
 ```
 
 ## Repo layout
 
 ```
-index.html                        landing page (links to all calculators + store links)
+index.html                        landing page (links to all 10 calculators + 8 Excel trackers)
 seller-margin-calculator/
   index.html                      calculator #1 — seller margin + freelancer take-home
 delivery-fee-calculator/
@@ -158,6 +194,12 @@ salary-calculator/
   index.html                      calculator #6 — 2027 Korean salary take-home, 4 insurances, income tax & severance
 yearend-tax-calculator/
   index.html                      calculator #7 — 2026 year-end tax refund, card golden ratio & December tax-saving actions
+bep-calculator/
+  index.html                      calculator #8 — 2027 fixed-cost break-even (BEP) & target sales (Korean)
+housing-calculator/
+  index.html                      calculator #9 — jeonse vs rent vs buy, mortgage refinance break-even, rent tax credit (Korean)
+savings-calculator/
+  index.html                      calculator #10 — 2027 savings goal, compound growth & emergency fund (Korean / English)
 LICENSE                           MIT
 ```
 
