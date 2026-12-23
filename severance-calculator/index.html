@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 퇴직금 · 실업급여 · 연차수당 계산기 — 실수령 퇴직금과 구직급여 | PixelNoteStudio</title>
+<meta name="description" id="metaDesc" content="입사일·퇴사일과 최근 3개월 급여·상여금·연차수당을 넣으면 예상 퇴직금과 퇴직소득세·실수령액을 계산하고, 같은 평균임금·만 나이·고용보험 가입기간으로 실업급여(구직급여)와 미사용 연차수당까지 계산하는 무료 웹 계산기.">
+<meta property="og:title" content="2027 퇴직금 · 실업급여 · 연차수당 계산기">
+<meta property="og:description" content="퇴직금(세전·세후), 2026~2027 실업급여 상한·하한·소정급여일수, 미사용 연차수당 — 무료 계산기.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
+    --mint:#94c4ae; --mint-bg:#e4efea; --mint-line:#c7dfd4;
+    --gold:#debe82;
+    --text:#1f2328; --muted:#5f6b68; --line:#dde8e4;
+    --green:#1e7a58; --red:#c2413b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:22px 0 22px}
+  .hero .wrap{padding-bottom:0}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--mint);font-weight:700}
+  .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
+  .langsw{display:inline-flex;background:rgba(148,196,174,.14);border:1px solid rgba(148,196,174,.38);border-radius:999px;padding:3px;gap:2px}
+  .langsw button{border:0;background:transparent;color:#cfe2d9;font-family:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer;letter-spacing:.01em}
+  .langsw button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+  .hero h1{font-size:26px;line-height:1.28;margin:14px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:14px;color:#cfe2d9}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
+
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:18px 2px 8px}
+  .blocktitle{font-size:13px;font-weight:800;color:var(--ink);margin:16px 2px 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,34,.03)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field .inp{position:relative}
+  .field input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 34px 11px 12px;font-size:16px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .field input[type=date]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 10px;font-size:15px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;min-height:46px}
+  .field input:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .field input:disabled{opacity:.55;background:#f1f3f1}
+  .field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+  .field .hint{font-size:11px;color:#8a9692;line-height:1.35}
+  .hint{font-size:11px;color:#8a9692;line-height:1.4}
+
+  select.sel{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:15px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit}
+  select.sel:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#f7faf8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:active{background:var(--mint-bg)}
+
+  .check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;padding:2px 0}
+  .check input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);flex:none;margin:0}
+
+  .result{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;scroll-margin-top:78px}
+  .result::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .result .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .result .rbig{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .result .rbig.pos{color:#9fe3c2}
+  .result .rbig.neg{color:#f3b0a8}
+  .result .rsub{font-size:13px;color:#cfe2d9}
+  .result .rbadge{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb}
+  .result.light{background:#fff;border:1px solid var(--line);color:var(--text)}
+  .result.light::after{display:none}
+  .result.light .rlabel{color:var(--muted)}
+  .result.light .rbig{color:var(--ink)}
+  .result.light .rsub{color:var(--muted)}
+  .result.light .rbadge{background:var(--mint-bg);border-color:var(--mint-line);color:#2c6d59}
+  .result.light .rbadge.short{background:#fdecea;border-color:#f3c1bd;color:#8e2f2a}
+  .result.light .rbig.pos{color:var(--green)}
+  .result.light .rbig.neg{color:var(--red)}
+  .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
+  .warn.show{display:block}
+  .warn.info{background:#fbf6ea;border-color:#efe2c4;color:#7a5a1f}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3;min-height:15px}
+  .metric .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+  .metric .d{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600;line-height:1.35}
+  .metric.gold{background:#fbf6ea;border-color:#efe2c4}
+  .metric.gold .v{color:#7a5a1f}
+  .metric.first{border-color:#c7dfd4;background:#f3faf6}
+  .metric.first .v{color:var(--green)}
+
+  .rows{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f0;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .rk{color:var(--muted);min-width:0}
+  .row .rk small{display:block;font-size:11px;color:#93a09c}
+  .row .rv{font-weight:800;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .row .rv.g{color:var(--green)}
+  .row .rv.r{color:var(--red)}
+  .row.total .rk{color:var(--text);font-weight:700}
+  .row.total .rv{font-size:17px;color:var(--ink)}
+  .row.total .rv.g{color:var(--green)}
+  .row.total .rv.r{color:var(--red)}
+
+  .note{font-size:11.5px;color:#8a9692;line-height:1.55;margin:10px 2px 0}
+  details.ref{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+  details.ref summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:13px}
+  details.ref .formula{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap}
+  details.ref p{margin:8px 0 0;font-size:11.5px;color:#8a9692}
+  details.ref ul{margin:8px 0 0;padding-left:18px;font-size:12px}
+  details.ref li{margin-bottom:4px}
+  .tblwrap{overflow-x:auto}
+  table.ref-tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px}
+  table.ref-tbl th,table.ref-tbl td{padding:5px 6px;border-bottom:1px solid #eef2f0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.ref-tbl th:first-child,table.ref-tbl td:first-child{text-align:left}
+  table.ref-tbl th{color:var(--muted);font-weight:700;background:#f7faf8}
+
+  /* ---- language visibility ---- */
+  html[data-lang="ko"] .en-only,html[data-lang="en"] .ko-only{display:none}
+
+  /* ---- CTA ---- */
+  .cta-title{text-align:center;margin:26px 0 4px}
+  .cta-title .kicker{font-size:12px;letter-spacing:.12em;color:#8a7a52;font-weight:700}
+  .cta-title h2{font-size:20px;margin:4px 0 6px;color:var(--ink);line-height:1.35}
+  .cta-title p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .offer{display:flex;flex-direction:column;gap:12px}
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .offer-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2c6d59;background:var(--mint-bg);border:1px solid var(--mint-line);padding:3px 9px;border-radius:999px}
+  .offer-card.gold .tag{color:#7a5a1f;background:#fbf3df;border-color:#efdfbd}
+  .offer-card h3{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+  .offer-card p{font-size:13px;color:var(--muted);margin:0}
+  .offer-card .go{align-self:flex-start;margin-top:4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
+  .offer-card.gold .go{background:#8a6c2e}
+  .offer-card .go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:8px 13px}
+  .offer-card .go.alt.gold{background:#fbf6ea;color:#7a5a1f;border-color:#8a6c2e}
+  .offer-card .golinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+  .offer-card .golinks .go{margin-top:0}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#93a09c;line-height:1.7}
+  footer b{color:#5f6b68}
+  footer a{color:#5f6b68}
+
+  @media(max-width:420px){.result .rbig{font-size:25px}.hero h1{font-size:23px}.metric .v{font-size:15px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE SEVERANCE · UNEMPLOYMENT · LEAVE PAY CALCULATOR</div>
+      <div class="langsw" role="group" aria-label="Language / 언어">
+        <button type="button" id="btnLangKr" aria-pressed="true">한국어</button>
+        <button type="button" id="btnLangEn" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <h1 data-i18n-html="h1">2027 퇴직금 · 실업급여<br>연차수당 계산기</h1>
+    <p data-i18n="heroP">입사일·퇴사일과 최근 3개월 급여, 상여금·연차수당을 넣으면 예상 퇴직금과 퇴직소득세·실수령액을 계산합니다. 같은 평균임금·만 나이·고용보험 가입기간으로 실업급여(구직급여)를, 월 통상임금과 미사용 연차일수로 연차수당까지 한 페이지에서.</p>
+    <div class="badges"><span data-i18n="b1">무료 · 회원가입 없음</span><span data-i18n="b2">입력값은 브라우저 안에서만</span><span data-i18n="b3">모바일 지원</span><span data-i18n="b4">한국어 / English</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= STEP 0 : SERVICE PERIOD & PAY ================= -->
+  <div class="section-label" data-i18n="sec0Label">STEP 0 · 재직 기간과 최근 급여</div>
+  <div class="card">
+    <h2><span class="num">0</span><span data-i18n="sec0Title">재직 기간 · 최근 3개월 급여 · 상여금</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="hireDate" data-i18n="labHire">입사일</label>
+        <input type="date" id="hireDate" value="2022-03-01">
+      </div>
+      <div class="field">
+        <label for="leaveDate" data-i18n="labLeave">퇴사일 (이직일)</label>
+        <input type="date" id="leaveDate" value="2027-01-31">
+      </div>
+      <div class="field">
+        <label class="check" for="useDays"><input type="checkbox" id="useDays"><span data-i18n="chkUseDays">근속일수 직접 입력</span></label>
+        <div class="inp"><input type="number" id="serviceDays" inputmode="numeric" min="0" step="1" value="1798" disabled><span class="unit" data-i18n="unitDays">일</span></div>
+        <div class="hint" data-i18n="hintServiceDays">체크하면 입사일 대신 이 근속일수로 계산합니다.</div>
+      </div>
+      <div class="field">
+        <label for="wage3" data-i18n="labWage3">최근 3개월 급여 합계 (세전)</label>
+        <div class="inp"><input type="number" id="wage3" inputmode="numeric" min="0" step="100000" value="12600000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="wage3" data-val="9000000" data-i18n="chipW3a">300만×3</button>
+          <button type="button" class="chip" data-target="wage3" data-val="12000000" data-i18n="chipW3b">400만×3</button>
+          <button type="button" class="chip" data-target="wage3" data-val="15000000" data-i18n="chipW3c">500만×3</button>
+          <button type="button" class="chip" data-target="wage3" data-val="18000000" data-i18n="chipW3d">600만×3</button>
+        </div>
+        <div class="hint" data-i18n="hintWage3">퇴사 전 3개월간 받은 세전 급여 총액. 월급이 같다면 월급 × 3.</div>
+      </div>
+      <div class="field">
+        <label for="bonusYear" data-i18n="labBonusYear">연간 상여금 (최근 1년 총액)</label>
+        <div class="inp"><input type="number" id="bonusYear" inputmode="numeric" min="0" step="100000" value="4000000"><span class="unit">원</span></div>
+        <div class="hint" data-i18n="hintBonusYear">평균임금에 연간 상여금의 3/12이 반영됩니다.</div>
+      </div>
+      <div class="field">
+        <label for="leavePayYear" data-i18n="labLeavePayYear">최근 1년 연차수당 지급액</label>
+        <div class="inp"><input type="number" id="leavePayYear" inputmode="numeric" min="0" step="100000" value="0"><span class="unit">원</span></div>
+        <div class="hint" data-i18n="hintLeavePayYear">평균임금에 3/12이 반영됩니다 (미지급이면 0).</div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:10px" data-i18n="sec0Hint">평균임금 기간은 퇴사일 기준 3개월 전 다음 날부터 퇴사일까지입니다 (예: 퇴사일 2027-01-31 → 2026-11-01 ~ 2027-01-31, 92일).</div>
+  </div>
+
+  <!-- ================= STEP 1 : SEVERANCE ================= -->
+  <div class="section-label" data-i18n="sevLabel">STEP 1 · 예상 퇴직금</div>
+  <div class="result" id="sevResult">
+    <div class="rlabel" data-i18n="sevRlabel">예상 퇴직금 (세전)</div>
+    <div class="rbig" id="sevBig">—</div>
+    <div class="rsub" id="sevSub"></div>
+    <span class="rbadge" id="sevBadge"></span>
+  </div>
+  <div class="warn" id="sevWarn"></div>
+
+  <div class="metrics">
+    <div class="metric first">
+      <div class="k" data-i18n="mAvgDailyK">1일 평균임금</div>
+      <div class="v" id="mAvgDaily">—</div>
+      <div class="d" id="mAvgDailyD"></div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="mTotal3K">3개월 임금총액</div>
+      <div class="v" id="mTotal3">—</div>
+      <div class="d" data-i18n="mTotal3D">급여 + 상여 3/12 + 연차 3/12</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="mServiceK">근속일수</div>
+      <div class="v" id="mService">—</div>
+      <div class="d" id="mServiceD"></div>
+    </div>
+    <div class="metric gold">
+      <div class="k" data-i18n="mNetK">실수령 퇴직금 (세후)</div>
+      <div class="v" id="mNet">—</div>
+      <div class="d" data-i18n="mNetD">퇴직소득세 · 지방세 차감</div>
+    </div>
+  </div>
+
+  <div class="rows" id="sevRows">
+    <div class="row">
+      <div class="rk"><span data-i18n="rPeriodK">평균임금 산정기간</span></div>
+      <div class="rv" id="rPeriod">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rDaysK">산정기간 일수</span></div>
+      <div class="rv" id="rDays">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rWage3K">최근 3개월 급여</span></div>
+      <div class="rv" id="rWage3">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rBonusK">연간 상여금 반영 (3/12)</span></div>
+      <div class="rv" id="rBonus">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rLeaveK">연차수당 반영 (3/12)</span></div>
+      <div class="rv" id="rLeave">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rTotalWageK">3개월 임금총액</span></div>
+      <div class="rv" id="rTotalWage">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rAvgDailyK">1일 평균임금</span><small data-i18n="rAvgDailyS">3개월 임금총액 ÷ 산정기간 일수</small></div>
+      <div class="rv" id="rAvgDaily">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rServiceDaysK">근속일수</span><small data-i18n="rServiceDaysS">입사일 ~ 퇴사일 (양일 포함)</small></div>
+      <div class="rv" id="rServiceDays">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rYearsK">근속연수 (세금용)</span><small data-i18n="rYearsS">1년 미만 올림 · 소득세법 제48조</small></div>
+      <div class="rv" id="rYears">—</div>
+    </div>
+    <div class="row total">
+      <div class="rk"><span data-i18n="rSeveranceK">퇴직금 (세전)</span><small data-i18n="rSeveranceS">1일 평균임금 × 30일 × 근속일수 ÷ 365</small></div>
+      <div class="rv" id="rSeverance">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rServiceDedK">근속연수공제</span></div>
+      <div class="rv" id="rServiceDed">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rConvertedK">환산급여</span><small data-i18n="rConvertedS">(퇴직금 − 근속연수공제) × 12 ÷ 근속연수</small></div>
+      <div class="rv" id="rConverted">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rConvDedK">환산급여공제</span></div>
+      <div class="rv" id="rConvDed">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rTaxBaseK">퇴직소득 과세표준</span></div>
+      <div class="rv" id="rTaxBase">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rTaxK">퇴직소득세</span><small data-i18n="rTaxS">환산산출세액 ÷ 12 × 근속연수</small></div>
+      <div class="rv" id="rTax">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rLocalK">지방소득세</span><small data-i18n="rLocalS">퇴직소득세의 10%</small></div>
+      <div class="rv" id="rLocal">—</div>
+    </div>
+    <div class="row total">
+      <div class="rk"><span data-i18n="rNetK">실수령 퇴직금</span><small data-i18n="rNetS">퇴직금 − 퇴직소득세 − 지방소득세</small></div>
+      <div class="rv g" id="rNet">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rEffRateK">실효세율 (세금 ÷ 퇴직금)</span></div>
+      <div class="rv" id="rEffRate">—</div>
+    </div>
+  </div>
+
+  <!-- ================= STEP 2 : UNEMPLOYMENT BENEFIT ================= -->
+  <div class="section-label" data-i18n="sec2Label">STEP 2 · 실업급여 (구직급여)</div>
+  <div class="card">
+    <h2><span class="num">2</span><span data-i18n="sec2Title">실업급여 조건 — 만 나이 · 고용보험 가입기간 · 소정근로시간</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="age" data-i18n="labAge">퇴사일 기준 만 나이</label>
+        <div class="inp"><input type="number" id="age" inputmode="numeric" min="0" max="120" step="1" value="45"><span class="unit" data-i18n="unitAge">세</span></div>
+        <div class="hint" data-i18n="hintAge">50세 이상이면 소정급여일수가 길어집니다.</div>
+      </div>
+      <div class="field">
+        <label for="insuredMonths" data-i18n="labMonths">고용보험 가입기간 (개월)</label>
+        <div class="inp"><input type="number" id="insuredMonths" inputmode="numeric" min="0" max="600" step="1" value="60"><span class="unit" data-i18n="unitMonths">개월</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="insuredMonths" data-val="12" data-i18n="chipM12">1년</button>
+          <button type="button" class="chip" data-target="insuredMonths" data-val="36" data-i18n="chipM36">3년</button>
+          <button type="button" class="chip" data-target="insuredMonths" data-val="60" data-i18n="chipM60">5년</button>
+          <button type="button" class="chip" data-target="insuredMonths" data-val="120" data-i18n="chipM120">10년</button>
+        </div>
+        <div class="hint" data-i18n="hintMonths">여러 회사 경력을 합산한 피보험 기간. 12개월 미만은 120일.</div>
+      </div>
+      <div class="field">
+        <label for="dailyHours" data-i18n="labDailyHours">1일 소정근로시간</label>
+        <div class="inp"><input type="number" id="dailyHours" inputmode="numeric" min="1" max="8" step="1" value="8"><span class="unit" data-i18n="unitHours">시간</span></div>
+        <div class="hint" data-i18n="hintDailyHours">8시간이면 하한액이 최저임금 × 8시간 × 80%.</div>
+      </div>
+      <div class="field">
+        <label class="check" for="chkDisabled"><input type="checkbox" id="chkDisabled"><span data-i18n="chkDisabled">장애인 등 (50세 이상과 동일 대우)</span></label>
+        <label class="check" for="chkBaseOverride"><input type="checkbox" id="chkBaseOverride"><span data-i18n="chkBaseOverride">기초일액 직접 입력</span></label>
+      </div>
+      <div class="field">
+        <label for="baseOverride" data-i18n="labBaseOverride">기초일액 (1일 평균임금)</label>
+        <div class="inp"><input type="number" id="baseOverride" inputmode="numeric" min="0" step="1000" value="0" disabled><span class="unit">원</span></div>
+        <div class="hint" data-i18n="hintBaseOverride">체크하면 퇴직 전 평균임금 대신 이 금액을 기초일액으로 씁니다.</div>
+      </div>
+      <div class="field">
+        <label class="check" for="chkCap2027"><input type="checkbox" id="chkCap2027"><span data-i18n="chkCap2027">2027 상한액 개정안(70,568원) 반영</span></label>
+        <div class="hint" data-i18n="hintCap2027">2027년 상한은 아직 미공포 — 체크하면 입법예고안(최저임금 × 8시간 × 1.374 × 60%)으로 계산합니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result light" id="unempResult">
+    <div class="rlabel" data-i18n="unempRlabel">1일 구직급여 (예상)</div>
+    <div class="rbig" id="unempBig">—</div>
+    <div class="rsub" id="unempSub"></div>
+    <span class="rbadge" id="unempBadge"></span>
+  </div>
+  <div class="warn" id="unempWarn"></div>
+
+  <div class="metrics">
+    <div class="metric first">
+      <div class="k" data-i18n="uDaysK">소정급여일수</div>
+      <div class="v" id="uDays">—</div>
+      <div class="d" id="uDaysD"></div>
+    </div>
+    <div class="metric gold">
+      <div class="k" data-i18n="uTotalK">총 예상 수령액</div>
+      <div class="v" id="uTotal">—</div>
+      <div class="d" id="uTotalD"></div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="uBaseK">기초일액</div>
+      <div class="v" id="uBase">—</div>
+      <div class="d" id="uBaseD"></div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="uMonthlyK">월 환산 (30일)</div>
+      <div class="v" id="uMonthly">—</div>
+      <div class="d" data-i18n="uMonthlyD">1일 지급액 × 30일</div>
+    </div>
+  </div>
+
+  <div class="rows" id="unempRows">
+    <div class="row">
+      <div class="rk"><span data-i18n="uBaseRowK">기초일액 (퇴직 전 3개월 평균임금)</span><small data-i18n="uBaseRowS">이직 전 1일 평균임금</small></div>
+      <div class="rv" id="uBaseRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uBaseSrcK">기초일액 출처</span></div>
+      <div class="rv" id="uBaseSrc">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uCapBaseK">기초일액 상한</span><small data-i18n="uCapBaseS">고용보험법 시행령 제68조</small></div>
+      <div class="rv" id="uCapBase">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uCapK">1일 상한액 (기초일액 상한 × 60%)</span></div>
+      <div class="rv" id="uCap">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uFloorK">1일 하한액 (최저임금 × 시간 × 80%)</span></div>
+      <div class="rv" id="uFloor">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uAmount60K">평균임금의 60% 금액</span></div>
+      <div class="rv" id="uAmount60">—</div>
+    </div>
+    <div class="row total">
+      <div class="rk"><span data-i18n="uDailyRowK">적용 1일 지급액</span><small id="uDailyRowS">—</small></div>
+      <div class="rv" id="uDailyRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uSeniorRowK">연령 구분</span></div>
+      <div class="rv" id="uSeniorRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uDaysRowK">소정급여일수</span><small data-i18n="uDaysRowS">별표 1 — 나이 · 피보험기간</small></div>
+      <div class="rv" id="uDaysRow">—</div>
+    </div>
+    <div class="row total">
+      <div class="rk"><span data-i18n="uTotalRowK">총 예상 수령액</span><small data-i18n="uTotalRowS">1일 지급액 × 소정급여일수 (대기 7일 제외)</small></div>
+      <div class="rv" id="uTotalRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uMonthlyRowK">월 환산 (30일 기준)</span></div>
+      <div class="rv" id="uMonthlyRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="uMinWageRowK">적용 최저임금 (이직일 기준)</span></div>
+      <div class="rv" id="uMinWageRow">—</div>
+    </div>
+  </div>
+
+  <!-- ================= STEP 3 : UNUSED LEAVE PAYOUT ================= -->
+  <div class="section-label" data-i18n="sec3Label">STEP 3 · 미사용 연차수당</div>
+  <div class="card">
+    <h2><span class="num">3</span><span data-i18n="sec3Title">통상임금 · 1일 소정근로시간 · 미사용 연차일수</span></h2>
+    <div class="grid">
+      <div class="field full">
+        <label for="leaveMode" data-i18n="labLeaveMode">통상시급 계산 방식</label>
+        <select class="sel" id="leaveMode">
+          <option value="monthly" selected data-i18n="optMonthly">월 통상임금 ÷ 209시간</option>
+          <option value="hourly" data-i18n="optHourly">통상시급 직접 입력</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="monthlyWage" data-i18n="labMonthlyWage">월 통상임금 (기본급)</label>
+        <div class="inp"><input type="number" id="monthlyWage" inputmode="numeric" min="0" step="100000" value="4200000"><span class="unit">원</span></div>
+        <div class="hint" data-i18n="hintMonthlyWage">주 40시간제 월 환산 209시간 기준입니다.</div>
+      </div>
+      <div class="field">
+        <label for="hourlyWage" data-i18n="labHourlyWage">통상시급</label>
+        <div class="inp"><input type="number" id="hourlyWage" inputmode="numeric" min="0" step="100" value="20096" disabled><span class="unit">원</span></div>
+        <div class="hint" data-i18n="hintHourlyWage">'통상시급 직접 입력'을 고르면 이 금액을 씁니다.</div>
+      </div>
+      <div class="field">
+        <label for="leaveDailyHours" data-i18n="labLeaveDailyHours">1일 소정근로시간</label>
+        <div class="inp"><input type="number" id="leaveDailyHours" inputmode="numeric" min="1" max="12" step="1" value="8"><span class="unit" data-i18n="unitHours2">시간</span></div>
+        <div class="hint" data-i18n="hintLeaveDailyHours">보통 8시간, 단시간 근로자는 계약 시간.</div>
+      </div>
+      <div class="field">
+        <label for="leaveDays" data-i18n="labLeaveDays">미사용 연차일수</label>
+        <div class="inp"><input type="number" id="leaveDays" inputmode="numeric" min="0" max="60" step="1" value="8"><span class="unit" data-i18n="unitDays2">일</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="leaveDays" data-val="3" data-i18n="chipD3">3일</button>
+          <button type="button" class="chip" data-target="leaveDays" data-val="5" data-i18n="chipD5">5일</button>
+          <button type="button" class="chip" data-target="leaveDays" data-val="8" data-i18n="chipD8">8일</button>
+          <button type="button" class="chip" data-target="leaveDays" data-val="10" data-i18n="chipD10">10일</button>
+          <button type="button" class="chip" data-target="leaveDays" data-val="15" data-i18n="chipD15">15일</button>
+        </div>
+        <div class="hint" data-i18n="hintLeave">연차수당 = 통상시급 × 1일 소정근로시간 × 미사용 연차일수.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result" id="leaveResult">
+    <div class="rlabel" data-i18n="leaveRlabel">예상 연차수당 (세전)</div>
+    <div class="rbig" id="leaveBig">—</div>
+    <div class="rsub" id="leaveSub"></div>
+    <span class="rbadge" id="leaveBadge"></span>
+  </div>
+  <div class="warn" id="leaveWarn"></div>
+
+  <div class="metrics">
+    <div class="metric first">
+      <div class="k" data-i18n="lHourlyK">통상시급</div>
+      <div class="v" id="lHourly">—</div>
+      <div class="d" data-i18n="lHourlyD">월 통상임금 ÷ 209시간</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="lDailyK">1일 통상임금</div>
+      <div class="v" id="lDaily">—</div>
+      <div class="d" data-i18n="lDailyD">통상시급 × 1일 소정근로시간</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="lDaysK">미사용 연차일수</div>
+      <div class="v" id="lDays">—</div>
+      <div class="d" data-i18n="lDaysD">소멸 전 미사용 연차</div>
+    </div>
+    <div class="metric gold">
+      <div class="k" data-i18n="lTotalK">연차수당</div>
+      <div class="v" id="lTotal">—</div>
+      <div class="d" data-i18n="lTotalD">세전</div>
+    </div>
+  </div>
+
+  <div class="rows" id="leaveRows">
+    <div class="row">
+      <div class="rk"><span data-i18n="lModeRowK">계산 방식</span></div>
+      <div class="rv" id="lModeRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="lMonthlyK">월 통상임금</span></div>
+      <div class="rv" id="lMonthly">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="lHoursK">월 환산 시간</span></div>
+      <div class="rv" id="lHours">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="lHourly2K">통상시급</span></div>
+      <div class="rv" id="lHourly2">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="lHoursDayK">1일 소정근로시간</span></div>
+      <div class="rv" id="lHoursDay">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="lDaily2K">1일 통상임금</span></div>
+      <div class="rv" id="lDaily2">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="lDaysRowK">미사용 연차일수</span></div>
+      <div class="rv" id="lDaysRow">—</div>
+    </div>
+    <div class="row total">
+      <div class="rk"><span data-i18n="lTotalRowK">연차수당 (세전)</span></div>
+      <div class="rv" id="lTotalRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="lAvgReflectK">퇴직금 평균임금 반영분 (연차수당 × 3/12)</span></div>
+      <div class="rv" id="lAvgReflect">—</div>
+    </div>
+  </div>
+
+  <!-- ================= REFERENCE ================= -->
+  <details class="ref">
+    <summary data-i18n="refSummary">계산 공식 · 적용 법령 · 가정 보기</summary>
+    <div data-i18n-html="refBody">
+<p><b>1. 퇴직금</b> — 계속근로 1년 이상이면 1일 평균임금 × 30일 × (근속일수 ÷ 365).</p>
+<div class="formula">산정기간 = 퇴사일 기준 3개월 전 다음 날 ~ 퇴사일
+3개월 임금총액 = 최근 3개월 급여 + 연간 상여금 × 3/12 + 최근 1년 연차수당 × 3/12
+1일 평균임금 = 3개월 임금총액 ÷ 산정기간 일수
+퇴직금 = 1일 평균임금 × 30 × (근속일수 ÷ 365)
+근속일수 = 퇴사일 − 입사일 + 1 (양일 포함)</div>
+<p><b>2. 퇴직소득세</b> — 소득세법 제48조·제55조 (근속연수 1년 미만은 1년으로 올림).</p>
+<div class="formula">근속연수공제: 5년 이하 100만×연수 · 10년 이하 500만+200만×(연수−5)
+            20년 이하 1,500만+250만×(연수−10) · 20년 초과 4,000만+300만×(연수−20)
+환산급여 = (퇴직금 − 근속연수공제) × 12 ÷ 근속연수
+환산급여공제: 800만 이하 100% · 7,000만 이하 800만+초과분 60%
+            1억 이하 4,520만+초과분 55% · 3억 이하 6,170만+초과분 45%
+            3억 초과 1억5,170만+초과분 35%
+과세표준 = 환산급여 − 환산급여공제  →  기본세율(6%~45%) → ÷12 × 근속연수 = 퇴직소득세
+지방소득세 = 퇴직소득세 × 10%</div>
+<p><b>3. 실업급여(구직급여)</b> — 고용보험법 제45조·제46조·제50조, 별표 1.</p>
+<div class="formula">기초일액 = 퇴직 전 3개월 평균임금 (상한 113,500원)
+60% 금액 = min(기초일액, 상한) × 60%
+하한액 = 이직일 최저임금 × 1일 소정근로시간 × 80%
+1일 지급액 = 60% 금액이 하한액보다 낮으면 하한액, 아니면 60% 금액
+총 수령액 = 1일 지급액 × 소정급여일수 (7일 대기 제외)</div>
+<div class="tblwrap"><table class="ref-tbl">
+<tr><th>가입기간</th><th>50세 미만</th><th>50세 이상 · 장애인</th></tr>
+<tr><td>1년 미만</td><td>120일</td><td>120일</td></tr>
+<tr><td>1년 ~ 3년 미만</td><td>150일</td><td>180일</td></tr>
+<tr><td>3년 ~ 5년 미만</td><td>180일</td><td>210일</td></tr>
+<tr><td>5년 ~ 10년 미만</td><td>210일</td><td>240일</td></tr>
+<tr><td>10년 이상</td><td>240일</td><td>270일</td></tr>
+</table></div>
+<div class="formula">2026년 이직: 최저임금 10,320원 → 하한 66,048원(8시간) · 상한 68,100원 (기초일액 상한 113,500원)
+2027년 이직: 최저임금 10,700원 → 하한 68,480원(8시간) · 상한 현행 68,100원
+            (2027 상한 개정안이 공포되면 최저임금 × 8시간 × 1.374 = 117,614원 → 상한 70,568원)</div>
+<p><b>4. 미사용 연차수당</b> — 통상임금 기준.</p>
+<div class="formula">통상시급 = 월 통상임금 ÷ 209시간 (직접 입력 가능)
+1일 통상임금 = 통상시급 × 1일 소정근로시간
+연차수당 = 1일 통상임금 × 미사용 연차일수</div>
+<ul>
+<li>퇴직금: 주 15시간 미만 근로자·1년 미만은 법정 퇴직금 대상이 아닙니다(주 15시간 미만은 계산기에 반영하지 않았습니다).</li>
+<li>평균임금이 통상임금보다 낮으면 통상임금을 평균임금으로 보지만(근로기준법 시행령 제2조) 이 계산기는 별도로 반영하지 않습니다.</li>
+<li>퇴직소득세: IRP 이연, 중간정산, 임원 퇴직금 한도, 비과세 퇴직소득은 반영하지 않았습니다. 원 단위 반올림으로 실제와 몇 원 차이가 날 수 있습니다.</li>
+<li>실업급여: 비자발적 이직, 이직 전 18개월 중 피보험 단위기간 180일 이상 요건과 재취업활동 인정은 고용센터가 판단합니다. 2027년 상한액은 아직 공포 전이라 현행 시행령(68,100원)으로 계산하며, 위 체크로 개정안 금액을 미리 볼 수 있습니다. 2028년 이후 이직일은 2027년 기준으로 계산합니다.</li>
+<li>연차수당: 연차 사용촉진, 소멸시효, 수습기간 등 회사 규정에 따라 달라질 수 있습니다.</li>
+<li>참고용 계산이며 법률·세무·노무 자문이 아닙니다.</li>
+</ul>
+    </div>
+  </details>
+
+  <p class="note" data-i18n="notePrivacy">입력한 금액과 날짜는 어디에도 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta-title">
+    <div class="kicker">MORE FROM PIXELNOTESTUDIO</div>
+    <h2 data-i18n="ctaH2">퇴직금·실업급여 계산이 끝났으면, 급여명세서·4대보험·연차까지 자동으로</h2>
+    <p data-i18n="ctaP">직원별 급여·비과세·4대보험·소득세·연차를 넣으면 급여명세서와 월별 공제 내역이 자동 계산되는 엑셀 + PDF 가이드. 원하는 양식 1:1 맞춤 제작도 가능합니다.</p>
+  </div>
+  <div class="offer">
+    <div class="offer-card gold">
+      <span class="tag"><span class="ko-only">NEW · $0+ PWYW · 50% 할인코드 START50</span><span class="en-only">NEW · $0+ PWYW · 50% OFF code START50</span></span>
+      <h3><span class="ko-only">2027 백오피스·머니 스타터팩 — $0+ 원하는 만큼 내기 (PWYW)</span><span class="en-only">2027 Back-Office &amp; Money Starter Pack — $0+ pay what you want</span></h3>
+      <p><span class="ko-only">무료 계산기 11종 오프라인 HTML + 샘플 엑셀 2종(월간 예산·셀러 마진) + 시작 가이드를 $0부터 받을 수 있습니다. 코드 START50으로 모든 풀버전 워크북 50% 할인.</span><span class="en-only">All 11 free calculators as offline HTML, two sample Excel sheets and a start guide. Pay $0 or name a fair price. Code START50 takes 50% off any full workbook.</span></p>
+      <div class="golinks" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a class="go" href="https://pixelnotestudio.gumroad.com/l/2027starter" target="_blank" rel="noopener">Gumroad — $0+ →</a>
+        <a class="go" style="background:#fff;color:var(--ink);border:1.5px solid var(--ink)" href="https://payhip.com/b/ynqHG" target="_blank" rel="noopener">Payhip</a>
+        <a class="go" style="background:#fff;color:var(--ink);border:1.5px solid var(--ink)" href="https://ko-fi.com/s/67a7683034" target="_blank" rel="noopener">Ko-fi</a>
+      </div>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag" data-i18n="offer5Tag">크몽 5호 · 판매중 · 5,000원~ 입문가</span>
+      <h3 data-i18n="offer5H3">급여명세서 4대보험 연차 자동계산 엑셀 + PDF (국문판)</h3>
+      <p data-i18n="offer5P">직원별 급여·비과세·4대보험·소득세·연차를 넣으면 급여명세서와 월별 공제 내역이 자동 계산. 엑셀 1종 5,000원~ (가이드 PDF 8장 포함 11,000원~).</p>
+      <a class="go" href="https://kmong.com/gig/928202" target="_blank" rel="noopener" data-i18n="offer5Btn">크몽에서 5,000원~ 바로 받기 →</a>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag" data-i18n="offer9Tag">크몽 9호 · 30,000원~</span>
+      <h3 data-i18n="offer9H3">맞춤형 엑셀 자동화·노션 업무시스템 1:1 제작</h3>
+      <p data-i18n="offer9P">퇴직금·급여명세서·연차 계산 등 원하는 양식을 1:1로 제작해 드립니다.</p>
+      <a class="go gold" href="https://kmong.com/gig/943437" target="_blank" rel="noopener" data-i18n="offer9Btn">크몽 9호 보기 →</a>
+    </div>
+    <div class="offer-card">
+      <span class="tag" data-i18n="offerFreeTag">무료 계산기 모음</span>
+      <h3 data-i18n="offerFreeH3">셀러 마진·배달 수수료·연봉 실수령·연말정산·저축 등 무료 웹 계산기 모음</h3>
+      <p data-i18n="offerFreeP">회원가입·서버 없이 브라우저에서만 계산하는 단일 HTML 무료 툴 모음입니다.</p>
+      <a class="go" href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener" data-i18n="offerFreeBtn">무료 계산기 랜딩 보기 →</a>
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n-html="footer1"><b>PixelNoteStudio</b> · 2027 퇴직금 · 실업급여 · 연차수당 계산기 (무료)<br>
+    무료 계산기 모음: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a></span><br>
+    <span data-i18n="footerDisclaimer">참고용 계산입니다 — 법률·세무·노무 자문이 아닙니다.</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var raw = function(id){ var el = $(id); if(!el) return 0; var v = parseFloat(el.value); return isFinite(v) ? v : 0; };
+  var rd = function(x){ return Math.floor(x + 0.5); };
+  var fl = function(x){ return Math.floor(x + 1e-9); };
+
+  // ---------- i18n ----------
+  var lang = 'ko';
+  var KR = {};
+  var EN = {
+    h1: '2027 Severance, Unemployment Benefit<br>&amp; Unused Leave Payout Calculator',
+    heroP: 'Enter your hire date, leave date and last three months of pay (plus bonus and leave payout) to estimate severance pay, severance income tax and take-home pay. The same average wage, your age and insured period estimate your unemployment benefit, and monthly ordinary wage × unused leave days estimate your unused annual leave payout — all on one page.',
+    b1: 'Free · No sign-up',
+    b2: 'Runs only in your browser',
+    b3: 'Mobile friendly',
+    b4: 'KR / EN',
+
+    sec0Label: 'STEP 0 · SERVICE PERIOD & RECENT PAY',
+    sec0Title: 'Service period, last 3 months of pay & bonus',
+    labHire: 'Hire date',
+    labLeave: 'Leave date (last day)',
+    chkUseDays: 'Enter service days directly',
+    unitDays: 'days',
+    hintServiceDays: 'When checked, this day count replaces the hire-to-leave date difference.',
+    labWage3: 'Last 3 months of pay (gross)',
+    hintWage3: 'Gross wages for the 3 months before leaving — monthly pay × 3 if it stayed the same.',
+    chipW3a: '3M×3', chipW3b: '4M×3', chipW3c: '5M×3', chipW3d: '6M×3',
+    labBonusYear: 'Annual bonus (last 12 months)',
+    hintBonusYear: '3/12 of the annual bonus is included in the average wage.',
+    labLeavePayYear: 'Annual leave payout received (last 12 months)',
+    hintLeavePayYear: '3/12 is included in the average wage (0 if none).',
+    sec0Hint: 'The average-wage period runs from the day after 3 months before the leave date to the leave date (e.g. leave 2027-01-31 → 2026-11-01 ~ 2027-01-31, 92 days).',
+
+    sevLabel: 'STEP 1 · ESTIMATED SEVERANCE PAY',
+    sevRlabel: 'Estimated severance pay (gross)',
+    mAvgDailyK: 'Daily average wage',
+    mTotal3K: '3-month wage total',
+    mTotal3D: 'wages + bonus 3/12 + leave 3/12',
+    mServiceK: 'Service days',
+    mNetK: 'Take-home severance (after tax)',
+    mNetD: 'after severance & local tax',
+    rPeriodK: 'Average-wage period',
+    rDaysK: 'Days in the period',
+    rWage3K: 'Last 3 months of pay',
+    rBonusK: 'Annual bonus included (3/12)',
+    rLeaveK: 'Leave payout included (3/12)',
+    rTotalWageK: '3-month wage total',
+    rAvgDailyK: 'Daily average wage',
+    rAvgDailyS: '3-month wage total ÷ days in the period',
+    rServiceDaysK: 'Service days',
+    rServiceDaysS: 'Hire date to leave date (both included)',
+    rYearsK: 'Service years (for tax)',
+    rYearsS: 'rounded up · Income Tax Act art. 48',
+    rSeveranceK: 'Severance pay (gross)',
+    rSeveranceS: 'daily average wage × 30 × service days ÷ 365',
+    rServiceDedK: 'Service-years deduction',
+    rConvertedK: 'Converted salary',
+    rConvertedS: '(severance − service-years deduction) × 12 ÷ service years',
+    rConvDedK: 'Converted-salary deduction',
+    rTaxBaseK: 'Severance income tax base',
+    rTaxK: 'Severance income tax',
+    rTaxS: 'converted tax ÷ 12 × service years',
+    rLocalK: 'Local income tax',
+    rLocalS: '10% of severance income tax',
+    rNetK: 'Take-home severance',
+    rNetS: 'severance − income tax − local tax',
+    rEffRateK: 'Effective tax rate (tax ÷ severance)',
+
+    sec2Label: 'STEP 2 · UNEMPLOYMENT BENEFIT (JOB-SEEKING ALLOWANCE)',
+    sec2Title: 'Benefit conditions — age, insured period, daily hours',
+    labAge: 'Age at leave date',
+    unitAge: 'yrs',
+    hintAge: 'At 50 or older the payable days are longer.',
+    labMonths: 'Employment insurance period (months)',
+    unitMonths: 'mo',
+    hintMonths: 'Total insured months across jobs. Under 12 months → 120 days.',
+    chipM12: '1 yr', chipM36: '3 yr', chipM60: '5 yr', chipM120: '10 yr',
+    labDailyHours: 'Contract hours per day',
+    unitHours: 'hrs',
+    hintDailyHours: 'At 8 hours the floor is minimum wage × 8h × 80%.',
+    chkDisabled: 'Persons with disabilities (same as age 50+)',
+    chkBaseOverride: 'Enter the base daily wage directly',
+    labBaseOverride: 'Base daily wage',
+    hintBaseOverride: 'When checked, this amount replaces the average wage as the base daily wage.',
+    chkCap2027: 'Apply the 2027 cap amendment (₩70,568)',
+    hintCap2027: 'The 2027 cap is not promulgated yet — when checked, the proposed formula (minimum wage × 8h × 1.374 × 60%) is used.',
+    unempRlabel: 'Daily job-seeking allowance (estimate)',
+    uDaysK: 'Payable days',
+    uTotalK: 'Estimated total payout',
+    uBaseK: 'Base daily wage',
+    uMonthlyK: 'Monthly (30 days)',
+    uMonthlyD: 'daily amount × 30',
+    uBaseRowK: 'Base daily wage (3-month average before leaving)',
+    uBaseRowS: 'daily average wage before leaving',
+    uBaseSrcK: 'Base wage source',
+    uCapBaseK: 'Base wage cap',
+    uCapBaseS: 'Enforcement Decree art. 68',
+    uCapK: 'Daily cap (cap × 60%)',
+    uFloorK: 'Daily floor (minimum wage × hours × 80%)',
+    uAmount60K: '60% of the average wage',
+    uDailyRowK: 'Daily amount applied',
+    uSeniorRowK: 'Age group',
+    uDaysRowK: 'Payable days',
+    uDaysRowS: 'Schedule 1 — age × insured period',
+    uTotalRowK: 'Estimated total payout',
+    uTotalRowS: 'daily amount × payable days (7-day waiting period excluded)',
+    uMonthlyRowK: 'Monthly equivalent (30 days)',
+    uMinWageRowK: 'Minimum wage applied (leave date)',
+
+    sec3Label: 'STEP 3 · UNUSED ANNUAL LEAVE PAYOUT',
+    sec3Title: 'Ordinary wage, daily hours & unused leave days',
+    labLeaveMode: 'Hourly wage method',
+    optMonthly: 'Monthly ordinary wage ÷ 209 h',
+    optHourly: 'Enter hourly wage directly',
+    labMonthlyWage: 'Monthly ordinary wage (base pay)',
+    hintMonthlyWage: 'Based on 209 hours a month for a 40-hour week.',
+    labHourlyWage: 'Hourly ordinary wage',
+    hintHourlyWage: 'Used when "Enter hourly wage directly" is selected.',
+    labLeaveDailyHours: 'Contract hours per day',
+    unitHours2: 'hrs',
+    hintLeaveDailyHours: 'Usually 8 hours; part-timers use their contract hours.',
+    labLeaveDays: 'Unused leave days',
+    unitDays2: 'days',
+    chipD3: '3 days', chipD5: '5 days', chipD8: '8 days', chipD10: '10 days', chipD15: '15 days',
+    hintLeave: 'Leave payout = hourly wage × daily hours × unused leave days.',
+    leaveRlabel: 'Estimated unused leave payout (gross)',
+    lHourlyK: 'Hourly ordinary wage',
+    lHourlyD: 'monthly wage ÷ 209 hours',
+    lDailyK: 'Daily ordinary wage',
+    lDailyD: 'hourly wage × daily hours',
+    lDaysK: 'Unused leave days',
+    lDaysD: 'unused before expiry',
+    lTotalK: 'Leave payout',
+    lTotalD: 'gross',
+    lModeRowK: 'Method',
+    lMonthlyK: 'Monthly ordinary wage',
+    lHoursK: 'Hours per month',
+    lHourly2K: 'Hourly ordinary wage',
+    lHoursDayK: 'Contract hours per day',
+    lDaily2K: 'Daily ordinary wage',
+    lDaysRowK: 'Unused leave days',
+    lTotalRowK: 'Leave payout (gross)',
+    lAvgReflectK: 'Portion added to severance average wage (payout × 3/12)',
+
+    refSummary: 'See the formulas, laws and assumptions',
+    refBody: `<p><b>1. Severance</b> — with 1 year or more of continuous service: daily average wage × 30 × (service days ÷ 365).</p>
+<div class="formula">Period = day after 3 months before the leave date ~ leave date
+3-month wage total = last 3 months of pay + annual bonus × 3/12 + annual leave payout × 3/12
+Daily average wage = 3-month wage total ÷ days in the period
+Severance = daily average wage × 30 × (service days ÷ 365)
+Service days = leave date − hire date + 1 (both included)</div>
+<p><b>2. Severance income tax</b> — Income Tax Act art. 48 &amp; 55 (service under 1 year counts as 1 year).</p>
+<div class="formula">Service-years deduction: ≤5 yrs 1M×yrs · ≤10 yrs 5M+2M×(yrs−5)
+                        ≤20 yrs 15M+2.5M×(yrs−10) · &gt;20 yrs 40M+3M×(yrs−20)
+Converted salary = (severance − service-years deduction) × 12 ÷ service years
+Converted-salary deduction: ≤8M 100% · ≤70M 8M+60% of excess
+                        ≤100M 45.2M+55% of excess · ≤300M 61.7M+45% of excess
+                        &gt;300M 151.7M+35% of excess
+Tax base = converted salary − deduction → basic rates 6%~45% → ÷12 × service years = income tax
+Local income tax = income tax × 10%</div>
+<p><b>3. Unemployment benefit</b> — Employment Insurance Act art. 45, 46, 50 and Schedule 1.</p>
+<div class="formula">Base daily wage = 3-month average wage before leaving (cap 113,500)
+60% amount = min(base wage, cap) × 60%
+Floor = minimum wage on the leave date × daily hours × 80%
+Daily amount = floor if the 60% amount is lower, otherwise the 60% amount
+Total = daily amount × payable days (7-day waiting period excluded)</div>
+<div class="tblwrap"><table class="ref-tbl">
+<tr><th>Insured period</th><th>Under 50</th><th>50+ · disability</th></tr>
+<tr><td>Under 1 year</td><td>120 days</td><td>120 days</td></tr>
+<tr><td>1 ~ under 3 years</td><td>150 days</td><td>180 days</td></tr>
+<tr><td>3 ~ under 5 years</td><td>180 days</td><td>210 days</td></tr>
+<tr><td>5 ~ under 10 years</td><td>210 days</td><td>240 days</td></tr>
+<tr><td>10 years or more</td><td>240 days</td><td>270 days</td></tr>
+</table></div>
+<div class="formula">2026 leave date: minimum wage 10,320 → floor 66,048 (8h) · cap 68,100 (base cap 113,500)
+2027 leave date: minimum wage 10,700 → floor 68,480 (8h) · cap 68,100 under current decree
+            (if the 2027 amendment is promulgated: 10,700 × 8h × 1.374 = 117,614 → cap 70,568)</div>
+<p><b>4. Unused annual leave payout</b> — based on the ordinary wage.</p>
+<div class="formula">Hourly wage = monthly ordinary wage ÷ 209 hours (or entered directly)
+Daily ordinary wage = hourly wage × daily contract hours
+Leave payout = daily ordinary wage × unused leave days</div>
+<ul>
+<li>Severance: workers under 15 hours a week or under 1 year are not entitled to statutory severance (under-15-hour workers are not modelled).</li>
+<li>If the average wage is lower than the ordinary wage, the ordinary wage applies (Enforcement Decree art. 2) — not modelled here.</li>
+<li>Severance tax: IRP deferral, mid-term settlement, executive caps and tax-exempt severance are not modelled. Rounding may cause a few won difference.</li>
+<li>Unemployment: involuntary separation, 180 insured days in the 18 months before leaving and job-search activity are decided by the employment centre. The 2027 cap is not yet promulgated, so the current decree (₩68,100) is used; tick the box to preview the proposed amount. Leave dates in 2028 or later use 2027 rules.</li>
+<li>Leave payout: use-it-or-lose-it promotion, expiry and probation rules at your company may change the result.</li>
+<li>For general reference only — not legal, tax or labour advice.</li>
+</ul>`,
+
+    notePrivacy: 'Nothing you type leaves this browser — every calculation runs locally.',
+
+    ctaH2: 'Severance done — now automate payslips, the 4 insurances and leave days',
+    ctaP: 'An Excel workbook + PDF guide that calculates payslips and monthly deductions from each employee’s pay, tax-free allowance, 4 insurances, income tax and leave. Custom 1:1 builds available too.',
+    offer5Tag: 'Kmong #5 · on sale · from ₩5,000',
+    offer5H3: 'Payslip, 4 insurances & leave auto-calculator — Excel + PDF (Korean)',
+    offer5P: 'Enter pay, tax-free allowance, 4 insurances, income tax and leave per employee and the payslip and monthly deductions calculate themselves. Excel from ₩5,000 (with an 8-page PDF guide from ₩11,000).',
+    offer5Btn: 'Get it from ₩5,000 on Kmong →',
+    offer9Tag: 'Kmong #9 · from ₩30,000',
+    offer9H3: 'Custom Excel automation & Notion workspace — 1:1 build',
+    offer9P: 'A severance, payslip or leave calculator — or any other template — built to your spec, one on one.',
+    offer9Btn: 'View Kmong #9 →',
+    offerFreeTag: 'Free calculators',
+    offerFreeH3: 'Free web calculators for seller fees, delivery, salary, year-end tax, savings and more',
+    offerFreeP: 'Single-file HTML tools that run only in your browser — no sign-up, no server.',
+    offerFreeBtn: 'Open the calculator hub →',
+    footer1: `<b>PixelNoteStudio</b> · 2027 Severance, Unemployment Benefit &amp; Unused Leave Payout Calculator (free)<br>
+    Free calculator hub: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a>`,
+    footerDisclaimer: 'For general reference only — not legal, tax or labour advice.'
+  };
+  var TITLES = {
+    ko: '2027 퇴직금 · 실업급여 · 연차수당 계산기 — 실수령 퇴직금과 구직급여 | PixelNoteStudio',
+    en: '2027 Severance, Unemployment Benefit & Unused Leave Payout Calculator | PixelNoteStudio'
+  };
+  var DESCS = {
+    ko: '입사일·퇴사일과 최근 3개월 급여·상여금·연차수당을 넣으면 예상 퇴직금과 퇴직소득세·실수령액을 계산하고, 같은 평균임금·만 나이·고용보험 가입기간으로 실업급여(구직급여)와 미사용 연차수당까지 계산하는 무료 웹 계산기.',
+    en: 'Enter hire date, leave date and last 3 months of pay to estimate severance pay and severance income tax, unemployment benefit (2026–2027 caps and floors, 120–270 days) and unused annual leave payout. Free, no sign-up.'
+  };
+  var i18nMissing = [];
+
+  function captureKr(){
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (!(k in KR)) KR[k] = nodes[i].textContent;
+    }
+    var hnodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < hnodes.length; j++) {
+      var hk = hnodes[j].getAttribute('data-i18n-html');
+      if (!(hk in KR)) KR[hk] = hnodes[j].innerHTML;
+    }
+  }
+  function applyDict(map, missing){
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (k in map) nodes[i].textContent = map[k];
+      else if (missing) missing.push(k);
+    }
+    var hnodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < hnodes.length; j++) {
+      var hk = hnodes[j].getAttribute('data-i18n-html');
+      if (hk in map) hnodes[j].innerHTML = map[hk];
+      else if (missing) missing.push(hk);
+    }
+  }
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = (l === 'en') ? 'en' : 'ko';
+    document.documentElement.setAttribute('data-lang', l);
+    document.title = TITLES[l];
+    $('metaDesc').setAttribute('content', DESCS[l]);
+    $('btnLangKr').setAttribute('aria-pressed', l === 'ko' ? 'true' : 'false');
+    $('btnLangEn').setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+    if (l === 'en') { i18nMissing = []; applyDict(EN, i18nMissing); }
+    else { i18nMissing = []; applyDict(KR, null); }
+    window.__i18nMissing = i18nMissing;
+    renderAll();
+  }
+
+  // ---------- formatting ----------
+  function L(kr, en){ return lang === 'en' ? en : kr; }
+  function fmtI(n){
+    if (lang === 'en') return '₩' + n.toLocaleString('en-US');
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function fmt(x){ return fmtI(rd(x)); }
+  function fmtF(x){ return fmtI(fl(x)); }
+  function fmtAbs(x){ return fmtI(Math.abs(rd(x))); }
+  function pct(r){ return (Math.round(r * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+  function num(x){ return x.toLocaleString('en-US'); }
+  function signedI(x){
+    if (x === 0) return fmt(0);
+    return (x > 0 ? '+' : '−') + fmtAbs(x);
+  }
+  function setWarn(id, text, info){
+    var el = $(id);
+    if (text) { el.textContent = text; el.className = 'warn show' + (info ? ' info' : ''); }
+    else { el.textContent = ''; el.className = 'warn'; }
+  }
+  function daysLong(n){ return L(n + '일', n + ' days'); }
+
+  // ---------- dates ----------
+  function parseDate(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+  function dayNum(dt){ return Math.round(dt.getTime() / 86400000); }
+  function addDays(dt, n){ return new Date(dt.getTime() + n * 86400000); }
+  function addMonths(dt, k){
+    var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + k, d = dt.getUTCDate();
+    var ny = y + Math.floor(m / 12), nm = ((m % 12) + 12) % 12;
+    var last = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(ny, nm, Math.min(d, last)));
+  }
+  function ymd(dt){
+    var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+    return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
+  }
+  function serviceDur(days){
+    var y = Math.floor(days / 365);
+    var m = Math.floor((days - y * 365) / 30);
+    if (lang === 'en') return y + ' yr' + (m ? ' ' + m + ' mo' : '');
+    return y + '년' + (m ? ' ' + m + '개월' : '');
+  }
+
+  // ---------- inputs ----------
+  function readInputs(){
+    var neg = false;
+    function pos(id){ var v = raw(id); if (v < 0) neg = true; return Math.max(0, v); }
+    var useDays = $('useDays').checked;
+    var hire = parseDate($('hireDate').value);
+    var leave = parseDate($('leaveDate').value);
+    var wage3 = pos('wage3'), bonusYear = pos('bonusYear'), leavePayYear = pos('leavePayYear');
+    var sdIn = raw('serviceDays');
+    var ageRaw = raw('age'), monthsRaw = raw('insuredMonths'), dhRaw = raw('dailyHours');
+    var disabled = $('chkDisabled').checked;
+    var baseOvOn = $('chkBaseOverride').checked;
+    var baseOvRaw = raw('baseOverride');
+    if (baseOvRaw < 0) neg = true;
+    var cap2027 = $('chkCap2027').checked;
+    var leaveMode = $('leaveMode').value === 'hourly' ? 'hourly' : 'monthly';
+    var monthlyWage = pos('monthlyWage'), hourlyIn = pos('hourlyWage');
+    var ldhRaw = raw('leaveDailyHours'), ldaysRaw = raw('leaveDays');
+
+    var oor = (ageRaw < 0 || ageRaw > 120 || monthsRaw < 0 || monthsRaw > 600 ||
+      dhRaw < 1 || dhRaw > 8 || ldhRaw < 1 || ldhRaw > 12 || ldaysRaw < 0 || ldaysRaw > 60 ||
+      (useDays && (sdIn < 0 || sdIn > 36500)));
+
+    var age = Math.min(120, Math.max(0, rd(ageRaw)));
+    var months = Math.min(600, Math.max(0, rd(monthsRaw)));
+    var dailyHours = Math.min(8, Math.max(1, rd(dhRaw)));
+    var leaveDailyHours = Math.min(12, Math.max(1, rd(ldhRaw)));
+    var leaveDays = Math.min(60, Math.max(0, rd(ldaysRaw)));
+    var sdDirect = Math.min(36500, Math.max(0, rd(sdIn)));
+
+    var dateErr = '';
+    if (!leave) dateErr = 'leave';
+    else if (!useDays) {
+      if (!hire) dateErr = 'hire';
+      else if (dayNum(leave) < dayNum(hire)) dateErr = 'order';
+    }
+    var serviceDays = 0;
+    if (useDays) serviceDays = sdDirect;
+    else if (!dateErr) serviceDays = dayNum(leave) - dayNum(hire) + 1;
+
+    var avgDays = 0, periodStart = null;
+    if (leave) {
+      periodStart = addDays(addMonths(leave, -3), 1);
+      avgDays = dayNum(leave) - dayNum(periodStart) + 1;
+    }
+    return {
+      useDays: useDays, hire: hire, leave: leave, dateErr: dateErr,
+      serviceDays: serviceDays, avgDays: avgDays, periodStart: periodStart,
+      leaveYear: leave ? leave.getUTCFullYear() : 0,
+      wage3: wage3, bonusYear: bonusYear, leavePayYear: leavePayYear,
+      age: age, months: months, dailyHours: dailyHours, disabled: disabled,
+      baseOvOn: baseOvOn, baseOv: Math.max(0, baseOvRaw), cap2027: cap2027,
+      leaveMode: leaveMode, monthlyWage: monthlyWage, hourlyIn: hourlyIn,
+      leaveDailyHours: leaveDailyHours, leaveDays: leaveDays,
+      neg: neg, oor: oor
+    };
+  }
+
+  function bracketTax(b){
+    if (b <= 0) return 0;
+    if (b <= 14000000) return b * 0.06;
+    if (b <= 50000000) return b * 0.15 - 1260000;
+    if (b <= 88000000) return b * 0.24 - 5760000;
+    if (b <= 150000000) return b * 0.35 - 15440000;
+    if (b <= 300000000) return b * 0.38 - 19940000;
+    if (b <= 500000000) return b * 0.40 - 25940000;
+    if (b <= 1000000000) return b * 0.42 - 35940000;
+    return b * 0.45 - 65940000;
+  }
+
+  function benefitDays(months, senior){
+    if (months < 12) return 120;
+    if (months < 36) return senior ? 180 : 150;
+    if (months < 60) return senior ? 210 : 180;
+    if (months < 120) return senior ? 240 : 210;
+    return senior ? 270 : 240;
+  }
+
+  // ---------- calculation ----------
+  function calc(s){
+    var out = {};
+    // --- severance ---
+    out.totalWage = s.wage3 + s.bonusYear * 3 / 12 + s.leavePayYear * 3 / 12;
+    out.avgDaily = s.avgDays > 0 ? out.totalWage / s.avgDays : 0;
+    out.sevValid = !s.dateErr && s.serviceDays > 0;
+    out.eligible = out.sevValid && s.serviceDays >= 365;
+    out.severance = out.eligible ? rd(out.avgDaily * 30 * s.serviceDays / 365) : 0;
+    out.years = out.eligible ? Math.max(1, Math.ceil(s.serviceDays / 365 - 1e-9)) : 0;
+    out.serviceDed = 0; out.converted = 0; out.convDed = 0; out.base = 0;
+    out.convTax = 0; out.incomeTax = 0; out.localTax = 0; out.net = 0; out.eff = null;
+    if (out.eligible && out.severance > 0) {
+      var y = out.years, raw;
+      if (y <= 5) raw = 1000000 * y;
+      else if (y <= 10) raw = 5000000 + 2000000 * (y - 5);
+      else if (y <= 20) raw = 15000000 + 2500000 * (y - 10);
+      else raw = 40000000 + 3000000 * (y - 20);
+      out.serviceDed = Math.min(out.severance, raw);
+      var afterDed = out.severance - out.serviceDed;
+      out.converted = afterDed * 12 / y;
+      var cv = out.converted, cded;
+      if (cv <= 8000000) cded = cv;
+      else if (cv <= 70000000) cded = 8000000 + (cv - 8000000) * 0.6;
+      else if (cv <= 100000000) cded = 45200000 + (cv - 70000000) * 0.55;
+      else if (cv <= 300000000) cded = 61700000 + (cv - 100000000) * 0.45;
+      else cded = 151700000 + (cv - 300000000) * 0.35;
+      out.convDed = cded;
+      out.base = cv - cded;
+      if (out.base < 0) out.base = 0;
+      out.convTax = bracketTax(out.base);
+      out.incomeTax = Math.max(0, rd(out.convTax / 12 * y));
+      out.localTax = rd(out.incomeTax * 0.1);
+      out.net = out.severance - out.incomeTax - out.localTax;
+      out.eff = out.severance > 0 ? (out.incomeTax + out.localTax) / out.severance * 100 : 0;
+    }
+
+    // --- unemployment benefit ---
+    var u = {};
+    u.baseDay = s.baseOvOn ? s.baseOv : out.avgDaily;
+    u.basisYear = s.leaveYear >= 2027 ? 2027 : 2026;
+    u.minWage = u.basisYear === 2027 ? 10700 : 10320;
+    u.capBase = 113500;
+    if (s.leaveYear >= 2027 && s.cap2027) u.capBase = 10700 * 8 * 1.374;
+    u.capDaily = u.capBase * 0.6;
+    u.floorDaily = u.minWage * s.dailyHours * 0.8;
+    u.cappedBase = Math.min(u.baseDay, u.capBase);
+    u.amount60 = u.cappedBase * 0.6;
+    u.senior = (s.age >= 50) || s.disabled;
+    u.benefitDays = benefitDays(s.months, u.senior);
+    u.state = 'none'; u.daily = 0; u.mode = 'none';
+    if (s.leave && u.baseDay > 0) {
+      u.state = 'ok';
+      if (u.amount60 < u.floorDaily - 1e-9) { u.daily = fl(u.floorDaily); u.mode = 'floor'; }
+      else {
+        u.daily = fl(u.amount60);
+        u.mode = (u.baseDay >= u.capBase) ? 'cap' : '60';
+      }
+    }
+    u.total = u.state === 'ok' ? u.daily * u.benefitDays : 0;
+    u.monthly = u.daily * 30;
+    out.u = u;
+
+    // --- unused leave payout ---
+    var l = {};
+    l.hourly = (s.leaveMode === 'monthly') ? (s.monthlyWage / 209) : s.hourlyIn;
+    l.dailyOrd = l.hourly * s.leaveDailyHours;
+    l.allowance = rd(l.dailyOrd * s.leaveDays);
+    l.state = 'ok';
+    if (l.hourly <= 0) l.state = 'none';
+    else if (s.leaveDays <= 0) l.state = 'zero';
+    out.l = l;
+    return out;
+  }
+
+  // ---------- render: severance ----------
+  function renderSeverance(s, c){
+    var big = $('sevBig'), sub = $('sevSub'), badge = $('sevBadge');
+    var ids = ['mAvgDaily','mAvgDailyD','mTotal3','mService','mServiceD','mNet','rPeriod','rDays','rWage3','rBonus',
+      'rLeave','rTotalWage','rAvgDaily','rServiceDays','rYears','rSeverance','rServiceDed','rConverted','rConvDed',
+      'rTaxBase','rTax','rLocal','rNet','rEffRate'];
+    function clearAll(){ for (var i = 0; i < ids.length; i++) $(ids[i]).textContent = '—'; }
+    var msgs = [];
+
+    if (!c.sevValid) {
+      clearAll();
+      big.textContent = '—'; big.className = 'rbig';
+      sub.textContent = s.dateErr === 'leave' || s.dateErr === 'hire' || s.dateErr === 'order'
+        ? L('입사일과 퇴사일을 확인하면 퇴직금을 계산해요.', 'Check the hire and leave dates to calculate severance.')
+        : L('근속일수를 입력하면 퇴직금을 계산해요.', 'Enter service days to calculate severance.');
+      badge.textContent = L('날짜·근속 입력 필요', 'Dates needed');
+      badge.className = 'rbadge';
+      $('mAvgDailyD').textContent = ''; $('mServiceD').textContent = '';
+    } else if (!c.eligible) {
+      big.textContent = L('1년 미만 · 해당 없음', 'Under 1 year — not eligible');
+      big.className = 'rbig';
+      sub.textContent = L('계속근로 1년 미만(' + daysLong(s.serviceDays) + ')은 법정 퇴직금이 발생하지 않아요.', 'Under 1 year of service (' + daysLong(s.serviceDays) + ') — no statutory severance pay.');
+      badge.textContent = L('법정 퇴직금 없음', 'No statutory severance');
+      badge.className = 'rbadge';
+      $('mAvgDaily').textContent = fmt(c.avgDaily);
+      $('mAvgDailyD').textContent = L('3개월 ' + s.avgDays + '일 기준', 'over ' + s.avgDays + ' days');
+      $('mTotal3').textContent = fmt(c.totalWage);
+      $('mService').textContent = daysLong(s.serviceDays);
+      $('mServiceD').textContent = serviceDur(s.serviceDays);
+      $('mNet').textContent = '—';
+      $('rPeriod').textContent = s.periodStart ? ymd(s.periodStart) + ' ~ ' + ymd(s.leave) : '—';
+      $('rDays').textContent = s.avgDays > 0 ? daysLong(s.avgDays) : '—';
+      $('rWage3').textContent = fmt(s.wage3);
+      $('rBonus').textContent = fmt(s.bonusYear * 3 / 12);
+      $('rLeave').textContent = fmt(s.leavePayYear * 3 / 12);
+      $('rTotalWage').textContent = fmt(c.totalWage);
+      $('rAvgDaily').textContent = fmt(c.avgDaily);
+      $('rServiceDays').textContent = daysLong(s.serviceDays);
+      $('rYears').textContent = '—';
+      $('rSeverance').textContent = fmt(0);
+      $('rServiceDed').textContent = '—';
+      $('rConverted').textContent = '—';
+      $('rConvDed').textContent = '—';
+      $('rTaxBase').textContent = '—';
+      $('rTax').textContent = '—';
+      $('rLocal').textContent = '—';
+      $('rNet').textContent = '—';
+      $('rEffRate').textContent = '—';
+    } else {
+      big.textContent = fmt(c.severance);
+      big.className = 'rbig pos';
+      sub.textContent = L('근속 ' + serviceDur(s.serviceDays) + ' · 1일 평균임금 ' + fmt(c.avgDaily) + ' × 30일', 'Service ' + serviceDur(s.serviceDays) + ' · daily average wage ' + fmt(c.avgDaily) + ' × 30');
+      badge.textContent = L('실수령 ' + fmt(c.net) + ' (세금 ' + fmt(c.incomeTax + c.localTax) + ')', 'Take-home ' + fmt(c.net) + ' (tax ' + fmt(c.incomeTax + c.localTax) + ')');
+      badge.className = 'rbadge';
+      $('mAvgDaily').textContent = fmt(c.avgDaily);
+      $('mAvgDailyD').textContent = L('3개월 ' + s.avgDays + '일 기준', 'over ' + s.avgDays + ' days');
+      $('mTotal3').textContent = fmt(c.totalWage);
+      $('mService').textContent = daysLong(s.serviceDays);
+      $('mServiceD').textContent = serviceDur(s.serviceDays);
+      $('mNet').textContent = fmt(c.net);
+      $('rPeriod').textContent = ymd(s.periodStart) + ' ~ ' + ymd(s.leave);
+      $('rDays').textContent = daysLong(s.avgDays);
+      $('rWage3').textContent = fmt(s.wage3);
+      $('rBonus').textContent = fmt(s.bonusYear * 3 / 12);
+      $('rLeave').textContent = fmt(s.leavePayYear * 3 / 12);
+      $('rTotalWage').textContent = fmt(c.totalWage);
+      $('rAvgDaily').textContent = fmt(c.avgDaily);
+      $('rServiceDays').textContent = daysLong(s.serviceDays);
+      $('rYears').textContent = L(c.years + '년', c.years + (c.years === 1 ? ' year' : ' years'));
+      $('rSeverance').textContent = fmt(c.severance);
+      $('rServiceDed').textContent = fmt(c.serviceDed);
+      $('rConverted').textContent = fmt(c.converted);
+      $('rConvDed').textContent = fmt(c.convDed);
+      $('rTaxBase').textContent = fmt(c.base);
+      $('rTax').textContent = fmt(c.incomeTax);
+      $('rLocal').textContent = fmt(c.localTax);
+      $('rNet').textContent = fmt(c.net);
+      $('rEffRate').textContent = c.eff === null ? '—' : pct(c.eff);
+    }
+
+    if (s.dateErr === 'leave') msgs.push(L('퇴사일(이직일)을 입력하세요.', 'Enter your leave date.'));
+    else if (s.dateErr === 'hire') msgs.push(L('입사일을 입력하세요. (또는 근속일수 직접 입력)', 'Enter your hire date (or enter service days directly).'));
+    else if (s.dateErr === 'order') msgs.push(L('퇴사일이 입사일보다 빨라요.', 'The leave date is earlier than the hire date.'));
+    else if (s.serviceDays <= 0) msgs.push(L('근속일수를 1일 이상 입력하세요.', 'Enter at least 1 service day.'));
+    else if (!c.eligible) msgs.push(L('계속근로 1년 미만은 법정 퇴직금이 발생하지 않아요.', 'Under one year of continuous service there is no statutory severance pay.'));
+    if (s.neg) msgs.push(L('음수 금액은 0으로 계산했어요.', 'Negative amounts are treated as 0.'));
+    if (s.oor) msgs.push(L('범위를 벗어난 값은 한도로 조정했어요.', 'Out-of-range values were clamped.'));
+    setWarn('sevWarn', msgs.join(' '), true);
+  }
+
+  // ---------- render: unemployment ----------
+  function renderUnemp(s, c){
+    var u = c.u;
+    var big = $('unempBig'), sub = $('unempSub'), badge = $('unempBadge');
+    var ids = ['uDays','uDaysD','uTotal','uTotalD','uBase','uBaseD','uMonthly','uBaseRow','uBaseSrc','uCapBase','uCap',
+      'uFloor','uAmount60','uDailyRow','uDailyRowS','uSeniorRow','uDaysRow','uTotalRow','uMonthlyRow','uMinWageRow'];
+    var msgs = [];
+    var seniorTxt = s.age >= 50 ? L('50세 이상', 'Age 50+') : (s.disabled ? L('장애인 등', 'Disability') : L('50세 미만', 'Under 50'));
+
+    if (u.state !== 'ok') {
+      big.textContent = '—'; big.className = 'rbig';
+      sub.textContent = L('퇴사일과 기초일액(또는 퇴직 전 평균임금)을 입력하면 1일 구직급여를 계산해요.', 'Enter the leave date and a base daily wage (or the average wage) to estimate the daily allowance.');
+      badge.textContent = L('기준 입력 필요', 'Input needed');
+      badge.className = 'rbadge';
+      for (var i = 0; i < ids.length; i++) $(ids[i]).textContent = '—';
+    } else {
+      big.textContent = fmtI(u.daily);
+      big.className = 'rbig ' + (u.mode === 'floor' ? 'neg' : 'pos');
+      if (u.mode === 'floor') {
+        sub.textContent = L('평균임금의 60%(' + fmtF(u.amount60) + ')보다 하한액(' + fmtF(u.floorDaily) + ')이 높아 하한액을 적용했어요.', 'The floor (' + fmtF(u.floorDaily) + ') is higher than 60% of the average wage (' + fmtF(u.amount60) + '), so the floor applies.');
+        badge.textContent = L('하한액 적용', 'Floor applied');
+      } else if (u.mode === 'cap') {
+        sub.textContent = L('기초일액이 상한 ' + fmt(u.capBase) + '을 넘어 상한액 ' + fmtI(u.daily) + '을 적용했어요.', 'The base wage exceeds the cap ' + fmt(u.capBase) + ', so the capped ' + fmtI(u.daily) + ' applies.');
+        badge.textContent = L('상한액 적용', 'Cap applied');
+      } else {
+        sub.textContent = L('기초일액 ' + fmt(u.baseDay) + ' × 60% = ' + fmtI(u.daily), 'Base wage ' + fmt(u.baseDay) + ' × 60% = ' + fmtI(u.daily));
+        badge.textContent = L('평균임금의 60%', '60% of average wage');
+      }
+      $('uDays').textContent = daysLong(u.benefitDays);
+      $('uDaysD').textContent = seniorTxt + ' · ' + L(s.months + '개월', s.months + ' mo');
+      $('uTotal').textContent = fmt(u.total);
+      $('uTotalD').textContent = L('1일액 × ' + u.benefitDays + '일', 'daily × ' + u.benefitDays + ' days');
+      $('uBase').textContent = fmt(u.baseDay);
+      $('uBaseD').textContent = s.baseOvOn ? L('직접 입력', 'entered') : (u.baseDay > u.capBase ? L('기초일액 상한 적용', 'capped base') : L('퇴직 전 3개월 평균임금', '3-month average wage'));
+      $('uMonthly').textContent = fmt(u.monthly);
+      $('uBaseRow').textContent = fmt(u.baseDay);
+      $('uBaseSrc').textContent = s.baseOvOn ? L('직접 입력', 'Entered manually') : L('자동 — 퇴직 전 3개월 평균임금', 'Automatic — 3-month average wage');
+      $('uCapBase').textContent = fmt(u.capBase);
+      $('uCap').textContent = fmtF(u.capDaily);
+      $('uFloor').textContent = fmtF(u.floorDaily);
+      $('uAmount60').textContent = fmtF(u.amount60);
+      $('uDailyRow').textContent = fmtI(u.daily);
+      $('uDailyRowS').textContent = u.mode === 'floor' ? L('하한액 적용', 'floor applied') : (u.mode === 'cap' ? L('상한액 적용', 'cap applied') : L('평균임금의 60%', '60% of average wage'));
+      $('uSeniorRow').textContent = seniorTxt;
+      $('uDaysRow').textContent = daysLong(u.benefitDays);
+      $('uTotalRow').textContent = fmt(u.total);
+      $('uMonthlyRow').textContent = fmt(u.monthly);
+      $('uMinWageRow').textContent = L(u.basisYear + '년 최저임금 ' + num(u.minWage) + '원', u.basisYear + ' minimum wage ₩' + num(u.minWage)) + ' · ' + L('하한 ' + fmtF(u.floorDaily), 'floor ' + fmtF(u.floorDaily));
+    }
+
+    if (!s.leave) msgs.push(L('퇴사일(이직일)을 입력하세요.', 'Enter your leave date.'));
+    else if (u.state !== 'ok') msgs.push(L('기초일액이 0원이에요 — 퇴직 전 3개월 급여를 입력하거나 기초일액 직접 입력을 체크하세요.', 'The base daily wage is ₩0 — enter the last 3 months of pay or tick "Enter the base daily wage directly".'));
+    if (u.state === 'ok' && s.months < 18) msgs.push(L('고용보험 가입 18개월 미만 — 수급 자격(이직 전 18개월 중 피보험 단위기간 180일 이상)을 확인하세요.', 'Under 18 insured months — check the eligibility rule (180 insured days in the 18 months before leaving).'));
+    if (s.leaveYear >= 2027 && !s.cap2027 && u.floorDaily > u.capDaily) msgs.push(L('2027년 이직자는 현행 시행령에서 하한액이 상한액보다 높아 하한액이 지급돼요. 상한액 개정안이 공포되면 금액이 달라질 수 있어요.', 'For 2027 leave dates the floor is higher than the cap under the current decree, so the floor is paid. The amount may change once the cap amendment is promulgated.'));
+    if (s.leave && s.leaveYear <= 2025) msgs.push(L('2026년 이전 이직일은 2026년 기준(최저임금 10,320원)으로 계산했어요.', 'Leave dates before 2026 were calculated with 2026 rules (minimum wage ₩10,320).'));
+    if (s.leave && s.leaveYear > 2027) msgs.push(L('2028년 이후 이직일은 2027년 기준으로 계산했어요 — 최저임금·상한액이 바뀔 수 있어요.', 'Leave dates in 2028 or later use 2027 rules — the minimum wage and cap may change.'));
+    if (s.neg) msgs.push(L('음수 금액은 0으로 계산했어요.', 'Negative amounts are treated as 0.'));
+    if (s.oor) msgs.push(L('범위를 벗어난 값은 한도로 조정했어요 (나이 0~120, 가입기간 0~600개월, 소정근로시간 1~8시간).', 'Out-of-range values were clamped (age 0–120, insured 0–600 months, daily hours 1–8).'));
+    setWarn('unempWarn', msgs.join(' '), true);
+  }
+
+  // ---------- render: leave payout ----------
+  function renderLeave(s, c){
+    var l = c.l;
+    var big = $('leaveBig'), sub = $('leaveSub'), badge = $('leaveBadge');
+    var ids = ['lHourly','lDaily','lDays','lTotal','lModeRow','lMonthly','lHours','lHourly2','lHoursDay','lDaily2','lDaysRow','lTotalRow','lAvgReflect'];
+    var msgs = [];
+
+    $('lModeRow').textContent = s.leaveMode === 'monthly' ? L('월 통상임금 ÷ 209시간', 'Monthly wage ÷ 209 h') : L('통상시급 직접 입력', 'Hourly wage entered directly');
+    $('lMonthly').textContent = s.leaveMode === 'monthly' ? fmt(s.monthlyWage) : '—';
+    $('lHours').textContent = s.leaveMode === 'monthly' ? L('209시간', '209 h') : '—';
+    $('lHourly2').textContent = l.hourly > 0 ? fmt(l.hourly) : '—';
+    $('lHoursDay').textContent = L(s.leaveDailyHours + '시간', s.leaveDailyHours + ' h');
+    $('lDaily2').textContent = l.hourly > 0 ? fmt(l.dailyOrd) : '—';
+    $('lDaysRow').textContent = daysLong(s.leaveDays);
+    $('lHourly').textContent = l.hourly > 0 ? fmt(l.hourly) : '—';
+    $('lDaily').textContent = l.hourly > 0 ? fmt(l.dailyOrd) : '—';
+    $('lDays').textContent = daysLong(s.leaveDays);
+
+    if (l.state === 'none') {
+      big.textContent = '—'; big.className = 'rbig';
+      sub.textContent = L('월 통상임금(또는 통상시급)을 입력하면 연차수당을 계산해요.', 'Enter the monthly ordinary wage (or hourly wage) to calculate the leave payout.');
+      badge.textContent = L('임금 입력 필요', 'Wage needed'); badge.className = 'rbadge';
+      $('lTotal').textContent = '—'; $('lTotalRow').textContent = '—'; $('lAvgReflect').textContent = '—';
+    } else if (l.state === 'zero') {
+      big.textContent = fmt(0); big.className = 'rbig';
+      sub.textContent = L('미사용 연차일수가 0일이에요.', 'You have 0 unused leave days.');
+      badge.textContent = L('미사용 연차 없음', 'No unused leave'); badge.className = 'rbadge';
+      $('lTotal').textContent = fmt(0); $('lTotalRow').textContent = fmt(0); $('lAvgReflect').textContent = fmt(0);
+    } else {
+      big.textContent = fmt(l.allowance); big.className = 'rbig pos';
+      sub.textContent = L('통상시급 ' + fmt(l.hourly) + ' × ' + s.leaveDailyHours + '시간 × ' + s.leaveDays + '일', 'Hourly wage ' + fmt(l.hourly) + ' × ' + s.leaveDailyHours + ' h × ' + s.leaveDays + ' days');
+      badge.textContent = L('세전', 'Gross'); badge.className = 'rbadge';
+      $('lTotal').textContent = fmt(l.allowance);
+      $('lTotalRow').textContent = fmt(l.allowance);
+      $('lAvgReflect').textContent = fmt(l.allowance * 3 / 12);
+    }
+
+    if (l.state === 'none') msgs.push(L('월 통상임금(또는 통상시급)을 입력하세요.', 'Enter the monthly ordinary wage (or hourly wage).'));
+    if (s.neg) msgs.push(L('음수 금액은 0으로 계산했어요.', 'Negative amounts are treated as 0.'));
+    if (s.oor) msgs.push(L('범위를 벗어난 값은 한도로 조정했어요 (1일 소정근로시간 1~12시간, 미사용 연차 0~60일).', 'Out-of-range values were clamped (daily hours 1–12, unused leave 0–60 days).'));
+    setWarn('leaveWarn', msgs.join(' '), true);
+  }
+
+  function renderAll(){
+    var s = readInputs();
+    // keep helper fields in sync (display only)
+    if (!s.useDays) {
+      $('serviceDays').value = s.serviceDays > 0 && !s.dateErr ? String(s.serviceDays) : '';
+    }
+    if (s.leaveMode === 'monthly') {
+      $('hourlyWage').value = s.monthlyWage > 0 ? String(rd(s.monthlyWage / 209)) : '';
+      $('hourlyWage').disabled = true;
+      $('monthlyWage').disabled = false;
+    } else {
+      $('hourlyWage').disabled = false;
+      $('monthlyWage').disabled = true;
+    }
+    if (!s.baseOvOn) {
+      var c0 = calc(s);
+      $('baseOverride').value = c0.avgDaily > 0 ? String(rd(c0.avgDaily)) : '';
+    }
+    var c = calc(s);
+    renderSeverance(s, c);
+    renderUnemp(s, c);
+    renderLeave(s, c);
+    window.__last = { s: s, c: c };
+  }
+
+  // ---------- events ----------
+  $('btnLangKr').addEventListener('click', function(){ applyLang('ko'); });
+  $('btnLangEn').addEventListener('click', function(){ applyLang('en'); });
+
+  var chipNodes = document.querySelectorAll('.chip');
+  for (var ci = 0; ci < chipNodes.length; ci++) {
+    chipNodes[ci].addEventListener('click', function(){
+      var t = $(this.getAttribute('data-target'));
+      if (!t) return;
+      t.value = this.getAttribute('data-val');
+      renderAll();
+    });
+  }
+  var numNodes = document.querySelectorAll('input[type=number]');
+  for (var q = 0; q < numNodes.length; q++) {
+    numNodes[q].addEventListener('input', renderAll);
+    numNodes[q].addEventListener('change', renderAll);
+  }
+  var dateNodes = document.querySelectorAll('input[type=date]');
+  for (var di = 0; di < dateNodes.length; di++) {
+    dateNodes[di].addEventListener('input', renderAll);
+    dateNodes[di].addEventListener('change', renderAll);
+  }
+  $('useDays').addEventListener('change', function(){
+    $('serviceDays').disabled = !this.checked;
+    renderAll();
+  });
+  var chkNodes = document.querySelectorAll('input[type=checkbox]');
+  for (var k = 0; k < chkNodes.length; k++) {
+    chkNodes[k].addEventListener('change', function(){
+      if (this.id === 'chkBaseOverride') $('baseOverride').disabled = !this.checked;
+      renderAll();
+    });
+  }
+  $('leaveMode').addEventListener('change', function(){
+    var hourly = this.value === 'hourly';
+    $('hourlyWage').disabled = !hourly;
+    $('monthlyWage').disabled = hourly;
+    renderAll();
+  });
+
+  captureKr();
+  applyLang('ko');
+  window.__sev = {
+    readInputs: readInputs, calc: calc, renderAll: renderAll,
+    bracketTax: bracketTax, benefitDays: benefitDays
+  };
+})();
+</script>
+</body>
+</html>
