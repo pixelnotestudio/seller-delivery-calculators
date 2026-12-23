@@ -1,4 +1,4 @@
-# 10 Free Browser Calculators + 9 Excel Trackers ($1.99) — PixelNoteStudio
+# 11 Free Browser Calculators + 9 Excel Trackers ($1.99) — PixelNoteStudio
 
 [![Live demo — GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-1e7a58?style=for-the-badge)](https://pixelnotestudio.github.io/seller-delivery-calculators/)
 [![itch.io — Calculator #1](https://img.shields.io/badge/itch.io-Seller%20%26%20Freelancer%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator)
@@ -11,10 +11,11 @@
 [![itch.io — Calculator #8](https://img.shields.io/badge/itch.io-Break--Even%20%28BEP%29%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/bep-calculator)
 [![itch.io — Calculator #9](https://img.shields.io/badge/itch.io-Housing%20Cost%20%26%20Mortgage%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/housing-mortgage-tax-calculator)
 [![itch.io — Calculator #10](https://img.shields.io/badge/itch.io-Savings%20%26%20Emergency%20Fund%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/savings-goal-calculator)
+[![itch.io — Calculator #11](https://img.shields.io/badge/itch.io-Couple%20%26%20Household%20Bill%20Split%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/couple-budget-split-calculator)
 [![Gumroad — 9 Excel Trackers at $1.99](https://img.shields.io/badge/Gumroad-9%20Excel%20Trackers%20at%20%241.99-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
 [![Ko-fi Shop — templates $1.99–$2.99](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%241.99--%242.99-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
 
-Ten free, single-file HTML calculators for the back office of a one-person business: **seller margin, delivery-app fees, VAT & 3.3% freelancer income tax, creator fees (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal), freelance hourly rate & project quote, Korean salary take-home with 4 insurances & severance, 2026 year-end tax refund & credit-card golden ratio, fixed-cost break-even (BEP) sales, Korean housing cost (jeonse vs rent vs buy, mortgage refinance break-even, monthly-rent tax credit), and 2027 savings goal, compound growth & emergency fund** (KR/EN). No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
+Eleven free, single-file HTML calculators for the back office of a one-person business: **seller margin, delivery-app fees, VAT & 3.3% freelancer income tax, creator fees (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal), freelance hourly rate & project quote, Korean salary take-home with 4 insurances & severance, 2026 year-end tax refund & credit-card golden ratio, fixed-cost break-even (BEP) sales, Korean housing cost (jeonse vs rent vs buy, mortgage refinance break-even, monthly-rent tax credit), 2027 savings goal, compound growth & emergency fund, and a couple & household bill split & settlement calculator (50:50 or income ratio, who pays whom, date budget, joint savings goal)** (KR/EN). No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
 
 If you want to keep your numbers, **9 Excel trackers are $1.99 each** (launch specials from $0.99 to $2.99) on [Gumroad](https://pixelnotestudio.gumroad.com), [Payhip](https://payhip.com/PixelNoteStudio) and [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop).
 
@@ -32,8 +33,9 @@ If you want to keep your numbers, **9 Excel trackers are $1.99 each** (launch sp
 | 8 | **2027 고정비·손익분기점(BEP) & 목표매출 계산기** (Korean) — monthly fixed costs (rent, maintenance, labor, subscriptions) + variable cost % + average ticket + business days; contribution margin, monthly & daily break-even sales, customers or orders per month and day, target-profit sales, current-sales gap, and 4 what-if levers (fixed −10%, variable −5%p, ticket +10%, target +₩1M) | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/bep-calculator/) | [itch.io](https://pixelnotestudio.itch.io/bep-calculator) | [`bep-calculator/index.html`](bep-calculator/index.html) |
 | 9 | **전월세·주담대 갈아타기·월세 세액공제 계산기** (Korean) — monthly real housing cost for jeonse, monthly rent and buying (deposit opportunity cost + loan interest + maintenance − rent tax credit), mortgage refinance break-even (old vs new rate, prepayment fee, closing costs → break-even month, total interest saved), 2026 monthly-rent tax credit (17% / 15%, ₩10M cap) with a 4-point eligibility check | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/housing-calculator/) | [itch.io](https://pixelnotestudio.itch.io/housing-mortgage-tax-calculator) | [`housing-calculator/index.html`](housing-calculator/index.html) |
 | 10 | **2027 Savings, Compound & Emergency Fund Calculator** (Korean / English) — months to a savings goal from initial deposit + monthly saving × annual rate (monthly compounding or simple interest), 15.4% interest tax / 9.9% ISA / 0% tax-free, after-tax balance and interest, inflation-adjusted real value and real-goal month, emergency fund target for 3 / 6 / 9 / 12 months of essentials with gap and months to fill, yearly chart & table | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/savings-calculator/) | [itch.io](https://pixelnotestudio.itch.io/savings-goal-calculator) | [`savings-calculator/index.html`](savings-calculator/index.html) |
+| 11 | **2027 Couple & Household Bill Split & Settlement Calculator** (Korean / English) — 8 shared expense categories with who paid what, 50:50 / income-ratio / custom split, who pays whom and how much this month and per year, 50:50 vs income-ratio comparison, date-night budget pace, and a joint savings goal with monthly share and months to goal | [Open](https://pixelnotestudio.github.io/seller-delivery-calculators/couple-calculator/) | [itch.io](https://pixelnotestudio.itch.io/couple-budget-split-calculator) | [`couple-calculator/index.html`](couple-calculator/index.html) |
 
-> Calculators 1–3 and 6–9 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT, 3.3% withholding, Korean salary withholding, BEP, Korean housing and annual tax rules). Calculators 4–5 are in English for global creator platforms and freelancers; calculator 10 is in both Korean and English. The code is plain HTML/CSS/JS and easy to translate.
+> Calculators 1–3 and 6–9 are in Korean because the rates and tax rules are for the Korean market (Naver Smart Store, Coupang, Baemin, Coupang Eats, Yogiyo, Korean VAT, 3.3% withholding, Korean salary withholding, BEP, Korean housing and annual tax rules). Calculators 4–5 are in English for global creator platforms and freelancers; calculators 10–11 are in both Korean and English. The code is plain HTML/CSS/JS and easy to translate.
 
 ## What the calculators do
 
@@ -134,6 +136,15 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - Default example (KR): ₩5,000,000 + ₩500,000/month at 4.5% monthly compounding, 15.4% tax, 2.5% inflation → **46 months (3 yr 10 mo)**, after-tax ₩30,530,592 (pre-tax interest ₩2,991,244 − tax ₩460,652 = after-tax interest ₩2,530,592), real value ₩27,773,274; reached in real terms in **51 months (4 yr 3 mo)**; emergency fund ₩12,000,000 for 6 months, currently 1.0 month covered, gap ₩10,000,000 → 20 months at ₩500,000/month
 - Other examples: simple 4.5% → 46 months / ₩30,371,444 · 0% → 50 months / ₩30,000,000 · tax 0% → 45 months / ₩30,377,329 · ISA 9.9% → 45 months / ₩30,092,473 · inflation 4% → real ₩26,268,832, real goal 4 yr 7 mo · no initial deposit → 55 months / ₩30,019,547 · ₩3M/month at 6% to ₩1B → 202 months (16 yr 10 mo) / ₩1,000,597,564 · simple 8%, ₩1M/month to ₩100M → 72 months / ₩100,476,640
 
+### 11. 2027 Couple & Household Bill Split & Settlement Calculator (Korean / English)
+
+- Inputs: partner A / B monthly income (default ₩4,000,000 / ₩3,000,000), split mode (income ratio / 50:50 / custom %, default 60%), 8 monthly shared expense categories with a payer toggle for each (housing ₩1,200,000, utilities ₩250,000, insurance ₩180,000, other fixed ₩0, groceries ₩600,000, dining ₩300,000, transport ₩200,000, other variable ₩0), date-night budget & spent (₩400,000 / ₩230,000), joint savings goal (₩10,000,000), current joint savings (₩2,000,000), monthly joint saving (₩500,000), goal months (12)
+- Outputs: 50:50 vs income-ratio split share, fair share per partner, paid vs fair share balance, **who pays whom and how much this month** and per year, share-of-income burden %; split comparison table; date-night budget remaining / pace / annual budget; joint savings progress, months to goal, required monthly saving, monthly share per partner and expected balance at the goal month
+- Math: `shareA = 0.5 (even) | incomeA ÷ (incomeA + incomeB) (income) | customA% ÷ 100` (both incomes 0 → 50:50 with a warning); `fairA = round(total × shareA)`, `fairB = total − fairA`; `balA = paidA − fairA` → `balA > 0` means B → A balA, `balA < 0` means A → B |balA|; annual = monthly settlement × 12; burden % = fair share ÷ own monthly income
+- Default example (KR): income ₩4,000,000 / ₩3,000,000 (A 57.1% : B 42.9%), shared expenses ₩2,730,000 (A paid ₩1,680,000, B ₩1,050,000) → **B → A ₩120,000 this month** (A fair ₩1,560,000 / B ₩1,170,000); annual ₩1,440,000; burden A 39% · B 39%. At 50:50 it would be **B → A ₩315,000** — income ratio means A pays ₩195,000 more and B ₩195,000 less. Date-night budget ₩400,000, spent ₩230,000 (57.5%) → ₩170,000 left. Joint savings: ₩2,000,000 of ₩10,000,000 (20%), ₩500,000/month → **16 months (1 yr 4 mo)**; for a 12-month goal ₩666,667/month is needed (₩166,667 short), expected ₩8,000,000 (80%)
+- Other examples: custom 60% → B → A ₩42,000 · custom 0% → B → A ₩1,680,000 · custom 100% → A → B ₩1,050,000 · reverse payer → A → B ₩460,000 · exactly even (₩1,000,000 each) → nothing to settle · both incomes 0 → 50:50 fallback + warning → B → A ₩315,000 · zero expenses → "no expenses" state · date-night overspend ₩450,000 of ₩300,000 → ₩150,000 over (150%) · goal already met (₩12,000,000 ≥ ₩10,000,000) → 120% · ₩700,000/month → 12 months, ₩33,333 spare · ₩400,000/month → 20 months, 8 months short
+- Paid template: 2027 Couple & Household Budget Tracker — $1.99 ([Gumroad](https://pixelnotestudio.gumroad.com/l/2027couple) · [Payhip](https://payhip.com/b/G8kN5) · [Ko-fi](https://ko-fi.com/s/74dbe1ba3b)); Korean edition on Kmong #971898 (₩12,000, pending approval) · 1:1 custom builds #943437
+
 ## Full versions — 9 Excel trackers at $1.99 (launch specials $0.99–$2.99)
 
 The free web calculators are the funnel; the repeat-use workbooks live on Gumroad, Payhip and Ko-fi:
@@ -167,7 +178,7 @@ Five Korean Excel/PDF starters plus 1:1 custom Excel/Notion builds are live on K
 | 5 | 급여명세서 4대보험 연차 자동계산 엑셀 + PDF (20 employees, payroll ledger, tax table) | 5,000원 | [kmong.com/gig/928202](https://kmong.com/gig/928202) |
 | 9 | 엑셀 자동화 · 노션 업무시스템 1:1 맞춤 제작 (STANDARD 30,000 / DELUXE 70,000 / PREMIUM 150,000원) | 30,000원 | [kmong.com/gig/943437](https://kmong.com/gig/943437) |
 
-Calculator CTAs: `seller-margin`, `delivery-fee`, `bep` → #927622 · `tax` → #925424 · `salary`, `yearend-tax` → #928202 · `savings` → #924661 · `freelance-rate` → #925424 + #943437 · `#943437` custom builds stay on every CTA.
+Calculator CTAs: `seller-margin`, `delivery-fee`, `bep` → #927622 · `tax` → #925424 · `salary`, `yearend-tax` → #928202 · `savings` → #924661 · `freelance-rate` → #925424 + #943437 · `couple-calculator` → #971898 (₩12,000, pending approval) + #943437 · `#943437` custom builds stay on every CTA.
 
 ## Run locally
 
@@ -184,6 +195,7 @@ yearend-tax-calculator/index.html
 bep-calculator/index.html
 housing-calculator/index.html
 savings-calculator/index.html
+couple-calculator/index.html
 ```
 
 Or embed one in an iframe:
@@ -195,7 +207,7 @@ Or embed one in an iframe:
 ## Repo layout
 
 ```
-index.html                        landing page (links to all 10 calculators + 9 Excel trackers)
+index.html                        landing page (links to all 11 calculators + 9 Excel trackers)
 seller-margin-calculator/
   index.html                      calculator #1 — seller margin + freelancer take-home
 delivery-fee-calculator/
@@ -216,6 +228,8 @@ housing-calculator/
   index.html                      calculator #9 — jeonse vs rent vs buy, mortgage refinance break-even, rent tax credit (Korean)
 savings-calculator/
   index.html                      calculator #10 — 2027 savings goal, compound growth & emergency fund (Korean / English)
+couple-calculator/
+  index.html                      calculator #11 — 2027 couple & household bill split, settlement, date budget & joint savings goal (Korean / English)
 LICENSE                           MIT
 ```
 
