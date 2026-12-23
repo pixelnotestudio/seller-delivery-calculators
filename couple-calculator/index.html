@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 커플·부부 생활비 분담·정산 계산기 — 누가 누구에게 얼마? | PixelNoteStudio</title>
+<meta name="description" id="metaDesc" content="두 사람의 월소득과 월 고정비·변동비, 각자 결제한 금액을 넣으면 50:50 또는 소득 비율로 나눌 때 누가 누구에게 얼마를 보내야 하는지 바로 정산하는 무료 웹 계산기. 데이트 예산·공동저축 목표 시뮬레이터 포함.">
+<meta property="og:title" content="2027 커플·부부 생활비 분담·정산 계산기">
+<meta property="og:description" content="50:50 vs 소득 비율 분담, 누가 누구에게 얼마를 보낼지 즉시 정산, 데이트 예산·공동저축 목표 — 무료 계산기.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#102822; --ink2:#173a30; --paper:#f7f5ee; --card:#ffffff;
+    --mint:#94c4ae; --mint-bg:#e4efea; --mint-line:#c7dfd4;
+    --gold:#debe82;
+    --text:#1f2328; --muted:#5f6b68; --line:#dde8e4;
+    --green:#1e7a58; --red:#c2413b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
+  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:22px 0 22px}
+  .hero .wrap{padding-bottom:0}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--mint);font-weight:700}
+  .brand .dot{width:8px;height:8px;border-radius:2px;background:var(--gold);display:inline-block}
+  .langsw{display:inline-flex;background:rgba(148,196,174,.14);border:1px solid rgba(148,196,174,.38);border-radius:999px;padding:3px;gap:2px}
+  .langsw button{border:0;background:transparent;color:#cfe2d9;font-family:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer;letter-spacing:.01em}
+  .langsw button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+  .hero h1{font-size:26px;line-height:1.28;margin:14px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:14px;color:#cfe2d9}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .badges span{font-size:12px;background:rgba(148,196,174,.16);border:1px solid rgba(148,196,174,.35);color:#dceee5;padding:4px 10px;border-radius:999px}
+
+  .section-label{font-size:12px;letter-spacing:.1em;font-weight:700;color:#8a7a52;margin:18px 2px 8px}
+  .blocktitle{font-size:13px;font-weight:800;color:var(--ink);margin:16px 2px 8px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,34,.03)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field .inp{position:relative}
+  .field input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 34px 11px 12px;font-size:16px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .field input[type=number]:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .field .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+  .field .hint{font-size:11px;color:#8a9692;line-height:1.35}
+  .hint{font-size:11px;color:#8a9692;line-height:1.4}
+
+  select.sel{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:15px;font-weight:700;color:var(--text);background:#fcfbf7;font-family:inherit}
+  select.sel:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#f7faf8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:active{background:var(--mint-bg)}
+
+  .result{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;scroll-margin-top:78px}
+  .result::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(222,190,130,.18),transparent 70%)}
+  .result .rlabel{font-size:12px;color:#a9c9bc;font-weight:600;letter-spacing:.02em}
+  .result .rbig{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}
+  .result .rbig.pos{color:#9fe3c2}
+  .result .rbig.neg{color:#f3b0a8}
+  .result .rsub{font-size:13px;color:#cfe2d9}
+  .result .rbadge{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb}
+  .result.light{background:#fff;border:1px solid var(--line);color:var(--text)}
+  .result.light::after{display:none}
+  .result.light .rlabel{color:var(--muted)}
+  .result.light .rbig{color:var(--ink)}
+  .result.light .rsub{color:var(--muted)}
+  .result.light .rbadge{background:var(--mint-bg);border-color:var(--mint-line);color:#2c6d59}
+  .result.light .rbadge.short{background:#fdecea;border-color:#f3c1bd;color:#8e2f2a}
+  .result.light .rbig.pos{color:var(--green)}
+  .result.light .rbig.neg{color:var(--red)}
+  .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
+  .warn.show{display:block}
+  .warn.info{background:#fbf6ea;border-color:#efe2c4;color:#7a5a1f}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+  .metric .k{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3;min-height:15px}
+  .metric .v{font-size:17px;font-weight:800;color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+  .metric .d{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600;line-height:1.35}
+  .metric.gold{background:#fbf6ea;border-color:#efe2c4}
+  .metric.gold .v{color:#7a5a1f}
+  .metric.first{border-color:#c7dfd4;background:#f3faf6}
+  .metric.first .v{color:var(--green)}
+
+  .rows{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eef2f0;font-size:13.5px}
+  .row:last-child{border-bottom:0}
+  .row .rk{color:var(--muted);min-width:0}
+  .row .rk small{display:block;font-size:11px;color:#93a09c}
+  .row .rv{font-weight:800;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .row .rv.g{color:var(--green)}
+  .row .rv.r{color:var(--red)}
+  .row.total .rk{color:var(--text);font-weight:700}
+  .row.total .rv{font-size:17px;color:var(--ink)}
+  .row.total .rv.g{color:var(--green)}
+  .row.total .rv.r{color:var(--red)}
+  .row.sel{background:#fbf6ea;border-radius:8px;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
+  .row.sel .rk{color:#7a5a1f;font-weight:700}
+  .row.sel .rv{color:#7a5a1f}
+
+  .note{font-size:11.5px;color:#8a9692;line-height:1.55;margin:10px 2px 0}
+  details.ref{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+  details.ref summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:13px}
+  details.ref .formula{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;color:var(--ink);white-space:pre-wrap}
+  details.ref p{margin:8px 0 0;font-size:11.5px;color:#8a9692}
+  details.ref ul{margin:8px 0 0;padding-left:18px;font-size:12px}
+  details.ref li{margin-bottom:4px}
+  .tblwrap{overflow-x:auto}
+
+  /* ---- language visibility ---- */
+  html[data-lang="ko"] .en-only,html[data-lang="en"] .ko-only{display:none}
+
+  /* ---- expense rows ---- */
+  .exp-head{display:grid;grid-template-columns:minmax(0,1fr) 150px 132px;gap:8px;padding:2px 2px 4px;font-size:11px;font-weight:700;color:#8a9692;letter-spacing:.04em}
+  .exp-head .r{text-align:right}
+  .exp-head .c{text-align:center}
+  .expgroup{margin-top:6px}
+  .glabel{font-size:12px;font-weight:800;color:#7a5a1f;background:#fbf6ea;border:1px solid #efe2c4;border-radius:9px;padding:5px 10px;margin:12px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .glabel .gsum{font-size:12px;font-weight:800;color:#7a5a1f;font-variant-numeric:tabular-nums}
+  .exp-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 132px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eef2f0}
+  .exp-row:last-child{border-bottom:0}
+  .exp-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.35;min-width:0}
+  .exp-name small{display:block;font-size:11px;font-weight:500;color:#8a9692}
+  .exp-row .inp{position:relative}
+  .exp-row input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 28px 9px 10px;font-size:14.5px;font-weight:700;text-align:right;color:var(--text);background:#fcfbf7;font-family:inherit;-moz-appearance:textfield}
+  .exp-row input[type=number]:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(148,196,174,.25)}
+  .exp-row input::-webkit-outer-spin-button,.exp-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .exp-row .unit{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);pointer-events:none}
+  .payer{display:flex;background:#f1f6f3;border:1px solid var(--line);border-radius:10px;padding:2px;gap:2px}
+  .payer button{border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:800;color:var(--muted);padding:7px 0;border-radius:8px;cursor:pointer;flex:1 1 0;min-width:0}
+  .payer button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .sumline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:#f3faf6;border:1px solid var(--mint-line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:12.5px;font-weight:700;color:#2c6d59}
+  .sumline .s{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sumline .s b{font-size:15px;color:var(--ink)}
+  @media(max-width:560px){
+    .exp-head{display:none}
+    .exp-row{grid-template-columns:minmax(0,1fr) 128px;grid-template-areas:"name amount" "payer payer";row-gap:6px}
+    .exp-row .exp-name{grid-area:name}
+    .exp-row .inp{grid-area:amount}
+    .exp-row .payer{grid-area:payer;width:100%}
+  }
+
+  /* ---- compare table ---- */
+  table.compare-tbl{width:100%;border-collapse:collapse;margin-top:4px;font-size:12px}
+  table.compare-tbl th,table.compare-tbl td{padding:7px 8px;border-bottom:1px solid #eef2f0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.compare-tbl th:first-child,table.compare-tbl td:first-child{text-align:left}
+  table.compare-tbl th{color:var(--muted);font-weight:700;background:#f7faf8}
+  table.compare-tbl tr.active td{background:#f3faf6;font-weight:800;color:var(--ink)}
+  table.compare-tbl tr.active td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+
+  .chart-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin-bottom:14px}
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .chart-head h2{font-size:15px;margin:0;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .chart-head h2 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;border-radius:6px;background:var(--mint-bg);color:var(--ink);font-size:11px;font-weight:800}
+
+  /* ---- progress ---- */
+  .prog-wrap{background:#f1f6f3;border:1px solid var(--line);border-radius:999px;height:14px;overflow:hidden;margin:12px 0 6px}
+  .prog-bar{height:100%;background:linear-gradient(90deg,var(--mint),var(--green));border-radius:999px;width:0%}
+  .prog-meta{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);font-weight:700;flex-wrap:wrap}
+
+  /* ---- CTA ---- */
+  .cta-title{text-align:center;margin:26px 0 4px}
+  .cta-title .kicker{font-size:12px;letter-spacing:.12em;color:#8a7a52;font-weight:700}
+  .cta-title h2{font-size:20px;margin:4px 0 6px;color:var(--ink);line-height:1.35}
+  .cta-title p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .offer{display:flex;flex-direction:column;gap:12px}
+  .offer-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .offer-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2c6d59;background:var(--mint-bg);border:1px solid var(--mint-line);padding:3px 9px;border-radius:999px}
+  .offer-card.gold .tag{color:#7a5a1f;background:#fbf3df;border-color:#efdfbd}
+  .offer-card h3{font-size:16.5px;margin:0;color:var(--ink);line-height:1.35}
+  .offer-card p{font-size:13px;color:var(--muted);margin:0}
+  .offer-card .go{align-self:flex-start;margin-top:4px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:10px;text-decoration:none}
+  .offer-card.gold .go{background:#8a6c2e}
+  .offer-card .go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:8px 13px}
+  .offer-card .go.alt.gold{background:#fbf6ea;color:#7a5a1f;border-color:#8a6c2e}
+  .offer-card .golinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+  .offer-card .golinks .go{margin-top:0}
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#93a09c;line-height:1.7}
+  footer b{color:#5f6b68}
+  footer a{color:#5f6b68}
+
+  @media(max-width:420px){.result .rbig{font-size:26px}.hero h1{font-size:23px}.metric .v{font-size:15px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand"><span class="dot"></span>PIXELNOTESTUDIO · FREE COUPLE BUDGET SPLIT CALCULATOR</div>
+      <div class="langsw" role="group" aria-label="Language / 언어">
+        <button type="button" id="btnLangKr" aria-pressed="true">한국어</button>
+        <button type="button" id="btnLangEn" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <h1 data-i18n-html="h1">2027 커플·부부<br>생활비 분담·정산 계산기</h1>
+    <p data-i18n="heroP">두 사람의 월소득과 고정비·변동비, 각자 결제한 금액을 넣으면 50:50 또는 소득 비율로 나눌 때 누가 누구에게 얼마를 보내야 하는지 바로 계산합니다. 데이트 예산과 공동저축 목표까지 한 페이지에서.</p>
+    <div class="badges"><span data-i18n="b1">무료 · 회원가입 없음</span><span data-i18n="b2">입력값은 브라우저 안에서만</span><span data-i18n="b3">모바일 지원</span><span data-i18n="b4">한국어 / English</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= STEP 0 : INCOME & SPLIT ================= -->
+  <div class="section-label" data-i18n="sec0Label">STEP 0 · 소득과 분담 기준</div>
+  <div class="card">
+    <h2><span class="num">0</span><span data-i18n="sec0Title">두 사람 월소득 · 분담 방식</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="incomeA" data-i18n="labIncomeA">파트너 A 월소득</label>
+        <div class="inp"><input type="number" id="incomeA" inputmode="numeric" min="0" step="100000" value="4000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="incomeA" data-val="2000000" data-i18n="chip2M">200만</button>
+          <button type="button" class="chip" data-target="incomeA" data-val="3000000" data-i18n="chip3M">300만</button>
+          <button type="button" class="chip" data-target="incomeA" data-val="4000000" data-i18n="chip4M">400만</button>
+          <button type="button" class="chip" data-target="incomeA" data-val="5000000" data-i18n="chip5M">500만</button>
+          <button type="button" class="chip" data-target="incomeA" data-val="6000000" data-i18n="chip6M">600만</button>
+        </div>
+        <div class="hint" data-i18n="hintIncome">세후 실수령액(월)을 넣으면 실제 부담률이 더 정확해요.</div>
+      </div>
+      <div class="field">
+        <label for="incomeB" data-i18n="labIncomeB">파트너 B 월소득</label>
+        <div class="inp"><input type="number" id="incomeB" inputmode="numeric" min="0" step="100000" value="3000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="incomeB" data-val="2000000" data-i18n="chip2M">200만</button>
+          <button type="button" class="chip" data-target="incomeB" data-val="3000000" data-i18n="chip3M">300만</button>
+          <button type="button" class="chip" data-target="incomeB" data-val="4000000" data-i18n="chip4M">400만</button>
+          <button type="button" class="chip" data-target="incomeB" data-val="5000000" data-i18n="chip5M">500만</button>
+          <button type="button" class="chip" data-target="incomeB" data-val="6000000" data-i18n="chip6M">600만</button>
+        </div>
+        <div class="hint" data-i18n="hintIncomeB">두 사람 소득이 같으면 소득 비율과 50:50은 같아요.</div>
+      </div>
+      <div class="field">
+        <label for="splitMode" data-i18n="labMode">분담 방식</label>
+        <select class="sel" id="splitMode">
+          <option value="income" selected data-i18n="optIncome">소득 비율 (소득에 비례)</option>
+          <option value="even" data-i18n="optEven">50:50 (반반)</option>
+          <option value="custom" data-i18n="optCustom">직접 비율 (A % 입력)</option>
+        </select>
+        <div class="hint" data-i18n="hintMode">50:50은 무조건 반반, 소득 비율은 두 사람 소득의 비율대로 나눕니다.</div>
+      </div>
+      <div class="field">
+        <label for="customPct" data-i18n="labCustom">직접 비율 — A의 몫 (%)</label>
+        <div class="inp"><input type="number" id="customPct" inputmode="decimal" min="0" max="100" step="1" value="60"><span class="unit">%</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="customPct" data-val="30">30%</button>
+          <button type="button" class="chip" data-target="customPct" data-val="40">40%</button>
+          <button type="button" class="chip" data-target="customPct" data-val="50">50%</button>
+          <button type="button" class="chip" data-target="customPct" data-val="60">60%</button>
+          <button type="button" class="chip" data-target="customPct" data-val="70">70%</button>
+        </div>
+        <div class="hint" data-i18n="hintCustom">직접 비율을 골랐을 때만 적용돼요. B는 100 − A%로 자동 계산합니다.</div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:10px" data-i18n="sec0Hint">소득 비율 = A 월소득 ÷ (A + B 소득). 두 사람 소득이 모두 0이면 50:50으로 계산합니다.</div>
+  </div>
+
+  <!-- ================= STEP 1 : SHARED BILLS ================= -->
+  <div class="section-label" data-i18n="sec1Label">STEP 1 · 월 공동 지출</div>
+  <div class="card">
+    <h2><span class="num">1</span><span data-i18n="sec1Title">고정비 · 변동비 8개 항목 — 금액과 결제자</span></h2>
+    <div class="exp-head">
+      <div data-i18n="colItem">항목</div>
+      <div class="r" data-i18n="colAmount">월 금액</div>
+      <div class="c" data-i18n="colPayer">결제자</div>
+    </div>
+
+    <div class="expgroup">
+      <div class="glabel"><span data-i18n="groupFixed">고정비 (매달 거의 같은 금액)</span><span class="gsum" id="sumFixed">—</span></div>
+      <div class="exp-row" data-item="housing">
+        <div class="exp-name"><span data-i18n="itHousing">주거비</span><small data-i18n="itHousingS">월세·대출·관리비</small></div>
+        <div class="inp"><input type="number" id="exp_housing" inputmode="numeric" min="0" step="10000" value="1200000"><span class="unit">원</span></div>
+        <div class="payer" role="group">
+          <button type="button" class="pay-btn" data-item="housing" data-payer="A" aria-pressed="true">A</button>
+          <button type="button" class="pay-btn" data-item="housing" data-payer="B" aria-pressed="false">B</button>
+        </div>
+      </div>
+      <div class="exp-row" data-item="utilities">
+        <div class="exp-name"><span data-i18n="itUtilities">공과금·통신</span><small data-i18n="itUtilitiesS">전기·가스·수도·인터넷</small></div>
+        <div class="inp"><input type="number" id="exp_utilities" inputmode="numeric" min="0" step="10000" value="250000"><span class="unit">원</span></div>
+        <div class="payer" role="group">
+          <button type="button" class="pay-btn" data-item="utilities" data-payer="A" aria-pressed="false">A</button>
+          <button type="button" class="pay-btn" data-item="utilities" data-payer="B" aria-pressed="true">B</button>
+        </div>
+      </div>
+      <div class="exp-row" data-item="insurance">
+        <div class="exp-name"><span data-i18n="itInsurance">보험·구독</span><small data-i18n="itInsuranceS">보험료·OTT·앱 구독</small></div>
+        <div class="inp"><input type="number" id="exp_insurance" inputmode="numeric" min="0" step="10000" value="180000"><span class="unit">원</span></div>
+        <div class="payer" role="group">
+          <button type="button" class="pay-btn" data-item="insurance" data-payer="A" aria-pressed="true">A</button>
+          <button type="button" class="pay-btn" data-item="insurance" data-payer="B" aria-pressed="false">B</button>
+        </div>
+      </div>
+      <div class="exp-row" data-item="fixedOther">
+        <div class="exp-name"><span data-i18n="itFixedOther">기타 고정비</span><small data-i18n="itFixedOtherS">그 밖의 매달 고정 지출</small></div>
+        <div class="inp"><input type="number" id="exp_fixedOther" inputmode="numeric" min="0" step="10000" value="0"><span class="unit">원</span></div>
+        <div class="payer" role="group">
+          <button type="button" class="pay-btn" data-item="fixedOther" data-payer="A" aria-pressed="true">A</button>
+          <button type="button" class="pay-btn" data-item="fixedOther" data-payer="B" aria-pressed="false">B</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="expgroup">
+      <div class="glabel"><span data-i18n="groupVar">변동비 (달마다 달라지는 지출)</span><span class="gsum" id="sumVar">—</span></div>
+      <div class="exp-row" data-item="groceries">
+        <div class="exp-name"><span data-i18n="itGroceries">식비·장보기</span><small data-i18n="itGroceriesS">마트·편의점·식재료</small></div>
+        <div class="inp"><input type="number" id="exp_groceries" inputmode="numeric" min="0" step="10000" value="600000"><span class="unit">원</span></div>
+        <div class="payer" role="group">
+          <button type="button" class="pay-btn" data-item="groceries" data-payer="A" aria-pressed="false">A</button>
+          <button type="button" class="pay-btn" data-item="groceries" data-payer="B" aria-pressed="true">B</button>
+        </div>
+      </div>
+      <div class="exp-row" data-item="dining">
+        <div class="exp-name"><span data-i18n="itDining">외식·데이트</span><small data-i18n="itDiningS">외식·카페·데이트 비용</small></div>
+        <div class="inp"><input type="number" id="exp_dining" inputmode="numeric" min="0" step="10000" value="300000"><span class="unit">원</span></div>
+        <div class="payer" role="group">
+          <button type="button" class="pay-btn" data-item="dining" data-payer="A" aria-pressed="true">A</button>
+          <button type="button" class="pay-btn" data-item="dining" data-payer="B" aria-pressed="false">B</button>
+        </div>
+      </div>
+      <div class="exp-row" data-item="transport">
+        <div class="exp-name"><span data-i18n="itTransport">교통·생활용품</span><small data-i18n="itTransportS">대중교통·주유·생필품</small></div>
+        <div class="inp"><input type="number" id="exp_transport" inputmode="numeric" min="0" step="10000" value="200000"><span class="unit">원</span></div>
+        <div class="payer" role="group">
+          <button type="button" class="pay-btn" data-item="transport" data-payer="A" aria-pressed="false">A</button>
+          <button type="button" class="pay-btn" data-item="transport" data-payer="B" aria-pressed="true">B</button>
+        </div>
+      </div>
+      <div class="exp-row" data-item="varOther">
+        <div class="exp-name"><span data-i18n="itVarOther">기타 변동비</span><small data-i18n="itVarOtherS">그 밖의 달마다 다른 지출</small></div>
+        <div class="inp"><input type="number" id="exp_varOther" inputmode="numeric" min="0" step="10000" value="0"><span class="unit">원</span></div>
+        <div class="payer" role="group">
+          <button type="button" class="pay-btn" data-item="varOther" data-payer="A" aria-pressed="true">A</button>
+          <button type="button" class="pay-btn" data-item="varOther" data-payer="B" aria-pressed="false">B</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sumline">
+      <span class="s"><span data-i18n="sumFixed">고정비 합계</span> <b id="sumFixed2">—</b></span>
+      <span class="s"><span data-i18n="sumVar">변동비 합계</span> <b id="sumVar2">—</b></span>
+      <span class="s"><span data-i18n="sumTotal">공동 지출 합계</span> <b id="sumTotal">—</b></span>
+    </div>
+    <div class="hint" style="margin-top:10px" data-i18n="hintExp">두 사람이 각자 카드·계좌로 결제한 공동 지출만 넣으세요. 공동통장에서 나간 돈은 이미 함께 낸 것이라 여기서 빼고 계산합니다.</div>
+  </div>
+
+  <!-- ================= SETTLEMENT RESULT ================= -->
+  <div class="result" id="settleResult">
+    <div class="rlabel" data-i18n="settleLabel">이번 달 정산 — 누가 누구에게</div>
+    <div class="rbig" id="settleBig">—</div>
+    <div class="rsub" id="settleSub"></div>
+    <span class="rbadge" id="settleBadge"></span>
+  </div>
+  <div class="warn" id="settleWarn"></div>
+
+  <div class="metrics" id="settleMetrics">
+    <div class="metric first">
+      <div class="k" data-i18n="mTotalK">공동 지출 합계 (월)</div>
+      <div class="v" id="mTotal">—</div>
+      <div class="d" id="mTotalD"></div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="mPaidAK">파트너 A 결제</div>
+      <div class="v" id="mPaidA">—</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="mPaidBK">파트너 B 결제</div>
+      <div class="v" id="mPaidB">—</div>
+    </div>
+    <div class="metric gold">
+      <div class="k" data-i18n="mYearK">연간 정산액</div>
+      <div class="v" id="mYear">—</div>
+      <div class="d" data-i18n="mYearD">이번 달 × 12</div>
+    </div>
+  </div>
+
+  <div class="rows" id="settleRows">
+    <div class="row">
+      <div class="rk"><span data-i18n="rFairAK">파트너 A 공정 몫</span><small id="rFairAS">—</small></div>
+      <div class="rv" id="rFairA">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rFairBK">파트너 B 공정 몫</span><small id="rFairBS">—</small></div>
+      <div class="rv" id="rFairB">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rPaidAK">파트너 A 실제 결제</span><small data-i18n="rPaidAS">A가 결제한 항목 합계</small></div>
+      <div class="rv" id="rPaidA">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rPaidBK">파트너 B 실제 결제</span><small data-i18n="rPaidBS">B가 결제한 항목 합계</small></div>
+      <div class="rv" id="rPaidB">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rBalAK">파트너 A 정산 잔액</span><small data-i18n="rBalAS">결제 − 공정 몫 (＋ 받을 돈 / − 보낼 돈)</small></div>
+      <div class="rv" id="rBalA">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rBalBK">파트너 B 정산 잔액</span><small data-i18n="rBalBS">결제 − 공정 몫 (＋ 받을 돈 / − 보낼 돈)</small></div>
+      <div class="rv" id="rBalB">—</div>
+    </div>
+    <div class="row total">
+      <div class="rk"><span data-i18n="rSettleK">이번 달 정산</span><small data-i18n="rSettleS">누가 누구에게 보낼지</small></div>
+      <div class="rv" id="rSettle">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rYearK">1년 정산액</span><small data-i18n="rYearS">이번 달 정산액 × 12</small></div>
+      <div class="rv" id="rYear">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rBurdenAK">파트너 A 소득 대비 부담률</span><small data-i18n="rBurdenAS">공정 몫 ÷ A 월소득</small></div>
+      <div class="rv" id="rBurdenA">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="rBurdenBK">파트너 B 소득 대비 부담률</span><small data-i18n="rBurdenBS">공정 몫 ÷ B 월소득</small></div>
+      <div class="rv" id="rBurdenB">—</div>
+    </div>
+  </div>
+
+  <p class="note" data-i18n="resultNote">결제자는 항목별로 A·B 중 고른 사람이고, 공동통장·현금 등 다른 지급 수단은 반영하지 않았습니다. 반올림 때문에 1원 차이가 날 수 있습니다.</p>
+
+  <!-- ================= COMPARISON ================= -->
+  <div class="section-label" data-i18n="cmpLabel">분담 방식 비교</div>
+  <div class="chart-box" id="compareBox">
+    <div class="chart-head">
+      <h2><span class="num">2</span><span data-i18n="cmpTitle">50:50 vs 소득 비율</span></h2>
+    </div>
+    <div class="tblwrap">
+      <table class="compare-tbl" id="compareTable">
+        <thead>
+          <tr>
+            <th data-i18n="cmpThMethod">분담 방식</th>
+            <th data-i18n="cmpThRatio">분담 비율 (A : B)</th>
+            <th data-i18n="cmpThFairA">A 공정 몫</th>
+            <th data-i18n="cmpThFairB">B 공정 몫</th>
+            <th data-i18n="cmpThSettle">정산액</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="compareNote"></p>
+  </div>
+
+  <!-- ================= STEP 2 : DATE BUDGET ================= -->
+  <div class="section-label" data-i18n="sec2Label">STEP 2 · 데이트 예산</div>
+  <div class="card">
+    <h2><span class="num">3</span><span data-i18n="sec2Title">월 데이트 예산 · 이번 달 지출</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="dateBudget" data-i18n="labDateBudget">월 데이트 예산</label>
+        <div class="inp"><input type="number" id="dateBudget" inputmode="numeric" min="0" step="10000" value="400000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="dateBudget" data-val="200000" data-i18n="chip20m">20만</button>
+          <button type="button" class="chip" data-target="dateBudget" data-val="300000" data-i18n="chip30m">30만</button>
+          <button type="button" class="chip" data-target="dateBudget" data-val="400000" data-i18n="chip40m">40만</button>
+          <button type="button" class="chip" data-target="dateBudget" data-val="500000" data-i18n="chip50m">50만</button>
+          <button type="button" class="chip" data-target="dateBudget" data-val="700000" data-i18n="chip70m">70만</button>
+        </div>
+        <div class="hint" data-i18n="hintDateBudget">두 사람이 한 달에 데이트·외식·여가로 쓰기로 한 예산.</div>
+      </div>
+      <div class="field">
+        <label for="dateSpent" data-i18n="labDateSpent">이번 달 데이트 지출</label>
+        <div class="inp"><input type="number" id="dateSpent" inputmode="numeric" min="0" step="10000" value="230000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="dateSpent" data-val="0">0</button>
+          <button type="button" class="chip" data-target="dateSpent" data-val="100000" data-i18n="chip10m">10만</button>
+          <button type="button" class="chip" data-target="dateSpent" data-val="200000" data-i18n="chip20m">20만</button>
+          <button type="button" class="chip" data-target="dateSpent" data-val="300000" data-i18n="chip30m">30만</button>
+          <button type="button" class="chip" data-target="dateSpent" data-val="500000" data-i18n="chip50m">50만</button>
+        </div>
+        <div class="hint" data-i18n="hintDateSpent">외식·카페·영화·여행 등 이번 달에 함께 쓴 데이트 비용.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result light" id="dateResult">
+    <div class="rlabel" data-i18n="dateLabel">이번 달 데이트 예산</div>
+    <div class="rbig" id="dateBig">—</div>
+    <div class="rsub" id="dateSub"></div>
+    <span class="rbadge" id="dateBadge"></span>
+  </div>
+  <div class="warn" id="dateWarn"></div>
+
+  <div class="metrics" id="dateMetrics">
+    <div class="metric first">
+      <div class="k" data-i18n="dMonthK">월 데이트 예산</div>
+      <div class="v" id="dMonth">—</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="dSpentK">이번 달 지출</div>
+      <div class="v" id="dSpent">—</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="dUseK">사용률</div>
+      <div class="v" id="dUse">—</div>
+    </div>
+    <div class="metric gold">
+      <div class="k" data-i18n="dPaceK">연간 페이스</div>
+      <div class="v" id="dPace">—</div>
+      <div class="d" data-i18n="dPaceD">이번 달 지출 × 12</div>
+    </div>
+  </div>
+
+  <div class="rows" id="dateRows">
+    <div class="row">
+      <div class="rk"><span data-i18n="dYearBudgetK">연간 데이트 예산</span><small data-i18n="dYearBudgetS">월 예산 × 12</small></div>
+      <div class="rv" id="dYearBudget">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="dYearPaceK">연간 예상 지출</span><small data-i18n="dYearPaceS">이번 달 지출 × 12</small></div>
+      <div class="rv" id="dYearPace">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="dYearLeftK">연간 남는 데이트 예산</span><small data-i18n="dYearLeftS">연간 예산 − 연간 예상 지출</small></div>
+      <div class="rv" id="dYearLeft">—</div>
+    </div>
+  </div>
+
+  <!-- ================= STEP 3 : JOINT SAVINGS ================= -->
+  <div class="section-label" data-i18n="sec3Label">STEP 3 · 공동저축 목표</div>
+  <div class="card">
+    <h2><span class="num">4</span><span data-i18n="sec3Title">목표 금액 · 현재 모은 돈 · 월 저축액 · 목표 기한</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="saveTarget" data-i18n="labSaveTarget">공동저축 목표 금액</label>
+        <div class="inp"><input type="number" id="saveTarget" inputmode="numeric" min="0" step="100000" value="10000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="saveTarget" data-val="5000000" data-i18n="chip500m">500만</button>
+          <button type="button" class="chip" data-target="saveTarget" data-val="10000000" data-i18n="chip1000m">1,000만</button>
+          <button type="button" class="chip" data-target="saveTarget" data-val="20000000" data-i18n="chip2000m">2,000만</button>
+          <button type="button" class="chip" data-target="saveTarget" data-val="30000000" data-i18n="chip3000m">3,000만</button>
+          <button type="button" class="chip" data-target="saveTarget" data-val="50000000" data-i18n="chip5000m">5,000만</button>
+        </div>
+        <div class="hint" data-i18n="hintSaveTarget">여행·비상금·결혼자금·집 보증금 등 두 사람이 함께 모으는 목표.</div>
+      </div>
+      <div class="field">
+        <label for="saveCurrent" data-i18n="labSaveCurrent">현재 모은 돈</label>
+        <div class="inp"><input type="number" id="saveCurrent" inputmode="numeric" min="0" step="100000" value="2000000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="saveCurrent" data-val="0">0</button>
+          <button type="button" class="chip" data-target="saveCurrent" data-val="1000000" data-i18n="chip100m">100만</button>
+          <button type="button" class="chip" data-target="saveCurrent" data-val="2000000" data-i18n="chip200m">200만</button>
+          <button type="button" class="chip" data-target="saveCurrent" data-val="5000000" data-i18n="chip500m">500만</button>
+          <button type="button" class="chip" data-target="saveCurrent" data-val="10000000" data-i18n="chip1000m">1,000만</button>
+        </div>
+        <div class="hint" data-i18n="hintSaveCurrent">공동 적금·모임통장에 지금 있는 돈.</div>
+      </div>
+      <div class="field">
+        <label for="saveMonthly" data-i18n="labSaveMonthly">월 공동 저축액</label>
+        <div class="inp"><input type="number" id="saveMonthly" inputmode="numeric" min="0" step="10000" value="500000"><span class="unit">원</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="saveMonthly" data-val="200000" data-i18n="chip20m">20만</button>
+          <button type="button" class="chip" data-target="saveMonthly" data-val="300000" data-i18n="chip30m">30만</button>
+          <button type="button" class="chip" data-target="saveMonthly" data-val="500000" data-i18n="chip50m">50만</button>
+          <button type="button" class="chip" data-target="saveMonthly" data-val="700000" data-i18n="chip70m">70만</button>
+          <button type="button" class="chip" data-target="saveMonthly" data-val="1000000" data-i18n="chip100m">100만</button>
+        </div>
+        <div class="hint" data-i18n="hintSaveMonthly">두 사람 합계. 아래 분담 비율로 A와 B가 나눠 냅니다.</div>
+      </div>
+      <div class="field">
+        <label for="saveMonths" data-i18n="labSaveMonths">목표 기한 (남은 개월)</label>
+        <div class="inp"><input type="number" id="saveMonths" inputmode="numeric" min="1" max="120" step="1" value="12"><span class="unit" data-i18n="unitMonths">개월</span></div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="saveMonths" data-val="6">6</button>
+          <button type="button" class="chip" data-target="saveMonths" data-val="12">12</button>
+          <button type="button" class="chip" data-target="saveMonths" data-val="24">24</button>
+          <button type="button" class="chip" data-target="saveMonths" data-val="36">36</button>
+        </div>
+        <div class="hint" data-i18n="hintSaveMonths">목표 시점까지 남은 개월. 이 기한 안에 모으려면 월 얼마가 필요한지 계산합니다.</div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:10px" data-i18n="hintSave">이자·수익률은 반영하지 않는 단순 적립 계산입니다. 분담 비율은 STEP 0에서 고른 방식을 그대로 씁니다.</div>
+  </div>
+
+  <div class="result" id="saveResult">
+    <div class="rlabel" data-i18n="saveLabel">공동저축 목표까지</div>
+    <div class="rbig" id="saveBig">—</div>
+    <div class="rsub" id="saveSub"></div>
+    <span class="rbadge" id="saveBadge"></span>
+  </div>
+  <div class="warn" id="saveWarn"></div>
+
+  <div class="metrics" id="saveMetrics">
+    <div class="metric first">
+      <div class="k" data-i18n="sRemainK">남은 금액</div>
+      <div class="v" id="sRemain">—</div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="sMonthsK">목표까지</div>
+      <div class="v" id="sMonths">—</div>
+      <div class="d" id="sMonthsD"></div>
+    </div>
+    <div class="metric">
+      <div class="k" data-i18n="sReqK">필요한 월 저축</div>
+      <div class="v" id="sReq">—</div>
+      <div class="d" id="sReqD"></div>
+    </div>
+    <div class="metric gold">
+      <div class="k" data-i18n="sGapK">월 저축 여유·부족</div>
+      <div class="v" id="sGap">—</div>
+    </div>
+  </div>
+
+  <div class="chart-box" id="saveProgressBox">
+    <div class="chart-head">
+      <h2><span class="num">5</span><span data-i18n="sProgTitle">목표 달성률</span></h2>
+    </div>
+    <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+    <div class="prog-meta"><span id="progMetaL">—</span><span id="progMetaR">—</span></div>
+  </div>
+
+  <div class="rows" id="saveRows">
+    <div class="row">
+      <div class="rk"><span data-i18n="sTargetK">목표 금액</span></div>
+      <div class="rv" id="sTarget">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sCurrentK">현재 모은 돈</span><small id="sCurrentD">—</small></div>
+      <div class="rv" id="sCurrent">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sProgressK">달성률</span><small data-i18n="sProgressS">현재 모은 돈 ÷ 목표 금액</small></div>
+      <div class="rv" id="sProgress">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sRemainRowK">남은 금액</span><small data-i18n="sRemainRowS">목표 − 현재</small></div>
+      <div class="rv" id="sRemainRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sMonthlyK">월 공동 저축액</span></div>
+      <div class="rv" id="sMonthly">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sTimeK">월 저축액으로 걸리는 기간</span><small data-i18n="sTimeS">남은 금액 ÷ 월 저축액 (올림)</small></div>
+      <div class="rv" id="sTime">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sReqRowK">목표 기한 내 필요한 월 저축액</span><small data-i18n="sReqRowS">남은 금액 ÷ 남은 개월 (올림)</small></div>
+      <div class="rv" id="sReqRow">—</div>
+    </div>
+    <div class="row total">
+      <div class="rk"><span data-i18n="sGapRowK">현재 월 저축액과 차이</span><small data-i18n="sGapRowS">현재 월 저축액 − 필요한 월 저축액</small></div>
+      <div class="rv" id="sGapRow">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sShareAK">파트너 A 월 부담 (현재 저축액 기준)</span><small id="sShareAS">—</small></div>
+      <div class="rv" id="sShareA">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sShareBK">파트너 B 월 부담 (현재 저축액 기준)</span><small id="sShareBS">—</small></div>
+      <div class="rv" id="sShareB">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sReqShareAK">목표 기한 기준 A 필요 월 부담</span></div>
+      <div class="rv" id="sReqShareA">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sReqShareBK">목표 기한 기준 B 필요 월 부담</span></div>
+      <div class="rv" id="sReqShareB">—</div>
+    </div>
+    <div class="row">
+      <div class="rk"><span data-i18n="sProjK">목표 기한 시점 예상 적립액</span><small id="sProjD">—</small></div>
+      <div class="rv" id="sProj">—</div>
+    </div>
+  </div>
+
+  <!-- ================= REFERENCE ================= -->
+  <details class="ref">
+    <summary data-i18n="refSummary">계산 공식과 가정 보기</summary>
+    <div data-i18n-html="refBody">
+<p><b>분담 비율</b>은 STEP 0에서 고른 방식으로 정합니다.</p>
+<div class="formula">50:50        → A 50% : B 50%
+소득 비율     → A 비율 = A 월소득 ÷ (A 월소득 + B 월소득)
+직접 비율     → A 비율 = 입력한 A% (B = 100 − A%)</div>
+<p><b>공정 몫</b> = 월 공동 지출 합계 × 분담 비율 (A 몫은 원 단위 반올림, B 몫 = 합계 − A 몫).</p>
+<div class="formula">A 정산 잔액 = A 실제 결제 − A 공정 몫
+B 정산 잔액 = B 실제 결제 − B 공정 몫 = −A 정산 잔액
+A 잔액 &gt; 0 → 파트너 B가 파트너 A에게 그 금액을 보냅니다.
+A 잔액 &lt; 0 → 파트너 A가 파트너 B에게 그 금액을 보냅니다.</div>
+<p><b>데이트 예산</b>: 남은 예산 = 월 예산 − 이번 달 지출, 사용률 = 지출 ÷ 예산 × 100. 연간 예산·연간 예상 지출은 각각 × 12입니다.</p>
+<div class="formula">남은 금액 = max(0, 목표 금액 − 현재 모은 돈)
+목표까지 개월 = ceil(남은 금액 ÷ 월 공동 저축액)
+목표 기한 내 필요한 월 저축액 = ceil(남은 금액 ÷ 남은 개월)
+목표 기한 시점 예상 적립액 = 현재 모은 돈 + 월 공동 저축액 × 남은 개월
+A 월 부담 = round(월 공동 저축액 × A 비율), B 월 부담 = 월 공동 저축액 − A 월 부담</div>
+<ul>
+<li>공동통장·현금·카드 포인트 등 다른 지급 수단은 반영하지 않았습니다. 두 사람이 각자 결제한 금액만 넣으세요.</li>
+<li>이자·수익률·세금·수수료는 반영하지 않는 단순 계산입니다.</li>
+<li>원 단위 반올림 때문에 실제 합계와 1원 차이가 날 수 있습니다.</li>
+<li>참고용 계산이며 법률·세무·투자 조언이 아닙니다.</li>
+</ul>
+    </div>
+  </details>
+
+  <p class="note" data-i18n="notePrivacy">입력한 금액은 어디에도 전송되지 않고 이 브라우저 안에서만 계산됩니다.</p>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta-title">
+    <div class="kicker">MORE FROM PIXELNOTESTUDIO</div>
+    <h2 data-i18n="ctaH2">분담 정산이 끝났으면, 12개월 가계부·데이트·공동저축까지 한 파일에</h2>
+    <p data-i18n="ctaP">분담 정산(50:50·소득 비율·직접 비율)·월별 공동 가계부 12개월·데이트·여행·기념일·공동저축·연간 요약까지 8시트 자동계산 트래커 + 10쪽 가이드.</p>
+  </div>
+  <div class="offer">
+    <div class="offer-card gold">
+      <span class="tag" data-i18n="offer18Tag">18호 · 12,000원 (크몽 승인 대기 중)</span>
+      <h3 data-i18n="offer18H3">2027 커플·부부 공동 가계부·생활비 정산 올인원 트래커</h3>
+      <p data-i18n="offer18P">분담 정산·월별 공동 가계부 12개월·데이트·여행·기념일·공동저축·연간 요약까지 8시트 자동계산 워크북과 10쪽 가이드.</p>
+      <div class="golinks ko-only">
+        <a class="go gold" href="https://kmong.com/gig/971898" target="_blank" rel="noopener">크몽 18호 보기 — 12,000원 →</a>
+      </div>
+      <div class="golinks en-only">
+        <a class="go gold" href="https://pixelnotestudio.gumroad.com/l/2027couple" target="_blank" rel="noopener">Gumroad — $1.99 →</a>
+        <a class="go alt gold" href="https://payhip.com/b/G8kN5" target="_blank" rel="noopener">Payhip — $1.99 →</a>
+        <a class="go alt gold" href="https://ko-fi.com/s/74dbe1ba3b" target="_blank" rel="noopener">Ko-fi — $1.99 →</a>
+      </div>
+    </div>
+    <div class="offer-card gold">
+      <span class="tag" data-i18n="offer9Tag">크몽 9호 · 30,000원~</span>
+      <h3 data-i18n="offer9H3">맞춤형 엑셀 자동화·노션 업무시스템 1:1 제작</h3>
+      <p data-i18n="offer9P">커플 가계부·분담 정산 등 원하는 양식을 1:1로 제작해 드립니다.</p>
+      <a class="go gold" href="https://kmong.com/gig/943437" target="_blank" rel="noopener" data-i18n="offer9Btn">크몽 9호 보기 →</a>
+    </div>
+    <div class="offer-card">
+      <span class="tag" data-i18n="offerFreeTag">무료 계산기 모음</span>
+      <h3 data-i18n="offerFreeH3">셀러 마진·배달 수수료·연봉 실수령·연말정산·저축 등 무료 웹 계산기 모음</h3>
+      <p data-i18n="offerFreeP">회원가입·서버 없이 브라우저에서만 계산하는 단일 HTML 무료 툴 모음입니다.</p>
+      <a class="go" href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener" data-i18n="offerFreeBtn">무료 계산기 랜딩 보기 →</a>
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n-html="footer1"><b>PixelNoteStudio</b> · 2027 커플·부부 생활비 분담·정산 계산기 (무료)<br>
+    무료 계산기 모음: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a></span><br>
+    <span data-i18n="footerDisclaimer">참고용 계산입니다 — 법률·세무·투자 조언이 아닙니다.</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var raw = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  var rd = function(x){ return Math.floor(x + 0.5); };
+
+  // ---------- i18n ----------
+  var lang = 'ko';
+  var KR = {};
+  var EN = {
+    h1: '2027 Couple &amp; Household<br>Bill Split &amp; Settlement Calculator',
+    heroP: "Enter both incomes, your shared fixed and variable bills and who paid each one to see — for a 50:50 split or an income-ratio split — who should send whom how much. Date budget and joint savings goal included.",
+    b1: 'Free · No sign-up',
+    b2: 'Runs only in your browser',
+    b3: 'Mobile friendly',
+    b4: 'KR / EN',
+
+    sec0Label: 'STEP 0 · INCOME & SPLIT RULE',
+    sec0Title: 'Monthly incomes & split method',
+    sec0Hint: "Income ratio = A's income ÷ (A + B income). If both incomes are 0, it falls back to 50:50.",
+    labIncomeA: 'Partner A monthly income',
+    labIncomeB: 'Partner B monthly income',
+    hintIncome: 'Use take-home pay after tax for a more accurate picture.',
+    hintIncomeB: 'If both incomes are equal, income ratio and 50:50 give the same result.',
+    labMode: 'Split method',
+    optIncome: 'Income ratio (proportional to income)',
+    optEven: '50:50 (equal)',
+    optCustom: "Custom ratio (enter A's %)",
+    hintMode: '50:50 splits evenly; income ratio splits in proportion to the two incomes.',
+    labCustom: "Custom ratio — A's share (%)",
+    hintCustom: 'Used only when Custom ratio is selected. B gets 100 − A% automatically.',
+
+    chip2M: '2M', chip3M: '3M', chip4M: '4M', chip5M: '5M', chip6M: '6M',
+    chip10m: '100K', chip20m: '200K', chip30m: '300K', chip40m: '400K', chip50m: '500K', chip70m: '700K',
+    chip100m: '1M', chip200m: '2M', chip500m: '5M', chip1000m: '10M', chip2000m: '20M', chip3000m: '30M', chip5000m: '50M',
+
+    sec1Label: 'STEP 1 · MONTHLY SHARED BILLS',
+    sec1Title: '8 fixed & variable items — amount and who paid',
+    colItem: 'Item',
+    colAmount: 'Monthly amount',
+    colPayer: 'Paid by',
+    groupFixed: 'Fixed costs (roughly the same every month)',
+    groupVar: 'Variable costs (change month to month)',
+    itHousing: 'Housing', itHousingS: 'Rent, mortgage, maintenance',
+    itUtilities: 'Utilities & phone', itUtilitiesS: 'Power, gas, water, internet',
+    itInsurance: 'Insurance & subscriptions', itInsuranceS: 'Insurance, streaming, app subscriptions',
+    itFixedOther: 'Other fixed', itFixedOtherS: 'Anything else paid monthly',
+    itGroceries: 'Groceries', itGroceriesS: 'Supermarket and ingredients',
+    itDining: 'Dining & dates', itDiningS: 'Eating out, cafés, date nights',
+    itTransport: 'Transport & household', itTransportS: 'Transit, fuel, household goods',
+    itVarOther: 'Other variable', itVarOtherS: 'Other month-to-month spending',
+    sumFixed: 'Fixed total',
+    sumVar: 'Variable total',
+    sumTotal: 'Total shared',
+    hintExp: "Only include shared bills paid from either person's own card or account. Money already paid from a joint account is excluded here.",
+
+    settleLabel: "THIS MONTH'S SETTLEMENT — WHO PAYS WHOM",
+    mTotalK: 'Total shared bills (mo)',
+    mPaidAK: 'Paid by Partner A',
+    mPaidBK: 'Paid by Partner B',
+    mYearK: 'Annual settlement',
+    mYearD: 'this month × 12',
+    rFairAK: 'Partner A fair share',
+    rFairBK: 'Partner B fair share',
+    rPaidAK: 'Partner A actually paid',
+    rPaidAS: 'sum of items paid by A',
+    rPaidBK: 'Partner B actually paid',
+    rPaidBS: 'sum of items paid by B',
+    rBalAK: 'Partner A balance',
+    rBalAS: 'paid − fair share (+ to receive / − to send)',
+    rBalBK: 'Partner B balance',
+    rBalBS: 'paid − fair share (+ to receive / − to send)',
+    rSettleK: "This month's transfer",
+    rSettleS: 'who sends whom',
+    rYearK: 'Over a year',
+    rYearS: 'this month × 12',
+    rBurdenAK: "A's share of income",
+    rBurdenAS: 'fair share ÷ A income',
+    rBurdenBK: "B's share of income",
+    rBurdenBS: 'fair share ÷ B income',
+    resultNote: 'Paid-by is the partner selected for each item; joint accounts, cash and points are not modeled. Rounding may cause a ₩1 difference.',
+
+    cmpLabel: 'SPLIT METHOD COMPARISON',
+    cmpTitle: '50:50 vs income ratio',
+    cmpThMethod: 'Method',
+    cmpThRatio: 'Split (A : B)',
+    cmpThFairA: 'A fair share',
+    cmpThFairB: 'B fair share',
+    cmpThSettle: 'Transfer',
+    cmpEven: '50:50',
+    cmpIncome: 'Income ratio',
+    cmpCustom: 'Custom',
+    cmpNone: 'Nothing to send',
+
+    sec2Label: 'STEP 2 · DATE BUDGET',
+    sec2Title: "Monthly date budget & this month's spending",
+    labDateBudget: 'Monthly date budget',
+    hintDateBudget: 'What the two of you plan to spend on dates, eating out and fun each month.',
+    labDateSpent: 'Spent on dates this month',
+    hintDateSpent: 'Meals, cafés, movies, trips — what you spent together this month.',
+    dateLabel: 'DATE BUDGET THIS MONTH',
+    dMonthK: 'Monthly date budget',
+    dSpentK: 'Spent this month',
+    dUseK: 'Used',
+    dPaceK: 'Annual pace',
+    dPaceD: 'this month × 12',
+    dYearBudgetK: 'Annual date budget',
+    dYearBudgetS: 'monthly × 12',
+    dYearPaceK: 'Annual pace',
+    dYearPaceS: 'this month × 12',
+    dYearLeftK: 'Annual date budget left',
+    dYearLeftS: 'annual budget − annual pace',
+
+    sec3Label: 'STEP 3 · JOINT SAVINGS GOAL',
+    sec3Title: 'Goal amount, current savings, monthly contribution and deadline',
+    labSaveTarget: 'Joint savings goal',
+    hintSaveTarget: 'Travel, emergency fund, wedding fund, deposit — whatever you save toward together.',
+    labSaveCurrent: 'Saved so far',
+    hintSaveCurrent: 'What is in the joint savings account today.',
+    labSaveMonthly: 'Monthly joint savings',
+    hintSaveMonthly: 'Both of you combined. A and B split it by the ratio above.',
+    labSaveMonths: 'Time left to goal (months)',
+    unitMonths: 'mo',
+    hintSaveMonths: 'Months left until your deadline. Calculates the monthly amount needed to hit it.',
+    hintSave: 'Simple accumulation — no interest or returns. The split ratio is the one selected in STEP 0.',
+    saveLabel: 'TIME TO JOINT SAVINGS GOAL',
+    sRemainK: 'Still needed',
+    sMonthsK: 'Time to goal',
+    sReqK: 'Monthly needed',
+    sReqD: 'to hit the deadline',
+    sGapK: 'Monthly surplus / shortfall',
+    sProgTitle: 'Goal progress',
+    sTargetK: 'Goal amount',
+    sCurrentK: 'Saved so far',
+    sProgressK: 'Progress',
+    sProgressS: 'saved so far ÷ goal',
+    sRemainRowK: 'Still needed',
+    sRemainRowS: 'goal − saved',
+    sMonthlyK: 'Monthly joint savings',
+    sTimeK: 'Months at current monthly savings',
+    sTimeS: 'still needed ÷ monthly savings (rounded up)',
+    sReqRowK: 'Monthly needed to hit the deadline',
+    sReqRowS: 'still needed ÷ months left (rounded up)',
+    sGapRowK: 'Current vs required monthly savings',
+    sGapRowS: 'current monthly − required monthly',
+    sShareAK: 'Partner A monthly share (current savings)',
+    sShareBK: 'Partner B monthly share (current savings)',
+    sReqShareAK: 'Partner A required monthly share (deadline)',
+    sReqShareBK: 'Partner B required monthly share (deadline)',
+    sProjK: 'Projected savings at the deadline',
+    sProjD: 'goal progress at deadline',
+
+    refSummary: 'See the formulas and assumptions',
+    refBody: `<p><b>The split ratio</b> comes from the method chosen in STEP 0.</p>
+<div class="formula">50:50        → A 50% : B 50%
+Income ratio → A share = A income ÷ (A income + B income)
+Custom       → A share = the entered A% (B = 100 − A%)</div>
+<p><b>Fair share</b> = total monthly shared bills × split ratio (A's share is rounded to whole won; B's share = total − A's share).</p>
+<div class="formula">A balance = A actually paid − A fair share
+B balance = B actually paid − B fair share = −A balance
+A balance &gt; 0 → Partner B sends Partner A that amount.
+A balance &lt; 0 → Partner A sends Partner B that amount.</div>
+<p><b>Date budget</b>: budget left = monthly budget − this month's spending, used = spending ÷ budget × 100. Annual budget and annual pace are each × 12.</p>
+<div class="formula">Still needed = max(0, goal − saved so far)
+Months to goal = ceil(still needed ÷ monthly joint savings)
+Monthly needed to hit the deadline = ceil(still needed ÷ months left)
+Projected savings at the deadline = saved so far + monthly joint savings × months left
+A monthly share = round(monthly joint savings × A share), B share = monthly − A share</div>
+<ul>
+<li>Joint accounts, cash, card points and other payment methods are not modeled. Enter only what each person paid from their own card or account.</li>
+<li>Simple math — no interest, returns, tax or fees.</li>
+<li>Rounding to whole won may cause a ₩1 difference.</li>
+<li>For general reference only — not legal, tax or investment advice.</li>
+</ul>`,
+
+    notePrivacy: 'Nothing you type leaves this browser — every calculation runs locally.',
+
+    ctaH2: 'Settlement done — now put the 12-month budget, dates and joint savings in one workbook',
+    ctaP: 'An 8-sheet auto-calculating tracker + 10-page guide: split settlement (50:50, income ratio, custom), 12-month shared budget, date nights, travel & anniversaries, joint savings and an annual summary.',
+    offer18Tag: '#18 · $1.99 · English (8-sheet Excel + 10-page PDF guide)',
+    offer18H3: '2027 Couple & Household Budget Tracker',
+    offer18P: '8 auto-calculating sheets + a 10-page guide: bill split settlement, 12-month shared budget, date nights, travel & anniversaries, joint savings and annual summary.',
+    offer9Tag: 'Kmong #9 · from ₩30,000',
+    offer9H3: 'Custom Excel automation & Notion workspace — 1:1 build',
+    offer9P: 'A couple budget, bill split or any other template built to your spec, one on one.',
+    offer9Btn: 'View Kmong #9 →',
+    offerFreeTag: 'Free calculators',
+    offerFreeH3: 'Free web calculators for seller fees, delivery, salary, year-end tax, savings and more',
+    offerFreeP: 'Single-file HTML tools that run only in your browser — no sign-up, no server.',
+    offerFreeBtn: 'Open the calculator hub →',
+    footer1: `<b>PixelNoteStudio</b> · 2027 Couple &amp; Household Bill Split &amp; Settlement Calculator (free)<br>
+    Free calculator hub: <a href="https://pixelnotestudio.github.io/seller-delivery-calculators/" target="_blank" rel="noopener">pixelnotestudio.github.io/seller-delivery-calculators</a> · <a href="https://pixelnotestudio.itch.io" target="_blank" rel="noopener">itch.io</a>`,
+    footerDisclaimer: 'For general reference only — not legal, tax or investment advice.'
+  };
+  var TITLES = {
+    ko: '2027 커플·부부 생활비 분담·정산 계산기 — 누가 누구에게 얼마? | PixelNoteStudio',
+    en: '2027 Couple & Household Bill Split & Settlement Calculator — Who pays whom? | PixelNoteStudio'
+  };
+  var DESCS = {
+    ko: '두 사람의 월소득과 월 고정비·변동비, 각자 결제한 금액을 넣으면 50:50 또는 소득 비율로 나눌 때 누가 누구에게 얼마를 보내야 하는지 바로 정산하는 무료 웹 계산기. 데이트 예산·공동저축 목표 시뮬레이터 포함.',
+    en: 'Enter both incomes, shared fixed and variable bills and who paid each one to get the settlement for a 50:50 or income-ratio split, plus a date budget and joint savings goal simulator. Free, no sign-up.'
+  };
+  var i18nMissing = [];
+
+  function captureKr(){
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (!(k in KR)) KR[k] = nodes[i].textContent;
+    }
+    var hnodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < hnodes.length; j++) {
+      var hk = hnodes[j].getAttribute('data-i18n-html');
+      if (!(hk in KR)) KR[hk] = hnodes[j].innerHTML;
+    }
+  }
+
+  function applyDict(map, missing){
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (k in map) nodes[i].textContent = map[k];
+      else if (missing) missing.push(k);
+    }
+    var hnodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < hnodes.length; j++) {
+      var hk = hnodes[j].getAttribute('data-i18n-html');
+      if (hk in map) hnodes[j].innerHTML = map[hk];
+      else if (missing) missing.push(hk);
+    }
+  }
+
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = (l === 'en') ? 'en' : 'ko';
+    document.documentElement.setAttribute('data-lang', l);
+    document.title = TITLES[l];
+    $('metaDesc').setAttribute('content', DESCS[l]);
+    $('btnLangKr').setAttribute('aria-pressed', l === 'ko' ? 'true' : 'false');
+    $('btnLangEn').setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+    if (l === 'en') { i18nMissing = []; applyDict(EN, i18nMissing); }
+    else { i18nMissing = []; applyDict(KR, null); }
+    window.__i18nMissing = i18nMissing;
+    renderAll();
+  }
+
+  // ---------- formatting ----------
+  function L(kr, en){ return lang === 'en' ? en : kr; }
+  function fmtI(n){
+    if (lang === 'en') return '₩' + n.toLocaleString('en-US');
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function fmt(n){ return fmtI(rd(n)); }
+  function fmtAbs(n){ return fmtI(Math.abs(rd(n))); }
+  function pct(r){ return (Math.round(r * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+  function monthsBig(n){ return lang === 'en' ? (n + (n === 1 ? ' month' : ' months')) : (n + '개월'); }
+  function durStr(n){
+    if (n < 12) return monthsBig(n);
+    var y = Math.floor(n / 12), m = n % 12;
+    if (lang === 'en') return y + ' yr' + (m ? ' ' + m + ' mo' : '');
+    return y + '년' + (m ? ' ' + m + '개월' : '');
+  }
+  function timeText(n){
+    if (n < 12) return monthsBig(n);
+    return monthsBig(n) + ' (' + durStr(n) + ')';
+  }
+  function signedI(x){
+    if (x === 0) return fmt(0);
+    return (x > 0 ? '+' : '−') + fmtAbs(x);
+  }
+  function setWarn(id, text, info){
+    var el = $(id);
+    if (text) { el.textContent = text; el.className = 'warn show' + (info ? ' info' : ''); }
+    else { el.textContent = ''; el.className = 'warn'; }
+  }
+
+  // ---------- items / payers ----------
+  var ITEMS = [
+    { id: 'housing', group: 'fixed' },
+    { id: 'utilities', group: 'fixed' },
+    { id: 'insurance', group: 'fixed' },
+    { id: 'fixedOther', group: 'fixed' },
+    { id: 'groceries', group: 'variable' },
+    { id: 'dining', group: 'variable' },
+    { id: 'transport', group: 'variable' },
+    { id: 'varOther', group: 'variable' }
+  ];
+  var payers = {
+    housing: 'A', utilities: 'B', insurance: 'A', fixedOther: 'A',
+    groceries: 'B', dining: 'A', transport: 'B', varOther: 'A'
+  };
+
+  function syncPayerButtons(){
+    var btns = document.querySelectorAll('.pay-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var it = btns[i].getAttribute('data-item');
+      var p = btns[i].getAttribute('data-payer');
+      btns[i].setAttribute('aria-pressed', payers[it] === p ? 'true' : 'false');
+    }
+  }
+
+  // ---------- inputs ----------
+  function readInputs(){
+    var incA = raw('incomeA'), incB = raw('incomeB');
+    var custRaw = raw('customPct'), monthsRaw = raw('saveMonths');
+    var db = raw('dateBudget'), ds = raw('dateSpent');
+    var st = raw('saveTarget'), sc = raw('saveCurrent'), sm = raw('saveMonthly');
+    var neg = incA < 0 || incB < 0 || custRaw < 0 || db < 0 || ds < 0 || st < 0 || sc < 0 || sm < 0;
+    var rows = {};
+    for (var i = 0; i < ITEMS.length; i++) {
+      var v = raw('exp_' + ITEMS[i].id);
+      if (v < 0) neg = true;
+      rows[ITEMS[i].id] = Math.max(0, v);
+    }
+    var mode = $('splitMode').value;
+    if (mode !== 'even' && mode !== 'income' && mode !== 'custom') mode = 'income';
+    var months = Math.min(120, Math.max(1, rd(monthsRaw)));
+    var oor = custRaw < 0 || custRaw > 100 || monthsRaw < 1 || monthsRaw > 120;
+    return {
+      incomeA: Math.max(0, incA),
+      incomeB: Math.max(0, incB),
+      mode: mode,
+      customPct: Math.min(100, Math.max(0, custRaw)),
+      rows: rows,
+      payers: payers,
+      dateBudget: Math.max(0, db),
+      dateSpent: Math.max(0, ds),
+      saveTarget: Math.max(0, st),
+      saveCurrent: Math.max(0, sc),
+      saveMonthly: Math.max(0, sm),
+      saveMonths: months,
+      neg: neg,
+      oor: oor
+    };
+  }
+
+  // ---------- ratio ----------
+  function shares(s){
+    if (s.mode === 'even') return { a: 0.5, b: 0.5, kind: 'even', fallback: false };
+    if (s.mode === 'income') {
+      var sum = s.incomeA + s.incomeB;
+      if (sum > 0) return { a: s.incomeA / sum, b: s.incomeB / sum, kind: 'income', fallback: false };
+      return { a: 0.5, b: 0.5, kind: 'income', fallback: true };
+    }
+    var a = s.customPct / 100;
+    return { a: a, b: 1 - a, kind: 'custom', fallback: false };
+  }
+
+  // ---------- settlement math ----------
+  function settleFor(s, shareA){
+    var fixed = 0, variable = 0, paidA = 0, paidB = 0;
+    for (var i = 0; i < ITEMS.length; i++) {
+      var it = ITEMS[i], v = s.rows[it.id];
+      if (it.group === 'fixed') fixed += v; else variable += v;
+      if (s.payers[it.id] === 'A') paidA += v; else paidB += v;
+    }
+    var total = fixed + variable;
+    var totalI = rd(total);
+    var paidAI = rd(paidA);
+    var paidBI = totalI - paidAI;
+    var fairAI = rd(total * shareA);
+    var fairBI = totalI - fairAI;
+    var balA = paidAI - fairAI;
+    return {
+      fixed: fixed, variable: variable, total: total, totalI: totalI,
+      paidAI: paidAI, paidBI: paidBI, fairAI: fairAI, fairBI: fairBI,
+      balA: balA, balB: -balA
+    };
+  }
+
+  function transferShort(balA, totalI){
+    if (totalI <= 0) return '—';
+    if (balA === 0) return L('정산 없음', 'Nothing to send');
+    if (balA > 0) return 'B → A ' + fmt(balA);
+    return 'A → B ' + fmtAbs(balA);
+  }
+
+  function shareLabel(sh){
+    var kind = sh.kind === 'even' ? '50:50'
+      : (sh.kind === 'income' ? L('소득 비율', 'Income ratio') : L('직접 비율', 'Custom'));
+    return kind + ' · A ' + pct(sh.a * 100) + ' : B ' + pct((1 - sh.a) * 100);
+  }
+
+  // ---------- render settlement ----------
+  function renderSettlement(s){
+    var sh = shares(s);
+    var r = settleFor(s, sh.a);
+    var even = settleFor(s, 0.5);
+    var incomeShare = (s.incomeA + s.incomeB) > 0 ? s.incomeA / (s.incomeA + s.incomeB) : 0.5;
+    var inc = settleFor(s, incomeShare);
+
+    $('sumFixed').textContent = L('고정비 합계 ', 'Fixed ') + fmt(r.fixed);
+    $('sumVar').textContent = L('변동비 합계 ', 'Variable ') + fmt(r.variable);
+    $('sumFixed2').textContent = fmt(r.fixed);
+    $('sumVar2').textContent = fmt(r.variable);
+    $('sumTotal').textContent = fmt(r.totalI);
+
+    var bigEl = $('settleBig');
+    var badge = L('', '');
+
+    // main result card
+    if (r.totalI <= 0) {
+      bigEl.textContent = '—';
+      bigEl.className = 'rbig';
+      $('settleSub').textContent = L('월 공동 지출을 입력하면 누가 누구에게 얼마를 보낼지 계산해요.', 'Enter your monthly shared bills to see who sends whom how much.');
+      badge = L('지출 입력 필요', 'Enter shared bills');
+    } else if (r.balA === 0) {
+      bigEl.textContent = L('정산할 금액 없음', 'Nothing to send');
+      bigEl.className = 'rbig pos';
+      $('settleSub').textContent = L('두 사람이 각자 공정 몫만큼 냈어요. 보낼 돈이 없습니다.', 'Both already paid their fair share — nothing to send.');
+      badge = shareLabel(sh);
+    } else if (r.balA > 0) {
+      bigEl.textContent = 'B → A ' + fmt(r.balA);
+      bigEl.className = 'rbig pos';
+      $('settleSub').textContent = L('파트너 B가 파트너 A에게 ' + fmt(r.balA) + '을 보내면 정산이 끝나요.', 'Partner B sends Partner A ' + fmt(r.balA) + ' to settle up.');
+      badge = shareLabel(sh);
+    } else {
+      bigEl.textContent = 'A → B ' + fmtAbs(r.balA);
+      bigEl.className = 'rbig neg';
+      $('settleSub').textContent = L('파트너 A가 파트너 B에게 ' + fmtAbs(r.balA) + '을 보내면 정산이 끝나요.', 'Partner A sends Partner B ' + fmtAbs(r.balA) + ' to settle up.');
+      badge = shareLabel(sh);
+    }
+    $('settleBadge').textContent = badge;
+    $('settleBadge').className = 'rbadge';
+
+    // warnings
+    var msgs = [];
+    if (s.neg) msgs.push(L('음수 금액은 0으로 계산했어요.', 'Negative amounts are treated as 0.'));
+    if (s.oor) msgs.push(L('범위를 벗어난 값은 한도로 조정했어요 (직접 비율 0~100%, 남은 개월 1~120개월).', 'Out-of-range values were clamped (custom ratio 0–100%, months left 1–120).'));
+    if (sh.fallback) msgs.push(L('두 사람 소득이 모두 0이라 소득 비율 대신 50:50으로 계산했어요.', 'Both incomes are 0, so the income ratio falls back to 50:50.'));
+    if (r.totalI <= 0 && !s.neg) {
+      setWarn('settleWarn', msgs.length ? msgs.join(' ') : L('공동 지출을 입력하면 정산액을 계산해요.', 'Enter shared bills to calculate the settlement.'), true);
+    } else {
+      setWarn('settleWarn', msgs.join(' '), false);
+    }
+
+    // metrics
+    $('mTotal').textContent = fmt(r.totalI);
+    $('mTotalD').textContent = L('고정 ' + fmt(r.fixed) + ' · 변동 ' + fmt(r.variable), 'Fixed ' + fmt(r.fixed) + ' · Variable ' + fmt(r.variable));
+    $('mPaidA').textContent = fmt(r.paidAI);
+    $('mPaidB').textContent = fmt(r.paidBI);
+    if (r.totalI <= 0) {
+      $('mYear').textContent = '—';
+    } else {
+      $('mYear').textContent = fmtAbs(r.balA * 12);
+    }
+
+    // rows
+    $('rFairA').textContent = fmt(r.fairAI);
+    $('rFairB').textContent = fmt(r.fairBI);
+    $('rFairAS').textContent = L('A ' + pct(sh.a * 100) + ' 기준', 'A ' + pct(sh.a * 100) + ' share');
+    $('rFairBS').textContent = L('B ' + pct((1 - sh.a) * 100) + ' 기준', 'B ' + pct((1 - sh.a) * 100) + ' share');
+    $('rPaidA').textContent = fmt(r.paidAI);
+    $('rPaidB').textContent = fmt(r.paidBI);
+    $('rBalA').textContent = signedI(r.balA);
+    $('rBalA').className = 'rv ' + (r.balA > 0 ? 'g' : (r.balA < 0 ? 'r' : ''));
+    $('rBalB').textContent = signedI(r.balB);
+    $('rBalB').className = 'rv ' + (r.balB > 0 ? 'g' : (r.balB < 0 ? 'r' : ''));
+    $('rSettle').textContent = transferShort(r.balA, r.totalI);
+    $('rSettle').className = 'rv ' + (r.totalI > 0 && r.balA > 0 ? 'g' : (r.totalI > 0 && r.balA < 0 ? 'r' : ''));
+    $('rYear').textContent = r.totalI <= 0 ? '—' : (r.balA === 0 ? fmt(0) : (r.balA > 0 ? 'B → A ' : 'A → B ') + fmtAbs(r.balA * 12));
+    $('rYear').className = 'rv ' + (r.totalI > 0 && r.balA > 0 ? 'g' : (r.totalI > 0 && r.balA < 0 ? 'r' : ''));
+    $('rBurdenA').textContent = (s.incomeA > 0 && r.totalI > 0) ? pct(r.fairAI / s.incomeA * 100) : '—';
+    $('rBurdenB').textContent = (s.incomeB > 0 && r.totalI > 0) ? pct(r.fairBI / s.incomeB * 100) : '—';
+
+    // compare table
+    var rowsHtml = '';
+    var evenActive = s.mode === 'even';
+    var incActive = s.mode === 'income';
+    rowsHtml += '<tr class="' + (evenActive ? 'active' : '') + '" data-method="even">' +
+      '<td>' + L('50:50', '50:50') + '</td>' +
+      '<td>A ' + pct(50) + ' : B ' + pct(50) + '</td>' +
+      '<td>' + fmt(even.fairAI) + '</td><td>' + fmt(even.fairBI) + '</td>' +
+      '<td>' + transferShort(even.balA, even.totalI) + '</td></tr>';
+    rowsHtml += '<tr class="' + (incActive ? 'active' : '') + '" data-method="income">' +
+      '<td>' + L('소득 비율', 'Income ratio') + '</td>' +
+      '<td>A ' + pct(incomeShare * 100) + ' : B ' + pct((1 - incomeShare) * 100) + '</td>' +
+      '<td>' + fmt(inc.fairAI) + '</td><td>' + fmt(inc.fairBI) + '</td>' +
+      '<td>' + transferShort(inc.balA, inc.totalI) + '</td></tr>';
+    if (s.mode === 'custom') {
+      rowsHtml += '<tr class="active" data-method="custom">' +
+        '<td>' + L('직접 비율', 'Custom') + '</td>' +
+        '<td>A ' + pct(sh.a * 100) + ' : B ' + pct((1 - sh.a) * 100) + '</td>' +
+        '<td>' + fmt(r.fairAI) + '</td><td>' + fmt(r.fairBI) + '</td>' +
+        '<td>' + transferShort(r.balA, r.totalI) + '</td></tr>';
+    }
+    $('compareBody').innerHTML = rowsHtml;
+
+    var note;
+    if (sh.fallback) {
+      note = L('두 사람 소득이 모두 0이라 소득 비율은 50:50과 같이 계산했어요.', 'Both incomes are 0, so the income ratio is calculated the same as 50:50.');
+    } else if (inc.fairAI === even.fairAI) {
+      note = L('두 사람 소득이 같으면 50:50과 소득 비율의 결과가 같아요.', 'When both incomes are equal, 50:50 and the income ratio give the same result.');
+    } else if (inc.fairAI > even.fairAI) {
+      note = L('소득 비율이면 50:50보다 파트너 A가 ' + fmt(inc.fairAI - even.fairAI) + ' 더 내고 파트너 B가 ' + fmt(inc.fairAI - even.fairAI) + ' 덜 내요.', 'With the income ratio, Partner A pays ' + fmt(inc.fairAI - even.fairAI) + ' more and Partner B ' + fmt(inc.fairAI - even.fairAI) + ' less than with 50:50.');
+    } else {
+      note = L('소득 비율이면 50:50보다 파트너 A가 ' + fmt(even.fairAI - inc.fairAI) + ' 덜 내고 파트너 B가 ' + fmt(even.fairAI - inc.fairAI) + ' 더 내요.', 'With the income ratio, Partner A pays ' + fmt(even.fairAI - inc.fairAI) + ' less and Partner B ' + fmt(even.fairAI - inc.fairAI) + ' more than with 50:50.');
+    }
+    $('compareNote').textContent = note;
+
+    return { share: sh, r: r, even: even, inc: inc };
+  }
+
+  // ---------- render date budget ----------
+  function renderDate(s){
+    var B = s.dateBudget, S = s.dateSpent;
+    var leftRaw = B - S;
+    var leftI = rd(B) - rd(S);
+    var usePct = B > 0 ? S / B * 100 : null;
+    var badgeEl = $('dateBadge');
+    var bigEl = $('dateBig');
+    var state;
+    if (B <= 0 && S <= 0) {
+      state = 'none';
+      bigEl.textContent = '—';
+      bigEl.className = 'rbig';
+      $('dateSub').textContent = L('월 데이트 예산을 입력하면 남은 예산을 계산해요.', 'Enter a monthly date budget to see what is left.');
+      badgeEl.textContent = L('예산 입력 필요', 'Enter a budget');
+      badgeEl.className = 'rbadge';
+    } else if (leftRaw > 0) {
+      state = 'ok';
+      bigEl.textContent = fmt(leftI) + L(' 남음', ' left');
+      bigEl.className = 'rbig pos';
+      $('dateSub').textContent = L('예산 ' + fmt(B) + ' 중 ' + fmt(S) + ' 사용 (' + pct(usePct) + ')', 'Spent ' + fmt(S) + ' of ' + fmt(B) + ' (' + pct(usePct) + ')');
+      badgeEl.textContent = L('예산 내', 'On budget');
+      badgeEl.className = 'rbadge';
+    } else if (leftRaw === 0) {
+      state = 'exact';
+      bigEl.textContent = L('0원 남음', '₩0 left');
+      bigEl.className = 'rbig';
+      $('dateSub').textContent = L('예산 ' + fmt(B) + '을 딱 맞게 다 썼어요 (100%).', 'You used the whole ' + fmt(B) + ' budget (100%).');
+      badgeEl.textContent = L('예산 소진', 'Fully used');
+      badgeEl.className = 'rbadge';
+    } else {
+      state = 'over';
+      bigEl.textContent = fmtAbs(leftRaw) + L(' 초과', ' over');
+      bigEl.className = 'rbig neg';
+      if (B > 0) {
+        $('dateSub').textContent = L('예산 ' + fmt(B) + ' 중 ' + fmt(S) + ' 사용 (' + pct(usePct) + ')', 'Spent ' + fmt(S) + ' of ' + fmt(B) + ' (' + pct(usePct) + ')');
+      } else {
+        $('dateSub').textContent = L('예산 0원인데 ' + fmt(S) + '을 썼어요.', 'Spent ' + fmt(S) + ' with a ₩0 budget.');
+      }
+      badgeEl.textContent = L('예산 초과', 'Over budget');
+      badgeEl.className = 'rbadge short';
+    }
+
+    $('dMonth').textContent = fmt(B);
+    $('dSpent').textContent = fmt(S);
+    $('dUse').textContent = usePct === null ? '—' : pct(usePct);
+    $('dPace').textContent = fmt(S * 12);
+
+    $('dYearBudget').textContent = fmt(B * 12);
+    $('dYearPace').textContent = fmt(S * 12);
+    var yearLeftI = rd(B * 12) - rd(S * 12);
+    $('dYearLeft').textContent = signedI(yearLeftI);
+    $('dYearLeft').className = 'rv ' + (yearLeftI > 0 ? 'g' : (yearLeftI < 0 ? 'r' : ''));
+
+    var msgs = [];
+    if (state === 'over') msgs.push(L('이번 달 데이트 예산을 ' + fmtAbs(leftRaw) + ' 초과했어요.', 'You are ' + fmtAbs(leftRaw) + ' over the date budget this month.'));
+    if (s.neg) msgs.push(L('음수 금액은 0으로 계산했어요.', 'Negative amounts are treated as 0.'));
+    setWarn('dateWarn', msgs.join(' '));
+
+    return { state: state, left: leftI, usePct: usePct };
+  }
+
+  // ---------- render joint savings ----------
+  function renderSave(s, sh){
+    var T = s.saveTarget, C = s.saveCurrent, M = s.saveMonthly, ML = s.saveMonths;
+    var remainingRaw = Math.max(0, T - C);
+    var remainingI = Math.max(0, rd(T) - rd(C));
+    var noTarget = T <= 0;
+    var achieved = !noTarget && C >= T;
+    var monthsToGoal = null;
+    if (!noTarget && !achieved && M > 0) monthsToGoal = Math.ceil(remainingRaw / M - 1e-9);
+    var requiredRaw = (!noTarget && !achieved) ? Math.ceil(remainingRaw / ML - 1e-9) : 0;
+    var requiredI = requiredRaw;
+    var gapRaw = M - requiredRaw;
+    var projRaw = C + M * ML;
+    var projI = rd(projRaw);
+
+    // big / badge
+    var bigEl = $('saveBig');
+    var badgeEl = $('saveBadge');
+    var state;
+    if (noTarget) {
+      state = 'none';
+      bigEl.textContent = '—';
+      bigEl.className = 'rbig';
+      $('saveSub').textContent = L('공동저축 목표 금액을 입력하면 목표까지 걸리는 기간을 계산해요.', 'Enter a joint savings goal to see how long it takes.');
+      badgeEl.textContent = L('목표 입력 필요', 'Enter a goal');
+      badgeEl.className = 'rbadge';
+    } else if (achieved) {
+      state = 'achieved';
+      bigEl.textContent = L('이미 달성', 'Goal reached');
+      bigEl.className = 'rbig pos';
+      $('saveSub').textContent = L('현재 ' + fmt(C) + ' ≥ 목표 ' + fmt(T), 'Saved ' + fmt(C) + ' ≥ goal ' + fmt(T));
+      badgeEl.textContent = L('목표 달성', 'Goal reached');
+      badgeEl.className = 'rbadge';
+    } else if (M <= 0) {
+      state = 'nomonthly';
+      bigEl.textContent = '—';
+      bigEl.className = 'rbig';
+      $('saveSub').textContent = L('월 공동 저축액을 넣으면 목표까지 걸리는 기간을 계산해요.', 'Enter a monthly joint savings amount to see how long it takes.');
+      badgeEl.textContent = L('월 저축액 필요', 'Add monthly savings');
+      badgeEl.className = 'rbadge short';
+    } else {
+      state = (monthsToGoal <= ML) ? 'ontrack' : 'short';
+      bigEl.textContent = monthsBig(monthsToGoal);
+      bigEl.className = 'rbig ' + (state === 'ontrack' ? 'pos' : 'neg');
+      $('saveSub').textContent = L('목표 ' + fmt(T) + ' · 현재 ' + fmt(C) + ' · 남은 ' + fmt(remainingI), 'Goal ' + fmt(T) + ' · saved ' + fmt(C) + ' · still needed ' + fmt(remainingI));
+      if (state === 'ontrack') {
+        badgeEl.textContent = L('목표 내 달성', 'On track');
+        badgeEl.className = 'rbadge';
+      } else {
+        var shortBy = monthsToGoal - ML;
+        badgeEl.textContent = L(shortBy + '개월 부족', shortBy + (shortBy === 1 ? ' month short' : ' months short'));
+        badgeEl.className = 'rbadge short';
+      }
+    }
+
+    // warnings
+    var msgs = [];
+    if (s.neg) msgs.push(L('음수 금액은 0으로 계산했어요.', 'Negative amounts are treated as 0.'));
+    if (noTarget) msgs.push(L('공동저축 목표 금액을 입력하면 목표까지 걸리는 기간을 계산해요.', 'Enter a joint savings goal to see how long it takes.'));
+    setWarn('saveWarn', msgs.join(' '), true);
+
+    // metrics
+    $('sRemain').textContent = noTarget ? '—' : fmt(remainingI);
+    if (noTarget) {
+      $('sMonths').textContent = '—';
+      $('sMonthsD').textContent = '';
+    } else if (achieved) {
+      $('sMonths').textContent = L('이미 달성', 'Reached');
+      $('sMonthsD').textContent = '';
+    } else if (monthsToGoal === null) {
+      $('sMonths').textContent = '—';
+      $('sMonthsD').textContent = L('월 저축액을 입력하세요', 'Add monthly savings');
+    } else {
+      $('sMonths').textContent = monthsBig(monthsToGoal);
+      $('sMonthsD').textContent = durStr(monthsToGoal);
+    }
+    $('sReq').textContent = noTarget ? '—' : (achieved ? fmt(0) : fmt(requiredI));
+    $('sReqD').textContent = noTarget ? '' : L('목표 ' + ML + '개월 기준', 'for a ' + ML + '-month deadline');
+    if (noTarget) {
+      $('sGap').textContent = '—';
+    } else if (achieved) {
+      $('sGap').textContent = L('이미 달성', 'Reached');
+    } else if (gapRaw < 0) {
+      $('sGap').textContent = L(fmtAbs(gapRaw) + ' 부족', fmtAbs(gapRaw) + ' short');
+    } else {
+      $('sGap').textContent = L(fmt(gapRaw) + ' 여유', fmt(gapRaw) + ' surplus');
+    }
+
+    // rows
+    $('sTarget').textContent = fmt(T);
+    $('sCurrent').textContent = fmt(C);
+    $('sCurrentD').textContent = (T > 0) ? L('목표의 ' + pct(C / T * 100), pct(C / T * 100) + ' of goal') : '—';
+    $('sProgress').textContent = (T > 0) ? pct(C / T * 100) : '—';
+    $('sRemainRow').textContent = noTarget ? '—' : fmt(remainingI);
+    $('sMonthly').textContent = fmt(M);
+    $('sTime').textContent = (monthsToGoal === null) ? '—' : timeText(monthsToGoal);
+    $('sReqRow').textContent = noTarget ? '—' : (achieved ? fmt(0) : fmt(requiredI));
+    if (noTarget) {
+      $('sGapRow').textContent = '—';
+      $('sGapRow').className = 'rv';
+    } else if (achieved) {
+      $('sGapRow').textContent = L('이미 달성', 'Reached');
+      $('sGapRow').className = 'rv g';
+    } else if (gapRaw < 0) {
+      $('sGapRow').textContent = L(fmtAbs(gapRaw) + ' 부족', fmtAbs(gapRaw) + ' short');
+      $('sGapRow').className = 'rv r';
+    } else {
+      $('sGapRow').textContent = L(fmt(gapRaw) + ' 여유', fmt(gapRaw) + ' surplus');
+      $('sGapRow').className = 'rv g';
+    }
+
+    var MI = rd(M);
+    var aShare = rd(M * sh.a), bShare = MI - aShare;
+    var reqA = rd(requiredRaw * sh.a), reqB = requiredI - reqA;
+    $('sShareA').textContent = noTarget ? '—' : fmt(aShare);
+    $('sShareB').textContent = noTarget ? '—' : fmt(bShare);
+    $('sShareAS').textContent = L('A ' + pct(sh.a * 100) + ' · B ' + pct((1 - sh.a) * 100), 'A ' + pct(sh.a * 100) + ' · B ' + pct((1 - sh.a) * 100));
+    $('sShareBS').textContent = L('A ' + pct(sh.a * 100) + ' · B ' + pct((1 - sh.a) * 100), 'A ' + pct(sh.a * 100) + ' · B ' + pct((1 - sh.a) * 100));
+    $('sReqShareA').textContent = noTarget ? '—' : fmt(reqA);
+    $('sReqShareB').textContent = noTarget ? '—' : fmt(reqB);
+
+    $('sProj').textContent = noTarget ? '—' : fmt(projI);
+    if (noTarget) {
+      $('sProjD').textContent = '—';
+    } else {
+      var projPct = projRaw / T * 100;
+      $('sProjD').textContent = L('목표의 ' + pct(projPct) + (projRaw >= T ? ' · 목표 달성' : ' · ' + fmt(Math.max(0, rd(T) - projI)) + ' 부족'),
+        pct(projPct) + ' of goal' + (projRaw >= T ? ' · goal reached' : ' · ' + fmt(Math.max(0, rd(T) - projI)) + ' short'));
+    }
+
+    // progress bar
+    var curPctRaw = T > 0 ? C / T * 100 : 0;
+    var barPct = Math.max(0, Math.min(100, curPctRaw));
+    $('progBar').style.width = barPct.toFixed(2) + '%';
+    $('progBar').setAttribute('data-pct', barPct.toFixed(2));
+    $('progMetaL').textContent = T > 0 ? L('현재 ' + fmt(C) + ' (' + pct(curPctRaw) + ')', 'Saved ' + fmt(C) + ' (' + pct(curPctRaw) + ')') : '—';
+    $('progMetaR').textContent = T > 0 ? L('목표 ' + fmt(T), 'Goal ' + fmt(T)) : '—';
+
+    return { state: state, monthsToGoal: monthsToGoal, required: requiredI, gap: gapRaw };
+  }
+
+  function renderAll(){
+    var s = readInputs();
+    var settled = renderSettlement(s);
+    renderDate(s);
+    renderSave(s, settled.share);
+  }
+
+  // ---------- events ----------
+  $('btnLangKr').addEventListener('click', function(){ applyLang('ko'); });
+  $('btnLangEn').addEventListener('click', function(){ applyLang('en'); });
+
+  var chipNodes = document.querySelectorAll('.chip');
+  for (var c = 0; c < chipNodes.length; c++) {
+    chipNodes[c].addEventListener('click', function(){
+      var t = $(this.getAttribute('data-target'));
+      if (!t) return;
+      t.value = this.getAttribute('data-val');
+      renderAll();
+    });
+  }
+  var numNodes = document.querySelectorAll('input[type=number]');
+  for (var q = 0; q < numNodes.length; q++) {
+    numNodes[q].addEventListener('input', renderAll);
+    numNodes[q].addEventListener('change', renderAll);
+  }
+  $('splitMode').addEventListener('change', renderAll);
+
+  var payNodes = document.querySelectorAll('.pay-btn');
+  for (var p = 0; p < payNodes.length; p++) {
+    payNodes[p].addEventListener('click', function(){
+      var it = this.getAttribute('data-item');
+      payers[it] = this.getAttribute('data-payer');
+      syncPayerButtons();
+      renderAll();
+    });
+  }
+
+  syncPayerButtons();
+  captureKr();
+  applyLang('ko');
+  window.__couple = {
+    readInputs: readInputs, shares: shares, settleFor: settleFor, renderAll: renderAll,
+    ITEMS: ITEMS, payers: payers
+  };
+})();
+</script>
+</body>
+</html>
