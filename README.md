@@ -1,4 +1,4 @@
-# 10 Free Browser Calculators + 8 Excel Trackers ($1.99) — PixelNoteStudio
+# 10 Free Browser Calculators + 9 Excel Trackers ($1.99) — PixelNoteStudio
 
 [![Live demo — GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-1e7a58?style=for-the-badge)](https://pixelnotestudio.github.io/seller-delivery-calculators/)
 [![itch.io — Calculator #1](https://img.shields.io/badge/itch.io-Seller%20%26%20Freelancer%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator)
@@ -11,12 +11,12 @@
 [![itch.io — Calculator #8](https://img.shields.io/badge/itch.io-Break--Even%20%28BEP%29%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/bep-calculator)
 [![itch.io — Calculator #9](https://img.shields.io/badge/itch.io-Housing%20Cost%20%26%20Mortgage%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/housing-mortgage-tax-calculator)
 [![itch.io — Calculator #10](https://img.shields.io/badge/itch.io-Savings%20%26%20Emergency%20Fund%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/savings-goal-calculator)
-[![Gumroad — 8 Excel Trackers at $1.99](https://img.shields.io/badge/Gumroad-8%20Excel%20Trackers%20at%20%241.99-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
+[![Gumroad — 9 Excel Trackers at $1.99](https://img.shields.io/badge/Gumroad-9%20Excel%20Trackers%20at%20%241.99-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
 [![Ko-fi Shop — templates $1.99–$2.99](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%241.99--%242.99-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
 
 Ten free, single-file HTML calculators for the back office of a one-person business: **seller margin, delivery-app fees, VAT & 3.3% freelancer income tax, creator fees (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal), freelance hourly rate & project quote, Korean salary take-home with 4 insurances & severance, 2026 year-end tax refund & credit-card golden ratio, fixed-cost break-even (BEP) sales, Korean housing cost (jeonse vs rent vs buy, mortgage refinance break-even, monthly-rent tax credit), and 2027 savings goal, compound growth & emergency fund** (KR/EN). No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
 
-If you want to keep your numbers, **8 Excel trackers are $1.99 each** (launch specials from $0.99 to $2.99) on [Gumroad](https://pixelnotestudio.gumroad.com), [Payhip](https://payhip.com/PixelNoteStudio) and [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop).
+If you want to keep your numbers, **9 Excel trackers are $1.99 each** (launch specials from $0.99 to $2.99) on [Gumroad](https://pixelnotestudio.gumroad.com), [Payhip](https://payhip.com/PixelNoteStudio) and [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop).
 
 ## ▶ Live calculators
 
@@ -134,12 +134,13 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - Default example (KR): ₩5,000,000 + ₩500,000/month at 4.5% monthly compounding, 15.4% tax, 2.5% inflation → **46 months (3 yr 10 mo)**, after-tax ₩30,530,592 (pre-tax interest ₩2,991,244 − tax ₩460,652 = after-tax interest ₩2,530,592), real value ₩27,773,274; reached in real terms in **51 months (4 yr 3 mo)**; emergency fund ₩12,000,000 for 6 months, currently 1.0 month covered, gap ₩10,000,000 → 20 months at ₩500,000/month
 - Other examples: simple 4.5% → 46 months / ₩30,371,444 · 0% → 50 months / ₩30,000,000 · tax 0% → 45 months / ₩30,377,329 · ISA 9.9% → 45 months / ₩30,092,473 · inflation 4% → real ₩26,268,832, real goal 4 yr 7 mo · no initial deposit → 55 months / ₩30,019,547 · ₩3M/month at 6% to ₩1B → 202 months (16 yr 10 mo) / ₩1,000,597,564 · simple 8%, ₩1M/month to ₩100M → 72 months / ₩100,476,640
 
-## Full versions — 8 Excel trackers at $1.99 (launch specials $0.99–$2.99)
+## Full versions — 9 Excel trackers at $1.99 (launch specials $0.99–$2.99)
 
 The free web calculators are the funnel; the repeat-use workbooks live on Gumroad, Payhip and Ko-fi:
 
 | Tracker | Price | Buy |
 |---|---|---|
+| **2027 Couple & Household Budget Tracker** — 8-sheet Excel: bill split settlement (50:50 or income ratio) · monthly household budget (12 months, 8 categories) · date night & dining log (30 entries) · travel & anniversary funds · joint savings goals · annual summary + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027couple) · [Payhip](https://payhip.com/b/G8kN5) · [Ko-fi](https://ko-fi.com/s/74dbe1ba3b) |
 | **2027 Savings, Emergency Fund & Net Worth Tracker** — 9-sheet Excel: monthly savings & emergency fund log · 12 savings goals · emergency fund calculator · net worth (20 assets & 10 debts) · investment drift & rebalancing · deposits & maturity · fixed-cost cut simulator · 40-point checklist + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027wealth) · [Payhip](https://payhip.com/b/F8pGP) · [Ko-fi](https://ko-fi.com/s/9aee947701) |
 | **2027 Rent vs Buy, Housing Cost & Mortgage Tracker** — 8-sheet Excel: rent vs jeonse vs buy · 4-loan refinance break-even · 2026 Korean housing tax deductions · 24-month logs · 40-point move-in checklist + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027housing) · [Payhip](https://payhip.com/b/H06Uz) · [Ko-fi](https://ko-fi.com/s/cef366d96b) |
 | **2027 Job Search, Offer Comparison & Salary Negotiation Tracker** — 8-sheet Excel: application pipeline · interview tracker · total comp & offer comparison · counter-offer math · 20 negotiation scripts · networking · weekly goals + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027jobsearch) · [Payhip](https://payhip.com/b/SWrph) · [Ko-fi](https://ko-fi.com/s/73f79ce355) |
@@ -179,7 +180,7 @@ Or embed one in an iframe:
 ## Repo layout
 
 ```
-index.html                        landing page (links to all 10 calculators + 8 Excel trackers)
+index.html                        landing page (links to all 10 calculators + 9 Excel trackers)
 seller-margin-calculator/
   index.html                      calculator #1 — seller margin + freelancer take-home
 delivery-fee-calculator/
