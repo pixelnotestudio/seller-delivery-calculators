@@ -154,6 +154,21 @@ The free web calculators are the funnel; the repeat-use workbooks live on Gumroa
 
 More from PixelNoteStudio: [itch.io](https://pixelnotestudio.itch.io) · [Gumroad](https://pixelnotestudio.gumroad.com) · [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop) · [Payhip](https://payhip.com/PixelNoteStudio)
 
+## Korean templates on Kmong — 6 listings live, from 5,000원
+
+Five Korean Excel/PDF starters plus 1:1 custom Excel/Notion builds are live on Kmong (as of 2026-12-23), each linked from the matching calculator CTA:
+
+| # | Kmong listing | From | Buy |
+|---|---|---|---|
+| 1 | 2027 미니멀 플래너 달력 PDF 세트 45페이지 (calendar, monthly planner, habit tracker, notes) | 5,000원 | [kmong.com/gig/924459](https://kmong.com/gig/924459) |
+| 2 | 2027 가계부 엑셀 자동계산 + 인쇄용 PDF 세트 (12 months, annual summary, savings goals) | 5,000원 | [kmong.com/gig/924661](https://kmong.com/gig/924661) |
+| 3 | 견적서 거래명세서 엑셀 자동계산 + 인쇄용 PDF (VAT 10%, quote-linked statement, unpaid ledger) | 5,000원 | [kmong.com/gig/925424](https://kmong.com/gig/925424) |
+| 4 | 스마트스토어 쿠팡 셀러 마진 정산 엑셀 자동계산 (20 products, break-even ROAS, reorder points) | 5,000원 | [kmong.com/gig/927622](https://kmong.com/gig/927622) |
+| 5 | 급여명세서 4대보험 연차 자동계산 엑셀 + PDF (20 employees, payroll ledger, tax table) | 5,000원 | [kmong.com/gig/928202](https://kmong.com/gig/928202) |
+| 9 | 엑셀 자동화 · 노션 업무시스템 1:1 맞춤 제작 (STANDARD 30,000 / DELUXE 70,000 / PREMIUM 150,000원) | 30,000원 | [kmong.com/gig/943437](https://kmong.com/gig/943437) |
+
+Calculator CTAs: `seller-margin`, `delivery-fee`, `bep` → #927622 · `tax` → #925424 · `salary`, `yearend-tax` → #928202 · `savings` → #924661 · `freelance-rate` → #925424 + #943437 · `#943437` custom builds stay on every CTA.
+
 ## Run locally
 
 No build step. Download or clone the repo and open any file:
