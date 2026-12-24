@@ -175,7 +175,7 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - Outputs: **severance pay** (average wage × 30 days × service days ÷ 365, none under 365 days), average-wage window (3 months back to the leave date, 92 days), 3-month wage total, days of service, severance income tax (service-year deduction → converted salary → converted-salary deduction → 6–45% bracket → ÷12 × years → local income tax 10%) and **take-home severance**; **daily job-seeker allowance** (60% of base daily wage, capped at ₩113,500 base → ₩68,100/day; minimum-wage floor 80%: 2026 ₩66,048 · 2027 ₩68,480 for 8 h; 2027 revision preview ₩70,568 with a floor-above-cap notice), entitlement days 120 / 150·180 / 180·210 / 210·240 / 240·270 (under 50 vs 50+ or disabled), **total and monthly benefit**; **unused leave payout** (ordinary hourly wage × daily hours × unused days) and its 3/12 average-wage share
 - Math: `average daily wage = (3-month pay + annual bonus × 3/12 + leave pay × 3/12) ÷ days in window`; `severance = average daily wage × 30 × service days ÷ 365`; `daily benefit = min(base daily wage, cap) × 60%`, floored at `minimum wage × daily hours × 80%`; `leave pay = ordinary hourly wage × daily hours × unused days`; `ordinary hourly wage = monthly ordinary wage ÷ 209`
 - Default example (KR): hired 2022-03-01, leave 2027-01-31 (1,798 days, 4 yr 11 mo), ₩12,600,000 + ₩4,000,000 bonus → 3-month wage total ₩13,600,000 → average daily wage ₩147,826 → **severance ₩21,845,861**, severance tax ₩324,301 + local ₩32,430 → **take-home ₩21,489,130** (1.6%). Age 45, 60 insured months, 8 h, 2027 leave → floor ₩68,480/day → **210 days, ₩14,380,800 total (₩2,054,400/month)**. Leave: ₩4,200,000 ÷ 209 = ₩20,096/h × 8 h × 8 days → **₩1,286,124** (average-wage share ₩321,531)
-- Paid templates: **2027 Career Transition, Offer Comparison & Severance Tracker — $1.99** ([Gumroad](https://pixelnotestudio.gumroad.com/l/2027career) · [Ko-fi](https://ko-fi.com/s/a7087d0816)); Korean edition on Kmong #981705 (₩12,000, pending approval) · 급여명세서 · 4대보험 · 연차 자동계산 엑셀 + PDF — from 5,000원 ([Kmong #928202](https://kmong.com/gig/928202)); 1:1 custom Excel/Notion builds ([Kmong #943437](https://kmong.com/gig/943437))
+- Paid templates: **2027 Career Transition, Offer Comparison & Severance Tracker — $1.99** ([Gumroad](https://pixelnotestudio.gumroad.com/l/2027career) · [Ko-fi](https://ko-fi.com/s/a7087d0816)); Korean editions on Kmong #981705 (₩12,000, pending approval) and #960064 (job search, offer comparison & interviews, ₩12,000, live) · 급여명세서 · 4대보험 · 연차 자동계산 엑셀 + PDF — from 5,000원 ([Kmong #928202](https://kmong.com/gig/928202)); 1:1 custom Excel/Notion builds ([Kmong #943437](https://kmong.com/gig/943437))
 
 ## Full versions — 10 Excel trackers at $1.99 (launch specials $0.99–$2.99)
 
@@ -198,9 +198,9 @@ The free web calculators are the funnel; the repeat-use workbooks live on Gumroa
 
 More from PixelNoteStudio: [itch.io](https://pixelnotestudio.itch.io) · [Gumroad](https://pixelnotestudio.gumroad.com) · [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop) · [Payhip](https://payhip.com/PixelNoteStudio)
 
-## Korean templates on Kmong — 8 listings live, from 5,000원
+## Korean templates on Kmong — 17 listings live, from 5,000원
 
-Seven Korean Excel/PDF starters plus 1:1 custom Excel/Notion builds are live on Kmong (as of 2026-12-23), each linked from the matching calculator CTA:
+Sixteen Korean Excel/PDF/Notion starters plus 1:1 custom Excel/Notion builds are live on Kmong (as of 2026-12-24), each linked from the matching calculator CTA:
 
 | # | Kmong listing | From | Buy |
 |---|---|---|---|
@@ -211,9 +211,18 @@ Seven Korean Excel/PDF starters plus 1:1 custom Excel/Notion builds are live on 
 | 5 | 급여명세서 4대보험 연차 자동계산 엑셀 + PDF (20 employees, payroll ledger, tax table) | 5,000원 | [kmong.com/gig/928202](https://kmong.com/gig/928202) |
 | 6 | 2027 습관 루틴 트래커 자동계산 엑셀 + PDF (12 habits × 12 months, streak, weekly routine, 16-page PDF) | 5,000원 | [kmong.com/gig/931787](https://kmong.com/gig/931787) |
 | 7 | 2027 업무 프로젝트 회의록 대시보드 엑셀 + PDF (20 projects, 20 meetings, 40 action items, quarterly OKR, 16-page PDF) | 5,000원 | [kmong.com/gig/935539](https://kmong.com/gig/935539) |
+| 8 | 2027 프리랜서·1인기업 올인원 노션 템플릿 (5 linked databases: clients, projects, tasks, revenue & expense, meeting notes) | 12,000원 | [kmong.com/gig/939877](https://kmong.com/gig/939877) |
 | 9 | 엑셀 자동화 · 노션 업무시스템 1:1 맞춤 제작 (STANDARD 30,000 / DELUXE 70,000 / PREMIUM 150,000원) | 30,000원 | [kmong.com/gig/943437](https://kmong.com/gig/943437) |
+| 10 | 2027 자영업·프리랜서 경비·세금 정산 엑셀 + PDF (11 sheets: sales book, purchase/expense book, VAT, income tax, May settlement, 12-page guide) | 12,000원 | [kmong.com/gig/948672](https://kmong.com/gig/948672) |
+| 11 | 2027 카페·음식점 매출·원가·재고 엑셀 + PDF (12 sheets: daily sales, delivery settlement, menu COGS, stock & safety stock, P&L, 12-page guide) | 12,000원 | [kmong.com/gig/950071](https://kmong.com/gig/950071) |
+| 12 | 2026 연말정산 환급·공제 엑셀 + PDF (10 sheets: card 25% golden ratio, pension/IRP, rent, medical, education, donations, 12-page guide) | 12,000원 | [kmong.com/gig/952680](https://kmong.com/gig/952680) |
+| 13 | 2027 구독 해지·월간 예산 관리 엑셀 + PDF (8 sheets: 60 subscriptions, cancel priority, leak calculator, 12-month budget, savings goals, 8-page guide) | 12,000원 | [kmong.com/gig/957544](https://kmong.com/gig/957544) |
+| 14 | 프리랜서 계약서·견적서·거래명세서 엑셀 + PDF (9 sheets + contract, SOW, receipt DOCX + 14-page guide) | 12,000원 | [kmong.com/gig/959199](https://kmong.com/gig/959199) |
+| 15 | SNS 콘텐츠 캘린더·조회수·수익 ROI 엑셀 (8 sheets: 120-row calendar, 200-row channel performance, ROI calculator, sponsorship income, 10-page guide) | 12,000원 | [kmong.com/gig/959737](https://kmong.com/gig/959737) |
+| 16 | 2027 이직 관리·연봉 오퍼 비교·면접 일정 엑셀 (8 sheets: application pipeline, interview tracker, 5-offer total comp & take-home comparison, 10-page guide) | 12,000원 | [kmong.com/gig/960064](https://kmong.com/gig/960064) |
+| 17 | 전월세·주담대·주거비 절세 연말정산 엑셀 (8 sheets: jeonse vs rent vs buy, refinance break-even, 2026 housing deductions, move-in checklist, 10-page guide) | 12,000원 | [kmong.com/gig/961007](https://kmong.com/gig/961007) |
 
-Calculator CTAs: every calculator has a **$0+ PWYW Starter Bundle** card (Gumroad `2027starter` · Payhip `ynqHG` · Ko-fi `67a7683034`, 50% off code `START50`). Kmong links: `seller-margin`, `delivery-fee`, `bep` → #927622 · `tax` → #925424 · `salary`, `yearend-tax` → #928202 · `savings` → #924661 · `freelance-rate` → #925424 + #935539 (project & meeting dashboard) + #943437 · `couple-calculator` → #971898 (₩12,000, pending approval) + #943437 · `severance-calculator` → #981705 (₩12,000, pending approval) + #928202 + #943437 · `#943437` custom builds stay on every CTA.
+Calculator CTAs: every calculator has a **$0+ PWYW Starter Bundle** card (Gumroad `2027starter` · Payhip `ynqHG` · Ko-fi `67a7683034`, 50% off code `START50`). Kmong links: `seller-margin`, `delivery-fee`, `bep` → #927622 · `delivery-fee` also → #950071 (cafe/restaurant sales, COGS & stock) · `bep` → #950071 · `tax` → #925424 + #948672 (business expense & tax) + #939877 (freelancer Notion OS) · `salary`, `yearend-tax` → #928202 · `yearend-tax` → #952680 (year-end refund & deductions) · `savings` → #924661 + #957544 (subscription cancel & budget) · `freelance-rate` → #925424 + #935539 + #943437 + #959199 (contract, quote & statement) + #939877 · `creator-fee` → #959737 (SNS content calendar & ROI) · `housing` → #961007 (housing cost & rent tax credit) · `salary` → #960064 (job search & offer comparison) · `couple-calculator` → #971898 (₩12,000, pending approval) + #943437 · `severance-calculator` → #981705 (₩12,000, pending approval) + #960064 + #928202 + #943437 · `#943437` custom builds stay on every CTA.
 
 ## Run locally
 
