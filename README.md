@@ -1,4 +1,4 @@
-# 12 Free Browser Calculators + $0+ PWYW Starter Bundle + 9 Excel Trackers ($1.99) — PixelNoteStudio
+# 12 Free Browser Calculators + $0+ PWYW Starter Bundle + 10 Excel Trackers ($1.99) — PixelNoteStudio
 
 [![Live demo — GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-1e7a58?style=for-the-badge)](https://pixelnotestudio.github.io/seller-delivery-calculators/)
 [![itch.io — Calculator #1](https://img.shields.io/badge/itch.io-Seller%20%26%20Freelancer%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/seller-margin-freelancer-calculator)
@@ -13,14 +13,14 @@
 [![itch.io — Calculator #10](https://img.shields.io/badge/itch.io-Savings%20%26%20Emergency%20Fund%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/savings-goal-calculator)
 [![itch.io — Calculator #11](https://img.shields.io/badge/itch.io-Couple%20%26%20Household%20Bill%20Split%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/couple-budget-split-calculator)
 [![itch.io — Calculator #12](https://img.shields.io/badge/itch.io-Severance%2C%20Unemployment%20%26%20Leave%20Pay%20Calculator-fa5c5c?style=for-the-badge)](https://pixelnotestudio.itch.io/severance-unemployment-leave-calculator)
-[![Gumroad — 9 Excel Trackers at $1.99](https://img.shields.io/badge/Gumroad-9%20Excel%20Trackers%20at%20%241.99-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
+[![Gumroad — 10 Excel Trackers at $1.99](https://img.shields.io/badge/Gumroad-10%20Excel%20Trackers%20at%20%241.99-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com)
 [![Ko-fi Shop — templates $1.99–$2.99](https://img.shields.io/badge/Ko--fi%20Shop-templates%20%241.99--%242.99-ff5e5b?style=for-the-badge)](https://ko-fi.com/pixelnotestudio/shop)
 [![Gumroad — $0+ PWYW Starter Bundle](https://img.shields.io/badge/Gumroad-%240%2B%20PWYW%20Starter%20Bundle-ff90e8?style=for-the-badge)](https://pixelnotestudio.gumroad.com/l/2027starter)
 [![50% OFF code START50](https://img.shields.io/badge/code-START50%20%C2%B7%2050%25%20OFF-8a6c2e?style=for-the-badge)](#-0-pay-what-you-want--starter-bundle)
 
 Twelve free, single-file HTML calculators for the back office of a one-person business: **seller margin, delivery-app fees, VAT & 3.3% freelancer income tax, creator fees (Gumroad, Etsy, Payhip, Ko-fi, Stripe, PayPal), freelance hourly rate & project quote, Korean salary take-home with 4 insurances & severance, 2026 year-end tax refund & credit-card golden ratio, fixed-cost break-even (BEP) sales, Korean housing cost (jeonse vs rent vs buy, mortgage refinance break-even, monthly-rent tax credit), 2027 savings goal, compound growth & emergency fund, a couple & household bill split & settlement calculator (50:50 or income ratio, who pays whom, date budget, joint savings goal), and a 2027 Korean severance, unemployment benefit & unused leave pay calculator (average wage, severance income tax, job-seeker allowance, unused annual leave payout)** (KR/EN). No sign-up, no tracking, no dependencies: open the file in any browser, or use the hosted versions below.
 
-If you want to keep your numbers, **9 Excel trackers are $1.99 each** (launch specials from $0.99 to $2.99) on [Gumroad](https://pixelnotestudio.gumroad.com), [Payhip](https://payhip.com/PixelNoteStudio) and [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop). **Use code `START50` at checkout for 50% off any full workbook** — a $1.99 tracker drops to $0.99.
+If you want to keep your numbers, **10 Excel trackers are $1.99 each** (launch specials from $0.99 to $2.99) on [Gumroad](https://pixelnotestudio.gumroad.com), [Payhip](https://payhip.com/PixelNoteStudio) and [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop). **Use code `START50` at checkout for 50% off any full workbook** — a $1.99 tracker drops to $0.99.
 
 New: the **[$0+ Pay What You Want Starter Bundle](#-0-pay-what-you-want--starter-bundle)** — all 11 calculators as offline HTML, two sample Excel sheets and a start guide, free or pay what you want.
 
@@ -38,7 +38,7 @@ New: the **[$0+ Pay What You Want Starter Bundle](#-0-pay-what-you-want--starter
 | Payhip ($0+ PWYW) | https://payhip.com/b/ynqHG |
 | Ko-fi ($0+ PWYW) | https://ko-fi.com/s/67a7683034 |
 
-**50% discount code `START50`** works on full workbooks at checkout: Gumroad (14 workbooks), Payhip (whole shop) and Ko-fi (whole shop). Example: 2027 Couple & Household Budget Tracker $1.99 → **$0.99**.
+**50% discount code `START50`** works on full workbooks at checkout: Gumroad (15 workbooks), Payhip (whole shop) and Ko-fi (whole shop). Example: 2027 Couple & Household Budget Tracker $1.99 → **$0.99**.
 
 Get it: [Gumroad — $0+](https://pixelnotestudio.gumroad.com/l/2027starter) · [Payhip — $0+](https://payhip.com/b/ynqHG) · [Ko-fi — $0+](https://ko-fi.com/s/67a7683034)
 
@@ -175,14 +175,15 @@ Every calculator is a reference tool; actual fees, taxes and payouts depend on y
 - Outputs: **severance pay** (average wage × 30 days × service days ÷ 365, none under 365 days), average-wage window (3 months back to the leave date, 92 days), 3-month wage total, days of service, severance income tax (service-year deduction → converted salary → converted-salary deduction → 6–45% bracket → ÷12 × years → local income tax 10%) and **take-home severance**; **daily job-seeker allowance** (60% of base daily wage, capped at ₩113,500 base → ₩68,100/day; minimum-wage floor 80%: 2026 ₩66,048 · 2027 ₩68,480 for 8 h; 2027 revision preview ₩70,568 with a floor-above-cap notice), entitlement days 120 / 150·180 / 180·210 / 210·240 / 240·270 (under 50 vs 50+ or disabled), **total and monthly benefit**; **unused leave payout** (ordinary hourly wage × daily hours × unused days) and its 3/12 average-wage share
 - Math: `average daily wage = (3-month pay + annual bonus × 3/12 + leave pay × 3/12) ÷ days in window`; `severance = average daily wage × 30 × service days ÷ 365`; `daily benefit = min(base daily wage, cap) × 60%`, floored at `minimum wage × daily hours × 80%`; `leave pay = ordinary hourly wage × daily hours × unused days`; `ordinary hourly wage = monthly ordinary wage ÷ 209`
 - Default example (KR): hired 2022-03-01, leave 2027-01-31 (1,798 days, 4 yr 11 mo), ₩12,600,000 + ₩4,000,000 bonus → 3-month wage total ₩13,600,000 → average daily wage ₩147,826 → **severance ₩21,845,861**, severance tax ₩324,301 + local ₩32,430 → **take-home ₩21,489,130** (1.6%). Age 45, 60 insured months, 8 h, 2027 leave → floor ₩68,480/day → **210 days, ₩14,380,800 total (₩2,054,400/month)**. Leave: ₩4,200,000 ÷ 209 = ₩20,096/h × 8 h × 8 days → **₩1,286,124** (average-wage share ₩321,531)
-- Paid template: 급여명세서 · 4대보험 · 연차 자동계산 엑셀 + PDF — from 5,000원 ([Kmong #928202](https://kmong.com/gig/928202)); 1:1 custom Excel/Notion builds ([Kmong #943437](https://kmong.com/gig/943437))
+- Paid templates: **2027 Career Transition, Offer Comparison & Severance Tracker — $1.99** ([Gumroad](https://pixelnotestudio.gumroad.com/l/2027career) · [Ko-fi](https://ko-fi.com/s/a7087d0816)); Korean edition on Kmong #981705 (₩12,000, pending approval) · 급여명세서 · 4대보험 · 연차 자동계산 엑셀 + PDF — from 5,000원 ([Kmong #928202](https://kmong.com/gig/928202)); 1:1 custom Excel/Notion builds ([Kmong #943437](https://kmong.com/gig/943437))
 
-## Full versions — 9 Excel trackers at $1.99 (launch specials $0.99–$2.99)
+## Full versions — 10 Excel trackers at $1.99 (launch specials $0.99–$2.99)
 
 The free web calculators are the funnel; the repeat-use workbooks live on Gumroad, Payhip and Ko-fi:
 
 | Tracker | Price | Buy |
 |---|---|---|
+| **2027 Career Transition, Offer Comparison & Severance Tracker** — 8-sheet Excel: career targets · offer comparison on total comp & take-home pay · severance, severance tax, unused leave & unemployment benefit check · D-30 to D+30 exit timeline · interview log · negotiation calculator & scripts + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027career) · [Ko-fi](https://ko-fi.com/s/a7087d0816) |
 | **2027 Couple & Household Budget Tracker** — 8-sheet Excel: bill split settlement (50:50 or income ratio) · monthly household budget (12 months, 8 categories) · date night & dining log (30 entries) · travel & anniversary funds · joint savings goals · annual summary + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027couple) · [Payhip](https://payhip.com/b/G8kN5) · [Ko-fi](https://ko-fi.com/s/74dbe1ba3b) |
 | **2027 Savings, Emergency Fund & Net Worth Tracker** — 9-sheet Excel: monthly savings & emergency fund log · 12 savings goals · emergency fund calculator · net worth (20 assets & 10 debts) · investment drift & rebalancing · deposits & maturity · fixed-cost cut simulator · 40-point checklist + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027wealth) · [Payhip](https://payhip.com/b/F8pGP) · [Ko-fi](https://ko-fi.com/s/9aee947701) |
 | **2027 Rent vs Buy, Housing Cost & Mortgage Tracker** — 8-sheet Excel: rent vs jeonse vs buy · 4-loan refinance break-even · 2026 Korean housing tax deductions · 24-month logs · 40-point move-in checklist + 10-page guide | $1.99 | [Gumroad](https://pixelnotestudio.gumroad.com/l/2027housing) · [Payhip](https://payhip.com/b/H06Uz) · [Ko-fi](https://ko-fi.com/s/cef366d96b) |
@@ -212,7 +213,7 @@ Seven Korean Excel/PDF starters plus 1:1 custom Excel/Notion builds are live on 
 | 7 | 2027 업무 프로젝트 회의록 대시보드 엑셀 + PDF (20 projects, 20 meetings, 40 action items, quarterly OKR, 16-page PDF) | 5,000원 | [kmong.com/gig/935539](https://kmong.com/gig/935539) |
 | 9 | 엑셀 자동화 · 노션 업무시스템 1:1 맞춤 제작 (STANDARD 30,000 / DELUXE 70,000 / PREMIUM 150,000원) | 30,000원 | [kmong.com/gig/943437](https://kmong.com/gig/943437) |
 
-Calculator CTAs: every calculator has a **$0+ PWYW Starter Bundle** card (Gumroad `2027starter` · Payhip `ynqHG` · Ko-fi `67a7683034`, 50% off code `START50`). Kmong links: `seller-margin`, `delivery-fee`, `bep` → #927622 · `tax` → #925424 · `salary`, `yearend-tax` → #928202 · `savings` → #924661 · `freelance-rate` → #925424 + #935539 (project & meeting dashboard) + #943437 · `couple-calculator` → #971898 (₩12,000, pending approval) + #943437 · `severance-calculator` → #928202 + #943437 · `#943437` custom builds stay on every CTA.
+Calculator CTAs: every calculator has a **$0+ PWYW Starter Bundle** card (Gumroad `2027starter` · Payhip `ynqHG` · Ko-fi `67a7683034`, 50% off code `START50`). Kmong links: `seller-margin`, `delivery-fee`, `bep` → #927622 · `tax` → #925424 · `salary`, `yearend-tax` → #928202 · `savings` → #924661 · `freelance-rate` → #925424 + #935539 (project & meeting dashboard) + #943437 · `couple-calculator` → #971898 (₩12,000, pending approval) + #943437 · `severance-calculator` → #981705 (₩12,000, pending approval) + #928202 + #943437 · `#943437` custom builds stay on every CTA.
 
 ## Run locally
 
@@ -242,7 +243,7 @@ Or embed one in an iframe:
 ## Repo layout
 
 ```
-index.html                        landing page (links to all 12 calculators + 9 Excel trackers)
+index.html                        landing page (links to all 12 calculators + 10 Excel trackers)
 seller-margin-calculator/
   index.html                      calculator #1 — seller margin + freelancer take-home
 delivery-fee-calculator/
