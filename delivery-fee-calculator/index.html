@@ -273,12 +273,12 @@
 
   <div class="rows">
     <div class="row"><div class="rk">주문금액 (할인 전 · 부가세 포함)</div><div class="rv" id="rOrder">0원</div></div>
-    <div class="row"><div class="rk">공급가 (부가세 제외)<small>주문금액 ÷ 1.1</small></div><div class="rv" id="rSupply">0원</div></div>
+    <div class="row"><div class="rk">공급가 (부가세 제외)<small>(주문금액 − 사장님 부담 할인) ÷ 1.1</small></div><div class="rv" id="rSupply">0원</div></div>
     <div class="row"><div class="rk">중개이용료 (<span id="rCommL">7.8%</span>)<small>주문금액 × 중개이용료율 · 부가세 별도</small></div><div class="rv r" id="rComm">0원</div></div>
     <div class="row"><div class="rk">결제수수료 (<span id="rPayL">3.0%</span>)<small>주문금액 × 결제수수료율 · 부가세 별도</small></div><div class="rv r" id="rPay">0원</div></div>
     <div class="row"><div class="rk">가게 부담 배달비<small>건당 · 부가세 별도</small></div><div class="rv r" id="rDelivery">0원</div></div>
     <div class="row"><div class="rk">수수료·배달비 부가세 10%<small>(중개+결제+배달비) × 10%</small></div><div class="rv r" id="rFeeVat">0원</div></div>
-    <div class="row"><div class="rk">사장님 부담 할인 + 건당 광고비<small>주문금액에서 따로 차감</small></div><div class="rv r" id="rDiscAd">0원</div></div>
+    <div class="row"><div class="rk">사장님 부담 할인 + 건당 광고비<small>정산 입금에서 차감</small></div><div class="rv r" id="rDiscAd">0원</div></div>
     <div class="row total"><div class="rk">정산 입금액 (통장)</div><div class="rv g" id="rPayout">0원</div></div>
   </div>
 
@@ -341,7 +341,7 @@
     <p>배민배달·쿠팡이츠는 2024년 상생협의체 합의에 따른 매출 구간 요금제(2025년 시행, 3년 적용)입니다. 배달비는 지역·거리별 할인에 따라 다르며, 실제 적용 요율·배달비는 각 사장님 사이트 정산서에서 확인 후 입력하세요.</p>
   </details>
 
-  <p class="note">계산 기준: 주문금액은 할인 적용 전 메뉴 총액(부가세 포함)이고, 사장님 부담 할인은 주문금액에서 따로 뺍니다. 공급가 = 주문금액 ÷ 1.1, 중개이용료·결제수수료 = 주문금액 × 요율, 배달비는 건당 고정. 수수료와 배달비는 부가세 별도라 10%를 더해 정산에서 차감합니다. 개당 순이익 = 공급가 − 중개이용료 − 결제수수료 − 배달비 − 할인·광고 − 원가 − 포장비 (일반과세자 기준, 수수료 부가세는 매입세액으로 공제). 실제 정산·세금은 계약 조건과 세법에 따라 달라질 수 있는 참고용 계산입니다.</p>
+  <p class="note">계산 기준: 주문금액은 할인 적용 전 메뉴 총액(부가세 포함)이고, 사장님 부담 할인은 정산 입금에서 차감합니다. 공급가 = (주문금액 − 사장님 부담 할인) ÷ 1.1 — 가게가 직접 깎아 준 금액은 부가가치세법 제29조 제5항 제1호의 에누리액이라 공급가액(과세표준)에서 빼고 매출 부가세도 그만큼 줄어듭니다. 중개이용료·결제수수료 = 주문금액 × 요율, 배달비는 건당 고정. 수수료와 배달비는 부가세 별도라 10%를 더해 정산에서 차감합니다. 개당 순이익 = 공급가 − 중개이용료 − 결제수수료 − 배달비 − 광고 − 원가 − 포장비 (일반과세자 기준, 수수료 부가세는 매입세액으로 공제). 실제 정산·세금은 계약 조건과 세법에 따라 달라질 수 있는 참고용 계산입니다.</p>
 
   <!-- ================= CTA ================= -->
   <div class="cta-title">
@@ -502,12 +502,13 @@
     var feeVat = vatOn ? baseFee * 0.1 : 0;
     var deduct = baseFee + feeVat + disc + ad;          // 정산에서 빠지는 총액
     var payout = P - deduct;                             // 정산 입금액(통장)
-    var S = vatOn ? P / 1.1 : P;                         // 공급가
-    var salesVat = P - S;                                // 매출 부가세
-    var net = S - comm - pay - D - disc - ad - cost - pack;
+    var B = Math.max(P - disc, 0);                       // 과세표준이 되는 공급대가 (사장님 부담 할인 = 에누리액 반영)
+    var S = vatOn ? B / 1.1 : B;                         // 공급가 (할인 후)
+    var salesVat = vatOn ? B - S : 0;                    // 매출 부가세 (할인 후 기준)
+    var net = S - comm - pay - D - ad - cost - pack;     // 할인은 공급가에서 이미 빠져 있음
     var margin = S > 0 ? (net / S * 100) : 0;
     var vatNet = vatOn ? salesVat - feeVat : 0;
-    var fixed = D + disc + ad + cost + pack;
+    var fixed = D + (vatOn ? disc / 1.1 : disc) + ad + cost + pack;
 
     // headline
     var pEl = $('payout');
