@@ -22,13 +22,13 @@ Twelve free, single-file HTML calculators for the back office of a one-person bu
 
 If you want to keep your numbers, **10 Excel trackers are $1.99 each** (launch specials from $0.99 to $2.99) on [Gumroad](https://pixelnotestudio.gumroad.com), [Payhip](https://payhip.com/PixelNoteStudio) and [Ko-fi Shop](https://ko-fi.com/pixelnotestudio/shop). **Use code `START50` at checkout for 50% off any full workbook** — a $1.99 tracker drops to $0.99.
 
-New: the **[$0+ Pay What You Want Starter Bundle](#-0-pay-what-you-want--starter-bundle)** — all 11 calculators as offline HTML, two sample Excel sheets and a start guide, free or pay what you want.
+New: the **[$0+ Pay What You Want Starter Bundle](#-0-pay-what-you-want--starter-bundle)** — all 12 calculators as offline HTML, two sample Excel sheets and a start guide, free or pay what you want.
 
 ## $0+ Pay What You Want — Starter Bundle
 
 **2027 Back-Office & Money Starter Pack** — $0 or pay what you want (suggested $1.99):
 
-- All **11 free calculators** as offline single-file HTML + `Free_Calculators_Index.html/.pdf/.txt`
+- All **12 free calculators** as offline single-file HTML + `Free_Calculators_Index.html/.pdf/.txt`
 - Two sample Excel sheets: **2027 Monthly Budget Sample** and **2027 Seller Margin Mini Calculator**
 - 3-page `README_START_HERE.pdf` start guide with a **50% OFF code: `START50`** for any full workbook
 
