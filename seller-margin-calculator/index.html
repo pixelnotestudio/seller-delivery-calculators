@@ -81,6 +81,18 @@
   .result .rbig.neg{color:#ffb4ae}
   .result .rsub{font-size:13px;color:#cfe2d9}
   .result .rbadge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(148,196,174,.2);border:1px solid rgba(148,196,174,.4);color:#e3f2eb;vertical-align:middle}
+
+  /* 직전 계산 대비 */
+  .diffbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+  .diffbox .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .diffbox .dt{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:.02em}
+  .diffbox .dref{font-size:11px;color:var(--muted)}
+  .diffbox .dchips{display:flex;gap:6px;flex-wrap:wrap}
+  .dchip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f2f6f4;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .dchip.good{background:#e8f4ee;border-color:#bfe0d1;color:var(--green)}
+  .dchip.bad{background:#fdecea;border-color:#f3c1bd;color:var(--red)}
+  .dchip.flat{background:#f2f6f4;border-color:var(--line);color:var(--muted)}
+  .diffbox .dempty{font-size:12px;color:#8a9692}
   .warn{background:#fdecea;border:1px solid #f3c1bd;color:#8e2f2a;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none;font-weight:600}
   .warn.show{display:block}
 
@@ -210,6 +222,11 @@
       <div class="rsub" id="netSub">공급가 0원 기준</div>
     </div>
 
+    <div class="diffbox" id="diffBox" aria-live="polite">
+      <div class="dh"><span class="dt">직전 계산 대비</span><span class="dref" id="diffRef"></span></div>
+      <div class="dchips" id="diffChips"><span class="dempty">기준 저장됨 — 값을 바꾸면 직전 계산 대비 차액이 표시됩니다</span></div>
+    </div>
+
     <div class="metrics">
       <div class="metric"><div class="k">플랫폼 수수료</div><div class="v" id="mFee">0원</div></div>
       <div class="metric"><div class="k">광고 전 이익</div><div class="v" id="mContrib">0원</div></div>
@@ -242,7 +259,7 @@
         <div class="row total" style="border-bottom:0"><div class="rk">월 목표 달성에 필요한 판매량</div><div class="rv" id="rUnits">0개</div></div>
       </div>
     </div>
-    <p class="note">계산 기준: 판매가는 부가세 포함 금액, 공급가 = 판매가 ÷ 1.1. 플랫폼 수수료는 결제 금액 × 수수료율, 원가·배송비·포장비·광고비는 실제 지출액으로 봅니다. 손익분기 ROAS = 판매가 ÷ 광고 전 이익(광고비 제외). 실제 정산·세금은 계약과 세법에 따라 달라질 수 있는 참고용 계산입니다.</p>
+    <p class="note">계산 기준: 판매가는 부가세 포함 금액, 공급가 = 판매가 ÷ 1.1. 플랫폼 수수료는 결제 금액 × 수수료율, 원가·배송비·포장비·광고비는 실제 지출액으로 봅니다. 손익분기 ROAS = 판매가 ÷ 광고 전 이익(광고비 제외). 「직전 계산 대비」는 바로 전 계산 결과(순이익·마진율·수수료)와 현재 값의 차이입니다. 실제 정산·세금은 계약과 세법에 따라 달라질 수 있는 참고용 계산입니다.</p>
   </section>
 
   <!-- ================= TAB 2 ================= -->
@@ -390,8 +407,51 @@
     for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
     btn.classList.add('active');
     $('feeRate').value = btn.getAttribute('data-rate');
+    beginChange(true);
     calc();
   };
+
+  // ---------- 직전 계산 대비 (tab 1) ----------
+  var lastResult = null;   // 방금 화면에 표시한 계산 결과
+  var baseResult = null;   // 직전 기준값 (값을 바꾸기 직전에 표시하던 결과)
+  var burst = false, burstTimer = null;
+
+  function beginChange(force){
+    if (force || !burst) { baseResult = lastResult; }
+    burst = true;
+    clearTimeout(burstTimer);
+    burstTimer = setTimeout(function(){ burst = false; }, 900);
+  }
+
+  function fmtSignedWon(d){
+    if (Math.abs(d) < 0.5) return '0원';
+    return (d > 0 ? '+' : '−') + Math.abs(Math.round(d)).toLocaleString('ko-KR') + '원';
+  }
+  function fmtSignedPp(d){
+    if (Math.abs(d) < 0.05) return '0.0%p';
+    return (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1) + '%p';
+  }
+  function renderDiff(cur){
+    var ref = $('diffRef'), chips = $('diffChips');
+    if (!baseResult) {
+      ref.textContent = '';
+      chips.innerHTML = '<span class="dempty">기준 저장됨 — 값을 바꾸면 직전 계산 대비 차액이 표시됩니다</span>';
+      return;
+    }
+    var dNet = Math.round(cur.net) - Math.round(baseResult.net);
+    var dMar = cur.margin - baseResult.margin;
+    var dFee = Math.round(cur.fee) - Math.round(baseResult.fee);
+    ref.textContent = '이전: 순이익 ' + won(baseResult.net) + ' · 마진율 ' + baseResult.margin.toFixed(1) + '% · 수수료 ' + won(baseResult.fee);
+    if (dNet === 0 && Math.abs(dMar) < 0.05 && dFee === 0) {
+      chips.innerHTML = '<span class="dchip flat">변동 없음</span>';
+      return;
+    }
+    var html = '';
+    html += '<span class="dchip ' + (dNet > 0 ? 'good' : (dNet < 0 ? 'bad' : 'flat')) + '">순이익 ' + fmtSignedWon(dNet) + '</span>';
+    html += '<span class="dchip ' + (dMar > 0.049 ? 'good' : (dMar < -0.049 ? 'bad' : 'flat')) + '">마진율 ' + fmtSignedPp(dMar) + '</span>';
+    html += '<span class="dchip ' + (dFee > 0 ? 'bad' : (dFee < 0 ? 'good' : 'flat')) + '">수수료 ' + fmtSignedWon(dFee) + '</span>';
+    chips.innerHTML = html;
+  }
 
   function calc1(){
     var P = num('price'), C = num('cost'), ship = num('ship'), pack = num('pack'),
@@ -474,6 +534,10 @@
       legend.appendChild(lg);
     });
     $('bdTotal').textContent = '공급가 ' + won(S) + ' 기준';
+
+    // 직전 계산 대비
+    lastResult = { net: net, margin: isFinite(margin) ? margin : 0, fee: fee };
+    renderDiff(lastResult);
   }
 
   // ---------- tab 2 ----------
@@ -542,10 +606,14 @@
   };
 
   // live input listeners
-  ['price','cost','ship','pack','ad','feeRate','targetMargin','targetMonthly','amount','extra'].forEach(function(id){
+  ['price','cost','ship','pack','ad','feeRate','targetMargin','targetMonthly'].forEach(function(id){
+    $(id).addEventListener('input', function(){ beginChange(false); calc(); });
+    $(id).addEventListener('change', function(){ burst = false; clearTimeout(burstTimer); });
+  });
+  ['amount','extra'].forEach(function(id){
     $(id).addEventListener('input', calc);
   });
-  $('vatOn').addEventListener('change', calc);
+  $('vatOn').addEventListener('change', function(){ beginChange(true); calc(); });
 
   calc();
 })();
